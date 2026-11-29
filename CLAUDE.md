@@ -102,6 +102,7 @@ backend/app/
     http.py          the only way the app itself reaches the network
     thumbnails.py releases.py shell.py   history thumbnails, latest release, opening things with Windows
     app_installer.py   download, check and start the installer of a new app version
+    webview2.py        ask WebView2's loader whether it can start, before the window opens
   composition.py     wires all the services together (real engine, files, Windows)
 backend/tests/
 frontend/src/
