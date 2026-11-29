@@ -153,6 +153,7 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
 
 - Every bug first gets a failing test that reproduces it; that test stays forever.
 - Run the one-step check `scripts/check.py` before calling anything done.
+- `check.py` deliberately has no format check and no coverage threshold, and pre-commit only runs gitleaks (decided 2026-11-29: the project is finished, and reformatting every file would bury the history). Don't add them unless the author asks.
 - `backend/tests/test_layering.py` checks the dependency direction; when it fails, change the code, not the lists in the test (unless the rule itself changed).
 - Logic in `domain/` and `services/` has pytest tests; tests never use the network, and yt-dlp output comes from recorded samples.
 
