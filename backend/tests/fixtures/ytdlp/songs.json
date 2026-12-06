@@ -1,0 +1,1018 @@
+[
+ {
+  "id": "lT6PsoqdTsg",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "晴天",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou",
+   "track": "晴天",
+   "artist": "周杰倫",
+   "artists": [
+    "周杰倫"
+   ],
+   "album": "2004無與倫比演唱會",
+   "release_year": 2004,
+   "release_date": "20041203",
+   "creator": "周杰倫",
+   "creators": [
+    "周杰倫"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "晴天",
+   "artist": "周杰倫",
+   "album": "2004無與倫比演唱會",
+   "year": 2004
+  }
+ },
+ {
+  "id": "hlIZWmuGzDI",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "稻香",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou",
+   "track": "稻香",
+   "artist": "周杰倫",
+   "artists": [
+    "周杰倫"
+   ],
+   "album": "周杰倫地表最強世界巡迴演唱會",
+   "release_year": 2019,
+   "release_date": "20191101",
+   "creator": "周杰倫",
+   "creators": [
+    "周杰倫"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "稻香",
+   "artist": "周杰倫",
+   "album": "周杰倫地表最強世界巡迴演唱會",
+   "year": 2019
+  }
+ },
+ {
+  "id": "d49y7fqbpYU",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "不具名的花",
+   "channel": "告五人Accusefive",
+   "uploader": "告五人Accusefive",
+   "track": "不具名的花",
+   "artist": "告五人",
+   "artists": [
+    "告五人"
+   ],
+   "album": "我肯定在幾百年前就說過愛你",
+   "release_year": 2019,
+   "release_date": "20190614",
+   "creator": "告五人",
+   "creators": [
+    "告五人"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "不具名的花",
+   "artist": "告五人",
+   "album": "我肯定在幾百年前就說過愛你",
+   "year": 2019
+  }
+ },
+ {
+  "id": "rhwHpIRsIu0",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "好不容易 (《華燈初上》片尾曲)",
+   "channel": "告五人Accusefive",
+   "uploader": "告五人Accusefive",
+   "track": "好不容易 (《華燈初上》片尾曲)",
+   "artist": "告五人",
+   "artists": [
+    "告五人"
+   ],
+   "album": "好不容易",
+   "release_year": 2021,
+   "release_date": "20211213",
+   "creator": "告五人",
+   "creators": [
+    "告五人"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "好不容易",
+   "artist": "告五人",
+   "album": "好不容易",
+   "year": 2021
+  },
+  "note": "the track itself carries the work note"
+ },
+ {
+  "id": "by4SYYWlhEs",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "夜に駆ける",
+   "channel": "YOASOBI",
+   "uploader": "YOASOBI",
+   "track": "夜に駆ける",
+   "artist": "YOASOBI, Ayase",
+   "artists": [
+    "YOASOBI",
+    "Ayase"
+   ],
+   "album": "夜に駆ける",
+   "release_year": 2019,
+   "release_date": "20191215",
+   "creator": "YOASOBI, Ayase",
+   "creators": [
+    "YOASOBI",
+    "Ayase"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "夜に駆ける",
+   "artist": "YOASOBI, Ayase",
+   "album": "夜に駆ける",
+   "year": 2019
+  }
+ },
+ {
+  "id": "RIq7Tz9nYD8",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "愛情轉移",
+   "channel": "Eason Chan",
+   "uploader": "Eason Chan",
+   "track": "愛情轉移",
+   "artist": "陳奕迅",
+   "artists": [
+    "陳奕迅"
+   ],
+   "album": "認了吧",
+   "release_year": 2006,
+   "release_date": "20070424",
+   "creator": "陳奕迅",
+   "creators": [
+    "陳奕迅"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "愛情轉移",
+   "artist": "陳奕迅",
+   "album": "認了吧",
+   "year": 2006
+  }
+ },
+ {
+  "id": "IgvDMB5fR-8",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "月亮代表我的心",
+   "channel": "鄧麗君 Teresa Teng テレサ・テン",
+   "uploader": "鄧麗君 Teresa Teng テレサ・テン",
+   "track": "月亮代表我的心",
+   "artist": "鄧麗君",
+   "artists": [
+    "鄧麗君"
+   ],
+   "album": "Greatest Hits Vol. 3",
+   "release_year": 1977,
+   "release_date": "19820101",
+   "creator": "鄧麗君",
+   "creators": [
+    "鄧麗君"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "月亮代表我的心",
+   "artist": "鄧麗君",
+   "album": "Greatest Hits Vol. 3",
+   "year": 1977
+  }
+ },
+ {
+  "id": "CAiPcCjUMrY",
+  "category": "official audio",
+  "ytdlp": {
+   "title": "月亮代表我的心",
+   "channel": "陈佳 - Topic",
+   "uploader": "陈佳 - Topic",
+   "track": "月亮代表我的心",
+   "artist": "陈佳",
+   "artists": [
+    "陈佳"
+   ],
+   "album": "又见邓丽君",
+   "release_year": 2017,
+   "release_date": "20170809",
+   "creator": "陈佳",
+   "creators": [
+    "陈佳"
+   ]
+  },
+  "provided_to_youtube": true,
+  "expected": {
+   "title": "月亮代表我的心",
+   "artist": "陈佳",
+   "album": "又见邓丽君",
+   "year": 2017
+  },
+  "note": "a ' - Topic' channel"
+ },
+ {
+  "id": "DYptgVvkVLQ",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "周杰倫 Jay Chou【晴天 Sunny Day】-Official Music Video",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "晴天 Sunny Day",
+   "artist": "周杰倫 Jay Chou",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "71NKZxTCuek",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "Jay Chou 周杰倫【湘女多情 The Girl from Hunan】Official Music Video",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "湘女多情 The Girl from Hunan",
+   "artist": "Jay Chou 周杰倫",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "v489sYYjtHI",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "周杰倫 Jay Chou【算什麼男人 What Kind of Man】Official MV (ft. 林依晨)",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "算什麼男人 What Kind of Man",
+   "artist": "周杰倫 Jay Chou, 林依晨",
+   "album": null,
+   "year": null
+  },
+  "note": "ft."
+ },
+ {
+  "id": "eZMH6Mo0f9A",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "Mayday五月天 [ 如果我們不曾相遇What If We Had Never Met ] Official Music Video",
+   "channel": "相信音樂BinMusic",
+   "uploader": "相信音樂BinMusic"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "如果我們不曾相遇What If We Had Never Met",
+   "artist": "Mayday五月天",
+   "album": null,
+   "year": null
+  },
+  "note": "label channel"
+ },
+ {
+  "id": "amv7CzCmHU0",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "Mayday五月天【第二人生】MV官方完整版",
+   "channel": "相信音樂BinMusic",
+   "uploader": "相信音樂BinMusic"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "第二人生",
+   "artist": "Mayday五月天",
+   "album": null,
+   "year": null
+  },
+  "note": "label channel"
+ },
+ {
+  "id": "6D79CYTxvOM",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "告五人 Accusefive 【愛人錯過 Somewhere in time】Official Music Video",
+   "channel": "告五人Accusefive",
+   "uploader": "告五人Accusefive"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "愛人錯過 Somewhere in time",
+   "artist": "告五人 Accusefive",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "IT35gZlLYXQ",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "告五人 Accusefive [ 我想要佔據你 How To Do ] Official Music Video",
+   "channel": "相信音樂BinMusic",
+   "uploader": "相信音樂BinMusic"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "我想要佔據你 How To Do",
+   "artist": "告五人 Accusefive",
+   "album": null,
+   "year": null
+  },
+  "note": "label channel"
+ },
+ {
+  "id": "cWZvojeFbXo",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "G.E.M.鄧紫棋【自由的你 Free to Be You】Official Music Video",
+   "channel": "GEM鄧紫棋",
+   "uploader": "GEM鄧紫棋"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "自由的你 Free to Be You",
+   "artist": "G.E.M.鄧紫棋",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "2BEFukvLZfI",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "G.E.M.鄧紫棋【很久以後 Long After】MV （電影《可不可以，你也剛好喜歡我》主題曲)",
+   "channel": "GEM鄧紫棋",
+   "uploader": "GEM鄧紫棋"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "很久以後 Long After",
+   "artist": "G.E.M.鄧紫棋",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "mNQwhIx_0CM",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "林俊傑 JJ Lin《交換餘生 No Turning Back》Official Music Video",
+   "channel": "JJ Lin林俊傑",
+   "uploader": "JJ Lin林俊傑",
+   "release_year": 2020,
+   "release_date": "20200916"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "交換餘生 No Turning Back",
+   "artist": "林俊傑 JJ Lin",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year without track"
+ },
+ {
+  "id": "S8mrBjLfCKI",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "林俊傑 JJ Lin - 友人說 Somebody (華納official 高畫質HD官方完整版MV)",
+   "channel": "JJ Lin林俊傑",
+   "uploader": "JJ Lin林俊傑"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "友人說 Somebody",
+   "artist": "林俊傑 JJ Lin",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "G97_rOdHcnY",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "林俊傑 JJ Lin【江南 River South】官方完整版 MV",
+   "channel": "太合音樂 Taihe Music-精選",
+   "uploader": "太合音樂 Taihe Music-精選"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "江南 River South",
+   "artist": "林俊傑 JJ Lin",
+   "album": null,
+   "year": null
+  },
+  "note": "label channel"
+ },
+ {
+  "id": "DrBQeUOdQ_Y",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "林俊傑 JJ Lin - 黑夜問白天 53‭ ‬Dawns (華納 Official HD 官方MV)",
+   "channel": "JJ Lin林俊傑",
+   "uploader": "JJ Lin林俊傑"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "黑夜問白天 53 Dawns",
+   "artist": "林俊傑 JJ Lin",
+   "album": null,
+   "year": null
+  },
+  "note": "U+202D U+202C in the title"
+ },
+ {
+  "id": "j1TTQREaZMg",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "JOLIN 蔡依林《Pleasure》Official Music Video",
+   "channel": "JOLIN 蔡依林",
+   "uploader": "JOLIN 蔡依林"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Pleasure",
+   "artist": "JOLIN 蔡依林",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "1yBjFEpG3xQ",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "田馥甄 Hebe Tien〈要去什麼地方 The Land of Maybe〉Official Music Video",
+   "channel": "Hebe Tien's Official Channel田馥甄官方專屬頻道",
+   "uploader": "Hebe Tien's Official Channel田馥甄官方專屬頻道"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "要去什麼地方 The Land of Maybe",
+   "artist": "田馥甄 Hebe Tien",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "PJJhHihvDpo",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "茄子蛋EggPlantEgg - 閣愛妳一擺 Love You One More Time (Official Music Video)",
+   "channel": "茄子蛋EggPlantEgg",
+   "uploader": "茄子蛋EggPlantEgg"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "閣愛妳一擺 Love You One More Time",
+   "artist": "茄子蛋EggPlantEgg",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "HQ_mU73VhEQ",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "盧廣仲 Crowd Lu 【幾分之幾 You Complete Me】 Official Music Video （花甲大人轉男孩電影主題曲）",
+   "channel": "添翼音樂 TEAM EAR MUSIC",
+   "uploader": "添翼音樂 TEAM EAR MUSIC"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "幾分之幾 You Complete Me",
+   "artist": "盧廣仲 Crowd Lu",
+   "album": null,
+   "year": null
+  },
+  "note": "label channel"
+ },
+ {
+  "id": "785sf7xodmY",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "黃奇斌 Ng KiPin - 若無你我欲去佗位 How Do I Go On Without You｜Official Music Video｜《96分鐘》電影主題曲",
+   "channel": "黃奇斌 Ng KiPin",
+   "uploader": "黃奇斌 Ng KiPin",
+   "release_year": 2025,
+   "release_date": "20250711"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "若無你我欲去佗位 How Do I Go On Without You",
+   "artist": "黃奇斌 Ng KiPin",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year without track"
+ },
+ {
+  "id": "JGwWNGJdvx8",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Ed Sheeran - Shape of You (Official Music Video)",
+   "channel": "Ed Sheeran",
+   "uploader": "Ed Sheeran"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Shape of You",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "87gWaABqGYs",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Ed Sheeran - Galway Girl [Official Music Video]",
+   "channel": "Ed Sheeran",
+   "uploader": "Ed Sheeran"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Galway Girl",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "AqAJLh9wuZ0",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Taylor Swift - The Man (Official Video)",
+   "channel": "Taylor Swift",
+   "uploader": "Taylor Swift",
+   "release_year": 2020,
+   "release_date": "20200227"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "The Man",
+   "artist": "Taylor Swift",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year without track"
+ },
+ {
+  "id": "6qro7TWqTV4",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Taylor Swift - You Belong With Me (Taylor's Version) (Music Video 4K)",
+   "channel": "Swift Leaks Backup",
+   "uploader": "Swift Leaks Backup"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "You Belong With Me (Taylor's Version)",
+   "artist": "Taylor Swift",
+   "album": null,
+   "year": null
+  },
+  "note": "reupload"
+ },
+ {
+  "id": "0bGE3IC-gDo",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "紅髮艾德 Ed Sheeran - Perfect 完美無瑕 (華納官方中字版)",
+   "channel": "華納音樂西洋日韓頻道",
+   "uploader": "華納音樂西洋日韓頻道"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect 完美無瑕",
+   "artist": "紅髮艾德 Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "label channel"
+ },
+ {
+  "id": "CWG-GDfejmY",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Ed Sheeran - Perfect [Official Audio]",
+   "channel": "ilovethatsongtoo",
+   "uploader": "ilovethatsongtoo"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "Official Audio reupload"
+ },
+ {
+  "id": "iKzRIweSBLA",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Ed Sheeran - Perfect [Official Lyric Video]",
+   "channel": "Ed Sheeran",
+   "uploader": "Ed Sheeran"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "lyric video"
+ },
+ {
+  "id": "Y4nEEZwckuU",
+  "category": "japanese mv",
+  "ytdlp": {
+   "title": "YOASOBI「群青」Official Music Video",
+   "channel": "YOASOBI",
+   "uploader": "YOASOBI",
+   "release_year": 2020,
+   "release_date": "20201201",
+   "creator": "YOASOBI, Echoes",
+   "creators": [
+    "YOASOBI",
+    "Echoes"
+   ]
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "群青",
+   "artist": "YOASOBI",
+   "album": null,
+   "year": null
+  },
+  "note": "creator without track"
+ },
+ {
+  "id": "TQ8WlA2GXbk",
+  "category": "japanese mv",
+  "ytdlp": {
+   "title": "Official髭男dism - Pretender［Official Video］",
+   "channel": "OFFICIAL HIGE DANDISM",
+   "uploader": "OFFICIAL HIGE DANDISM",
+   "release_year": 2019,
+   "release_date": "20190416"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Pretender",
+   "artist": "Official髭男dism",
+   "album": null,
+   "year": null
+  },
+  "note": "'Official' is part of the name"
+ },
+ {
+  "id": "kcelgrGY1h8",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "NewJeans (뉴진스) 'New Jeans' Official MV",
+   "channel": "HYBE LABELS",
+   "uploader": "HYBE LABELS"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "New Jeans",
+   "artist": "NewJeans (뉴진스)",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "D1PvIWdJ8xo",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "[MV] IU(아이유) _ Blueming(블루밍)",
+   "channel": "1theK (원더케이)",
+   "uploader": "1theK (원더케이)"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Blueming(블루밍)",
+   "artist": "IU(아이유)",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "JleoAppaxi0",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "IU 'Love wins all' MV",
+   "channel": "이지금 [IU Official]",
+   "uploader": "이지금 [IU Official]"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Love wins all",
+   "artist": "IU",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "MTw6TPEeOFo",
+  "category": "cover",
+  "ytdlp": {
+   "title": "周興哲【你，好不好？】翻唱 | Isaac Yong 楊征宇",
+   "channel": "Isaac Yong 楊征宇",
+   "uploader": "Isaac Yong 楊征宇"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "你，好不好？",
+   "artist": "周興哲",
+   "album": null,
+   "year": null
+  },
+  "note": "cover: the rule names the original singer"
+ },
+ {
+  "id": "nAzezLVX2TM",
+  "category": "cover",
+  "ytdlp": {
+   "title": "【喵了個藝】劉若英《後來》吉他彈唱翻唱 | 附譜TAB | Guitar Cover |",
+   "channel": "喵了个艺",
+   "uploader": "喵了个艺"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "後來",
+   "artist": "劉若英",
+   "album": null,
+   "year": null
+  },
+  "note": "cover: the rule names the original singer"
+ },
+ {
+  "id": "38NcMrmz1QI",
+  "category": "dance cover",
+  "ytdlp": {
+   "title": "[KPOP IN PUBLIC | ONE TAKE] NewJeans (뉴진스) - OMG | Dance Cover in LONDON",
+   "channel": "iKloud",
+   "uploader": "iKloud",
+   "release_year": 2026,
+   "release_date": "20260417"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "OMG",
+   "artist": "NewJeans (뉴진스)",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year is the upload year"
+ },
+ {
+  "id": "JdTa4TtH-0U",
+  "category": "dance cover",
+  "ytdlp": {
+   "title": "[KPOP IN PUBLIC SPAIN][ONE TAKE] NewJeans (뉴진스) 'New Jeans'// Dance Cover by W.O.W",
+   "channel": "W.O.W",
+   "uploader": "W.O.W",
+   "release_year": 2026,
+   "release_date": "20260622"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "New Jeans",
+   "artist": "NewJeans (뉴진스)",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year is the upload year"
+ },
+ {
+  "id": "55yfvBnPHg0",
+  "category": "dance cover",
+  "ytdlp": {
+   "title": "[K-POP IN PUBLIC VIENNA] - NEWJEANS ‘DITTO‘ - [ONE TAKE] [4K] [DEMONZ]",
+   "channel": "DemonZ",
+   "uploader": "DemonZ",
+   "release_year": 2026,
+   "release_date": "20261203"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "DITTO",
+   "artist": "NEWJEANS",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year is the upload year"
+ },
+ {
+  "id": "JKPVRyg01gg",
+  "category": "live",
+  "ytdlp": {
+   "title": "【周杰倫地表最強演唱會LIVE-晴天】 Jay Chou's The Invincible Concert LIVE (Sunny Day)",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "晴天",
+   "artist": "周杰倫",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "eIib9hh2UCE",
+  "category": "live",
+  "ytdlp": {
+   "title": "五月天 [ 突然好想見到你 ] Mayday live in the sky 線上演唱會",
+   "channel": "相信音樂BinMusic",
+   "uploader": "相信音樂BinMusic",
+   "release_year": 2020,
+   "release_date": "20200531"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "突然好想見到你",
+   "artist": "五月天",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "xfr_IZ65Bi4",
+  "category": "instrumental",
+  "ytdlp": {
+   "title": "Yiruma - River Flows in You x Kiss the Rain (Piano Cover by Riyandi Kusuma)",
+   "channel": "Riyandi Kusuma",
+   "uploader": "Riyandi Kusuma"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "River Flows in You x Kiss the Rain",
+   "artist": "Yiruma",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "L95MSV_wzLc",
+  "category": "instrumental",
+  "ytdlp": {
+   "title": "Photograph - Ed Sheeran (Piano Cover by Riyandi Kusuma)",
+   "channel": "Riyandi Kusuma",
+   "uploader": "Riyandi Kusuma"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Photograph",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist order: the rule gets it backwards"
+ },
+ {
+  "id": "seLQPcl7QCY",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "【高音質】周杰倫-晴天",
+   "channel": "Peculiar音樂",
+   "uploader": "Peculiar音樂"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "晴天",
+   "artist": "周杰倫",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "3-DteAHyRnI",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "晴天 周杰伦 (歌词版)",
+   "channel": "GM Lyric",
+   "uploader": "GM Lyric"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "晴天 周杰伦",
+   "artist": "GM Lyric",
+   "album": null,
+   "year": null
+  },
+  "note": "no separator: whole title, channel as artist"
+ },
+ {
+  "id": "h3ZAS2uiOaM",
+  "category": "not music",
+  "ytdlp": {
+   "title": "12/05晚間整點新聞",
+   "channel": "TVBS NEWS",
+   "uploader": "TVBS NEWS",
+   "release_year": 2026,
+   "release_date": "20261205"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "12/05晚間整點新聞",
+   "artist": "TVBS NEWS",
+   "album": null,
+   "year": null
+  },
+  "note": "release_year is the upload year"
+ },
+ {
+  "id": "jNQXAC9IVRw",
+  "category": "not music",
+  "ytdlp": {
+   "title": "Me at the zoo",
+   "channel": "jawed",
+   "uploader": "jawed"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Me at the zoo",
+   "artist": "jawed",
+   "album": null,
+   "year": null
+  }
+ },
+ {
+  "id": "cyyg148Z56g",
+  "category": "not music",
+  "ytdlp": {
+   "title": "【Tokyo Vlog Part 1】帶你們來日本東京看櫻花啦🌸Allen每天都要來一杯Bongen咖啡🫨LoFt好逛到忘記吃午餐😂搭新幹線🚄去熱海Atami一日遊 這裡的神社竟然有咖啡館☕️",
+   "channel": "May Ho",
+   "uploader": "May Ho"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "【Tokyo Vlog Part 1】帶你們來日本東京看櫻花啦🌸Allen每天都要來一杯Bongen咖啡🫨LoFt好逛到忘記吃午餐😂搭新幹線🚄去熱海Atami一日遊 這裡的神社竟然有咖啡館☕️",
+   "artist": "May Ho",
+   "album": null,
+   "year": null
+  },
+  "note": "expected title: the whole title"
+ },
+ {
+  "id": "AFHYo55Pj3U",
+  "category": "not music",
+  "ytdlp": {
+   "title": "享受吧一個人的旅行✨Tokyo solo trip vlog💕",
+   "channel": "MissCrazy Apple",
+   "uploader": "MissCrazy Apple"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "享受吧一個人的旅行✨Tokyo solo trip vlog💕",
+   "artist": "MissCrazy Apple",
+   "album": null,
+   "year": null
+  },
+  "note": "expected title: the whole title"
+ },
+ {
+  "id": "pqjBxTHm8j0",
+  "category": "not music",
+  "ytdlp": {
+   "title": "東京vlog🇯🇵5天4夜根本不夠！超靈驗小網神社⛩️六本木住宿、免排隊蛋包飯🍳和牛壽喜燒、必去居酒屋🏮",
+   "channel": "itsAmanda!",
+   "uploader": "itsAmanda!"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "東京vlog🇯🇵5天4夜根本不夠！超靈驗小網神社⛩️六本木住宿、免排隊蛋包飯🍳和牛壽喜燒、必去居酒屋🏮",
+   "artist": "itsAmanda!",
+   "album": null,
+   "year": null
+  },
+  "note": "expected title: the whole title"
+ }
+]

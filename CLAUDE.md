@@ -228,6 +228,7 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
   - yt-dlp splits the value of `--ppa` like a shell: when an FFmpeg filter contains commas, use double quotes outside and single quotes inside.
   - A URL given to yt-dlp first passes `urls.check` (http/https, the YouTube domain list) and comes after `--`.
   - Quality uses `-S res:N,vcodec:h264,acodec:m4a` with `--merge-output-format mp4`, not `height<=N` (which picks wrong for vertical videos). 4K has no H.264, so it is VP9 inside mp4, without re-encoding.
+- MP3 tags are written by a separate FFmpeg run after yt-dlp ends (`-c copy -metadata`), never with `--embed-metadata` / `--parse-metadata` (`0024`): their FROM is an output template, so a one-word value is read as a field name ("NA"), a trailing backslash fails the whole download and a newline cuts the rest off. Write to a new file and replace only on success; a failed write keeps the untagged MP3.
 - ffprobe doesn't ship with the app: adding an MP3 cover and merging an MP4 don't need it. Add it back when a later feature needs it.
 
 ### Packaging and installer (reasons in `docs/decisions/0018`)
