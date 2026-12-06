@@ -44,4 +44,5 @@
 - 放行暫停的程序用的是 `NtResumeProcess`，微軟沒有把它寫進正式文件（psutil 也用它）。哪天不能用了，退路是上面第二個做法。
 - 這段程式只能在 Windows 上執行；測試（CI 跑在 windows-latest）用 Python 子程序驗證「結束 Job」與「關掉控制代碼」都會帶走整棵樹。
 - App 被強制結束後，任務的暫存資料夾還在，要靠下次啟動時清理（`YtDlpEngine.remove_stale_temp`，由 3c 的啟動流程呼叫）。
-- 還沒驗證：打包後的 App；App 本身已經在別的 Job 裡的情況（Windows 8 以上支援巢狀 Job）。
+- 打包後的 App 已在 5a 實機驗收（2026-11-19，`階段5-交接.md` 第 2 節）：取消與用工作管理員結束 App 時，下載程序一起結束。
+- 還沒驗證：App 本身已經在別的 Job 裡的情況（Windows 8 以上支援巢狀 Job）。
