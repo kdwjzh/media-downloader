@@ -23,6 +23,7 @@ from app.domain.engine import (
 from app.domain.errors import ErrorCode
 from app.domain.media import Format, PlaylistInfo
 from app.domain.progress import Progress
+from app.domain.tags import Tags
 from app.domain.task import TaskStatus
 from app.services.media_info import MediaInfoService
 from app.services.ports import FinishedDownload
@@ -495,6 +496,43 @@ def test_lowering_the_limit_stops_nothing_and_takes_effect_as_downloads_end(make
     running[2].end(RESULT)
     q.started()
     assert q.statuses().count(S.DOWNLOADING) == 1
+
+
+# ---- tags
+
+
+@pytest.mark.parametrize("tags", [None, Tags(), Tags("歌", "歌手", "專輯", 2019)])
+def test_a_task_keeps_its_tags_through_cancel_readd_failure_and_retry(
+    q: Harness, tags: Tags | None
+) -> None:
+    q.media.remember(NEW_URL, "Title", THUMB)
+    [task_id] = q.service.add([NEW_URL], Format.MP3, 320, tags=tags)
+    download = q.started()
+    assert download.request.tags == tags
+    q.service.cancel(task_id)
+    download.wait_ended()
+    q.service.readd(task_id)
+    download = q.started()
+    assert download.request.tags == tags
+    download.end(EngineError(ErrorCode.NETWORK))
+    q.service.retry(task_id)
+    download = q.started()
+    assert download.request.tags == tags
+    used = Tags("what the engine used")
+    download.end(replace(RESULT, tags=used))
+    assert [record.tags for record in q.history.records] == [used]
+
+
+def test_tags_are_kept_while_a_task_is_looked_up(q: Harness) -> None:
+    q.service.add([NEW_URL], Format.MP3, 320, tags=Tags("歌"))
+    q.engine.answer_lookup()
+    assert q.started().request.tags == Tags("歌")
+
+
+def test_tags_for_several_urls_are_refused(q: Harness) -> None:
+    with pytest.raises(ValueError):
+        q.service.add([NEW_URL, NEW_URL], Format.MP3, 320, tags=Tags("歌"))
+    assert q.service.items() == []
 
 
 # ---- how a download ends

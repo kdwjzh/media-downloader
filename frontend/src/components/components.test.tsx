@@ -63,6 +63,7 @@ const info: MediaInfo = {
     { format: 'mp3', quality: 320, sizeBytes: 9 * MB },
     { format: 'mp4', quality: 720 },
   ],
+  tags: { title: 'A video', artist: 'A channel' },
 }
 
 async function send(event: BackendEvent) {

@@ -8,7 +8,7 @@ from typing import Any
 
 import pytest
 
-from app.domain.tags import SongSource, Tags, infer, one_line
+from app.domain.tags import MAX_TEXT, SongSource, Tags, from_user, infer, one_line
 
 SONGS = json.loads(
     (Path(__file__).parent / "fixtures/ytdlp/songs.json").read_text(encoding="utf-8")
@@ -154,3 +154,22 @@ def test_a_long_row_of_dashes_does_not_hang() -> None:
 def test_one_line() -> None:
     assert one_line(" 第一行\r\n第二行\t\x00三\u2028四 ") == "第一行 第二行 三 四"
     assert one_line("👩‍🎤 ☕️") == "👩‍🎤 ☕️"  # the joiners inside an emoji stay
+
+
+def test_tags_from_the_user_are_tidied() -> None:
+    values = {"title": " 第一行\n第二行 ", "artist": " \u200b", "album": None, "year": 2019}
+    assert from_user(values) == Tags("第一行 第二行", None, None, 2019)
+    assert from_user({}) == Tags()
+    assert from_user({"title": "歌" * MAX_TEXT}).title == "歌" * MAX_TEXT
+
+
+@pytest.mark.parametrize(
+    "values",
+    [
+        {"genre": "Pop"}, {"title": 1}, {"artist": ["a"]}, {"album": "歌" * (MAX_TEXT + 1)},
+        {"year": "2019"}, {"year": True}, {"year": 2019.0}, {"year": 999}, {"year": 10000},
+    ],
+)  # fmt: skip
+def test_tags_the_user_cannot_give(values: dict[str, object]) -> None:
+    with pytest.raises((ValueError, TypeError)):
+        from_user(values)

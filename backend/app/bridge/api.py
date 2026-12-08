@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING
 
 from app.bridge import shapes
 from app.bridge.events import EventSender
+from app.domain import tags as song_tags
 from app.domain.engine import EngineError
 from app.domain.errors import ErrorCode
 from app.domain.media import Format
@@ -91,9 +92,15 @@ class BridgeApi:
     def lookup(self, url: str) -> Reply:
         return _run("lookup", lambda: shapes.lookup(self._backend.media_info.lookup(url)))
 
-    def add_to_queue(self, urls: list[str], format: str, quality: int) -> Reply:
+    def add_to_queue(
+        self, urls: list[str], format: str, quality: int, tags: dict[str, object] | None = None
+    ) -> Reply:
         def work() -> object:
-            ids = self._backend.queue.add(_strings(urls), Format(format), quality)
+            # {} is not None: the user emptied every field, so nothing is written.
+            confirmed = None if tags is None else song_tags.from_user(tags)
+            ids = self._backend.queue.add(
+                _strings(urls), Format(format), quality, tags=confirmed
+            )
             return {"taskIds": ids}
 
         return _run("add_to_queue", work)

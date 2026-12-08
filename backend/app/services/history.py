@@ -29,7 +29,7 @@ class HistoryService:
         requeue: Callable[[HistoryRecord], str | None],
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
-        """requeue adds a record's URL to the queue with its format and quality, without
+        """requeue adds a record's URL to the queue with its format, quality and tags, without
         making them the "last used" ones, and returns the new task id."""
         self._store = store
         self._thumbnails = thumbnails
@@ -50,7 +50,9 @@ class HistoryService:
             self._now().strftime("%Y-%m-%dT%H:%M:%SZ"),
             data_url(thumb) if thumb else None,
         )
-        self._store.add(HistoryRecord(entry, download.file_path, download.thumb), thumb)
+        self._store.add(
+            HistoryRecord(entry, download.file_path, download.thumb, download.tags), thumb
+        )
         try:
             self._emit(HistoryAdded(entry))
         except Exception:

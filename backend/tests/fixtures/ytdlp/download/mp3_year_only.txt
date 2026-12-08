@@ -1,0 +1,54 @@
+[youtube] Extracting URL: https://www.youtube.com/watch?v=Y4nEEZwckuU
+[youtube] Y4nEEZwckuU: Downloading webpage
+[youtube] Y4nEEZwckuU: Downloading tv samsung player API JSON
+[youtube] Y4nEEZwckuU: Downloading visionos player API JSON
+[youtube] Y4nEEZwckuU: Downloading player 4478f82b-main
+[youtube] [jsc:deno] Solving JS challenges using deno
+WARNING: [youtube] [jsc] Error solving 2 challenge requests using "deno" provider: Error running deno process (returncode: 1): [0m[1m[31merror[0m: Uncaught (in promise) TypeError: a.addOnDisposeCallback is not a function
+    at [0m[1m[3mObject.g.W[0m ([0m[36meval at <anonymous> (file:///<REPO>/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m4495[0m:[0m[33m7[0m)
+    at new [0m[1m[3miD[0m ([0m[36meval at <anonymous> (file:///<REPO>/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m20848[0m:[0m[33m7[0m)
+    at [0m[1m[3meval[0m ([0m[36meval at <anonymous> (file:///<REPO>/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m93644[0m:[0m[33m13[0m)
+    at [0m[1m[3meval[0m ([0m[36meval at <anonymous> (file:///<REPO>/$deno$stdin.js:58:6268)[0m, [0m[36m<anonymous>[0m:[0m[33m131711[0m:[0m[33m3[0m)
+    at [0m[2m[38;5;245mfile:///<REPO>/[0m[0m[36m$deno$stdin.js[0m:[0m[33m58[0m:[0m[33m6289[0m
+    at [0m[2m[38;5;245mfile:///<REPO>/[0m[0m[36m$deno$stdin.js[0m:[0m[33m58[0m:[0m[33m6295[0m
+    at [0m[2m[38;5;245mfile:///<REPO>/[0m[0m[36m$deno$stdin.js[0m:[0m[33m59[0m:[0m[33m36[0m.
+         requests = [JsChallengeRequest(type=<JsChallengeType.N: 'n'>, input=NChallengeInput(player_url='https://www.youtube.com/s/player/4478f82b/player_ias.vflset/en_US/base.js', challenges=['SmjYS7AaOPMd6NjeWu', '6TgkjbqW7oeef70qRJ']), video_id='Y4nEEZwckuU'), JsChallengeRequest(type=<JsChallengeType.SIG: 'sig'>, input=SigChallengeInput(player_url='https://www.youtube.com/s/player/4478f82b/player_ias.vflset/en_US/base.js', challenges=['\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghij', '\x00\x01\x02\x03\x04\x05\x06\x07\x08\t\n\x0b\x0c\r\x0e\x0f\x10\x11\x12\x13\x14\x15\x16\x17\x18\x19\x1a\x1b\x1c\x1d\x1e\x1f !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdef']), video_id='Y4nEEZwckuU')]
+         Please report this issue on  https://github.com/yt-dlp/yt-dlp/issues?q= , filling out the appropriate issue template. Confirm you are on the latest version using  yt-dlp -U
+WARNING: [youtube] Y4nEEZwckuU: Signature solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+WARNING: [youtube] Y4nEEZwckuU: n challenge solving failed: Some formats may be missing. Ensure you have a supported JavaScript runtime and challenge solver script distribution installed. Review any warnings presented before this message. For more details, refer to  https://github.com/yt-dlp/yt-dlp/wiki/EJS
+[youtube] Y4nEEZwckuU: Downloading m3u8 information
+[info] Y4nEEZwckuU: Downloading 1 format(s): 251
+[info] Downloading video thumbnail 44 ...
+[info] Writing video thumbnail 44 to: <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.webp
+MD-SONG {"title": "YOASOBI\u300c\u7fa4\u9752\u300dOfficial Music Video", "channel": "YOASOBI", "uploader": "YOASOBI", "release_year": 2020}
+MD-NAME <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.webm
+MD-SIZES [] {"format_id": "251", "filesize": 4224378, "filesize_approx": 4224364}
+MD-PP {"status": "started", "postprocessor": "ThumbnailsConvertor"}
+[ThumbnailsConvertor] Converting thumbnail "<TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.webp" to jpg
+MD-PP {"status": "finished", "postprocessor": "ThumbnailsConvertor"}
+Deleting original file <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.webp (pass -k to keep)
+[download] Destination: <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.webm
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 1024, "total_bytes": 4224378, "speed": 342337.58138051967}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 3072, "total_bytes": 4224378, "speed": 792478.1282981733}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 7168, "total_bytes": 4224378, "speed": 1670729.150986385}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 15360, "total_bytes": 4224378, "speed": 3318969.1123589715}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 31744, "total_bytes": 4224378, "speed": 5233852.988560871}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 64512, "total_bytes": 4224378, "speed": 7938475.5654393425}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 130048, "total_bytes": 4224378, "speed": 6518413.558699809}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 261120, "total_bytes": 4224378, "speed": 9163842.701585576}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 523264, "total_bytes": 4224378, "speed": 14441852.261999078}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 1047552, "total_bytes": 4224378, "speed": 23446596.709649187}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 2096128, "total_bytes": 4224378, "speed": 32387442.78066876}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 4193280, "total_bytes": 4224378, "speed": 48299009.40040533}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 4224378, "total_bytes": 4224378, "speed": 48143044.935704485}
+MD-DL {"format_id": "251"} {"status": "finished", "downloaded_bytes": 4224378, "total_bytes": 4224378, "speed": 33351200.517466802}
+MD-PP {"status": "started", "postprocessor": "ExtractAudio"}
+[ExtractAudio] Destination: <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.mp3
+MD-PP {"status": "finished", "postprocessor": "ExtractAudio"}
+Deleting original file <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.webm (pass -k to keep)
+MD-PP {"status": "started", "postprocessor": "EmbedThumbnail"}
+[EmbedThumbnail] ffmpeg: Adding thumbnail to "<TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.mp3"
+MD-PP {"status": "finished", "postprocessor": "EmbedThumbnail"}
+MD-PP {"status": "started", "postprocessor": "MoveFiles"}
+MD-PP {"status": "finished", "postprocessor": "MoveFiles"}
+MD-FILE <TEMP>\dl\ja_mv\YOASOBI「群青」Official Music Video.mp3

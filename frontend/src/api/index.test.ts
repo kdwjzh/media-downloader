@@ -81,6 +81,13 @@ test.each(CALLS)('%s calls %s with its arguments and hands back the reply', asyn
   expect(py[command]).toHaveBeenCalledExactlyOnceWith(...args)
 })
 
+test('addToQueue passes tags on when there are any', async () => {
+  const py = python({ add_to_queue: { ok: true, data: { taskIds: ['t1'] } } })
+  const { api } = await load(py)
+  await api.addToQueue(['u1'], 'mp3', 320, { title: 'T', year: 2019 })
+  expect(py.add_to_queue).toHaveBeenCalledExactlyOnceWith(['u1'], 'mp3', 320, { title: 'T', year: 2019 })
+})
+
 test('every command of the contract has a function', () => {
   expect(CALLS).toHaveLength(25)
 })

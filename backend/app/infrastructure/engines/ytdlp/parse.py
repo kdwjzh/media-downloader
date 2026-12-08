@@ -20,6 +20,7 @@ from app.domain.media import (
     PlaylistEntry,
     PlaylistInfo,
 )
+from app.domain.tags import SongSource, infer
 from app.infrastructure.engines.ytdlp import args
 from app.infrastructure.engines.ytdlp.errors import classify
 from app.infrastructure.engines.ytdlp.urls import PLATFORM
@@ -32,11 +33,33 @@ def _size(fmt: Json) -> int | None:
     return int(size) if size else None
 
 
+def _text(value: object) -> str | None:
+    return value if isinstance(value, str) else None
+
+
+def song(data: Json) -> SongSource:
+    """The same fields in a lookup and in the SONG line of a download. Never creator(s): those
+    can be the channels that uploaded the video together."""
+    artists = data.get("artists")
+    if not artists or not isinstance(artists, list):
+        artists = [data.get("artist")]
+    year = data.get("release_year")
+    return SongSource(
+        video_title=_text(data.get("title")) or "",
+        channel=_text(data.get("channel")) or _text(data.get("uploader")),
+        song_title=_text(data.get("track")),
+        artists=tuple(a for a in artists if isinstance(a, str)),
+        album=_text(data.get("album")),
+        year=year if isinstance(year, int) else None,
+    )
+
+
 class DownloadOutput:
     """Feed it the output lines of one download (stdout and stderr together), in order."""
 
     def __init__(self) -> None:
-        self.name: str | None = None  # printed before any data moves
+        self.song: SongSource | None = None  # printed before any data moves, like the name
+        self.name: str | None = None
         self.file: str | None = None  # the finished file, printed at the very end
         self._format_ids: list[str] = []
         self._attempt = 0
@@ -60,6 +83,11 @@ class DownloadOutput:
             ):
                 self._post_processing = True
                 return PostProcessing()
+        elif line.startswith(args.SONG):
+            try:
+                self.song = song(json.loads(line[len(args.SONG) :]))
+            except (ValueError, TypeError, AttributeError):
+                pass  # only the tags depend on it, not the download
         elif line.startswith(args.NAME):
             self.name = line[len(args.NAME) :]
         elif line.startswith(args.FILE):
@@ -214,6 +242,7 @@ def info(url: str, stdout: str) -> MediaInfo | PlaylistInfo:
         options=options(data),
         channel=channel,
         thumb=data.get("thumbnail"),
+        tags=infer(song(data)),
     )
 
 

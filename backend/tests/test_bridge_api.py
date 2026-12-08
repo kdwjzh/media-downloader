@@ -16,6 +16,7 @@ from app.domain.history import HistoryEntry
 from app.domain.media import Format, FormatOption, MediaInfo, PlaylistEntry, PlaylistInfo
 from app.domain.progress import Progress
 from app.domain.settings import Language, Settings
+from app.domain.tags import Tags
 from app.domain.task import TaskStatus
 from app.services.external import Opened
 from app.services.queue import QueueItem
@@ -115,7 +116,7 @@ def test_no_exception_ever_reaches_the_page(
 ) -> None:
     class Broken:
         def __getattr__(self, name: str) -> Callable[..., object]:
-            def fail(*args: object) -> object:
+            def fail(*args: object, **kwargs: object) -> object:
                 raise RuntimeError("a bug")
 
             return fail
@@ -144,6 +145,9 @@ def test_an_engine_error_replies_with_its_code(stage: Stage, code: ErrorCode) ->
         ("add_to_queue", ("https://youtu.be/x", "mp3", 320)),  # a string, not a list
         ("add_to_queue", ([1], "mp3", 320)),
         ("add_to_queue", (["https://youtu.be/x"], "wav", 320)),
+        ("add_to_queue", (["https://youtu.be/x"], "mp3", 320, ["title"])),
+        ("add_to_queue", (["https://youtu.be/x"], "mp3", 320, {"genre": "Pop"})),
+        ("add_to_queue", (["https://youtu.be/x"], "mp3", 320, {"year": "2019"})),
         ("update_settings", (["maxConcurrent"],)),
     ],
 )
@@ -163,6 +167,7 @@ def test_lookup_of_a_video_with_every_field(stage: Stage) -> None:
         "https://www.youtube.com/watch?v=a", "歌", 42, "youtube",
         (FormatOption(Format.MP3, 128, 672000), FormatOption(Format.MP4, 1080, 20111077)),
         channel="頻道", thumb="https://i.ytimg.com/vi/a/maxresdefault.jpg",
+        tags=Tags("歌", "歌手", "專輯", 2019),
     )  # fmt: skip
     assert stage.api.lookup("youtu.be/a") == {
         "ok": True,
@@ -179,6 +184,7 @@ def test_lookup_of_a_video_with_every_field(stage: Stage) -> None:
                     {"format": "mp3", "quality": 128, "sizeBytes": 672000},
                     {"format": "mp4", "quality": 1080, "sizeBytes": 20111077},
                 ],
+                "tags": {"title": "歌", "artist": "歌手", "album": "專輯", "year": 2019},
             },
         },
     }
@@ -195,7 +201,7 @@ def test_lookup_leaves_out_what_has_no_value(stage: Stage) -> None:
             "kind": "video",
             "info": {
                 "url": "u", "title": "t", "durationSec": 0, "platform": "youtube",
-                "options": [{"format": "mp4", "quality": 720}],
+                "options": [{"format": "mp4", "quality": 720}], "tags": {},
             },
         },
     }  # fmt: skip
@@ -251,7 +257,23 @@ def test_add_to_queue(stage: Stage) -> None:
         "ok": True,
         "data": {"taskIds": ["a1", "a2"]},
     }
-    stage.queue.add.assert_called_once_with(["u1", "u2"], Format.MP4, 1080)
+    stage.queue.add.assert_called_once_with(["u1", "u2"], Format.MP4, 1080, tags=None)
+
+
+@pytest.mark.parametrize(
+    ("sent", "tags"),
+    [
+        (None, None),  # left out: worked out by the engine
+        ({}, Tags()),  # every field emptied: none are written
+        ({"title": " 歌\n名 ", "artist": "", "year": 2019}, Tags("歌 名", year=2019)),
+    ],
+)
+def test_add_to_queue_with_tags(
+    stage: Stage, sent: dict[str, object] | None, tags: Tags | None
+) -> None:
+    stage.queue.add.return_value = ["a1"]
+    assert stage.api.add_to_queue(["u"], "mp3", 320, sent)["ok"] is True
+    stage.queue.add.assert_called_once_with(["u"], Format.MP3, 320, tags=tags)
 
 
 def test_add_to_queue_while_closing_adds_nothing(stage: Stage) -> None:

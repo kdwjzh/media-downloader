@@ -1,13 +1,16 @@
-"""Builds yt-dlp command lines. Every argument here is backed by docs/技術驗證.md."""
+"""Builds the command lines of yt-dlp, and of the FFmpeg run that writes an MP3's tags.
+Every argument here is backed by docs/技術驗證.md or docs/1.1-技術驗證.md."""
 
 from pathlib import Path
 
 from app.domain.engine import DownloadRequest
 from app.domain.media import Format
+from app.domain.tags import Tags
 from app.infrastructure import binaries
 
 # Prefixes of the lines we ask yt-dlp to print; parse.py reads them back.
 NAME, SIZES, FILE, DL, PP = "MD-NAME ", "MD-SIZES ", "MD-FILE ", "MD-DL ", "MD-PP "
+SONG = "MD-SONG "
 
 # Titles longer than a path component can hold make the download fail (item 15).
 TRIM = 100
@@ -77,6 +80,8 @@ def download(request: DownloadRequest, task_dir: Path) -> list[str]:
         "--trim-filenames",
         str(TRIM),
         "--print",
+        f"before_dl:{SONG}%(.{{title,channel,uploader,track,artist,artists,album,release_year}})j",
+        "--print",
         f"before_dl:{NAME}%(filename)s",
         "--print",
         f"before_dl:{SIZES}%(requested_formats.:.{{format_id,filesize,filesize_approx}})j"
@@ -94,6 +99,20 @@ def download(request: DownloadRequest, task_dir: Path) -> list[str]:
         "--",  # so a URL starting with - can never be read as an option
         request.url,
     ]
+
+
+def write_tags(source: Path, target: Path, tags: Tags) -> list[str]:
+    """Copies an MP3 with its cover and adds the tags that have a value (ADR 0024)."""
+    values = {"title": tags.title, "artist": tags.artist, "album": tags.album,
+              "date": tags.year}  # fmt: skip
+    return [
+        str(binaries.ffmpeg()), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
+        "-f", "mp3", "-i", str(source), "-map", "0", "-c", "copy",
+        "-id3v2_version", "3", "-write_id3v1", "0",
+        *(part for name, value in values.items() if value is not None
+          for part in ("-metadata", f"{name}={value}")),
+        "-f", "mp3", str(target),
+    ]  # fmt: skip
 
 
 def version() -> list[str]:

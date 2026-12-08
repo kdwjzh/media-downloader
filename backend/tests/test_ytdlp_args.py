@@ -7,6 +7,7 @@ import pytest
 from app.domain.engine import DownloadRequest, EngineError
 from app.domain.errors import ErrorCode
 from app.domain.media import Format
+from app.domain.tags import Tags
 from app.infrastructure.engines.ytdlp import args, urls
 
 
@@ -127,7 +128,18 @@ def test_download_stays_in_the_task_folder_and_prints_what_the_engine_reads() ->
     # --print makes yt-dlp quiet, which hides progress and the retry lines.
     assert "--no-quiet" in command and "--progress" in command and "--newline" in command
     printed = [command[i + 1] for i, part in enumerate(command) if part == "--print"]
-    assert [p.split(":")[0] for p in printed] == ["before_dl", "before_dl", "after_move"]
+    assert [p.split(":")[0] for p in printed] == ["before_dl"] * 3 + ["after_move"]
+
+
+def test_writing_tags_copies_everything_and_adds_only_what_has_a_value() -> None:
+    source, target = Path("C:\\dl\\song.mp3"), Path("C:\\dl\\new.tmp")
+    command = args.write_tags(source, target, Tags('-y "a"', "=b", None, 2019))
+    assert Path(command[0]).is_absolute() and command[0].endswith("ffmpeg.exe")
+    assert follows(command, "-i") == str(source) and command[-1] == str(target)
+    assert follows(command, "-map") == "0" and follows(command, "-c") == "copy"  # with the cover
+    assert follows(command, "-id3v2_version") == "3" and follows(command, "-write_id3v1") == "0"
+    given = [command[i + 1] for i, part in enumerate(command) if part == "-metadata"]
+    assert given == ['title=-y "a"', "artist==b", "date=2019"]  # one argument each, as they are
 
 
 def test_engine_offers_the_domain_interface_and_refuses_bad_urls_before_starting() -> None:

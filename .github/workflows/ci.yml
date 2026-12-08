@@ -28,7 +28,19 @@ jobs:
         working-directory: backend
       - run: npm ci
         working-directory: frontend
+      - name: Show the system locale
+        run: |
+          "System locale: $((Get-WinSystemLocale).Name)"
+          "User culture: $((Get-Culture).Name)"
+          "ANSI code page: $(Get-ItemPropertyValue HKLM:\SYSTEM\CurrentControlSet\Control\Nls\CodePage ACP)"
+      # The tests that write MP3 tags need it and fail without it.
+      - name: Fetch FFmpeg
+        run: uv run --project backend python scripts/fetch_binaries.py --only-ffmpeg
       - run: uv run --project backend python scripts/check.py
+      # check.py ran them already; this lists them by name, so the log shows none was skipped.
+      - name: List the tests that write MP3 tags
+        run: uv run pytest -v tests/test_write_tags.py
+        working-directory: backend
 
   gitleaks:
     # Scans every commit, not just the pushed ones. --redact keeps findings out of the log.

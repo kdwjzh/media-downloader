@@ -38,6 +38,14 @@ export interface FormatOption {
   sizeBytes?: number
 }
 
+/** Song tags of an MP3. A field without a value is not written. */
+export interface Tags {
+  title?: string
+  artist?: string
+  album?: string
+  year?: number
+}
+
 export interface MediaInfo {
   url: string
   title: string
@@ -47,6 +55,8 @@ export interface MediaInfo {
   /** Everything this video offers: the three MP3 bitrates and the heights it really has. */
   options: FormatOption[]
   thumb?: string
+  /** What an MP3 of it gets when addToQueue() is called without tags. */
+  tags: Tags
 }
 
 export type Preview =

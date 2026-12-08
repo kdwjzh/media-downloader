@@ -6,6 +6,8 @@ used. Existing files are kept; delete bin/ to fetch again.
 Run from anywhere:  python scripts/fetch_binaries.py
 Packaging uses:     python scripts/fetch_binaries.py --dest build/bin --no-ffprobe
 (the installer does not ship ffprobe: MP3 covers and MP4 merging do not need it)
+CI uses:            python scripts/fetch_binaries.py --only-ffmpeg
+(backend/tests/test_write_tags.py runs the real FFmpeg, the build the installer ships)
 """
 
 import argparse
@@ -116,13 +118,16 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dest", type=Path, default=DEST)
     parser.add_argument("--no-ffprobe", action="store_true")
+    parser.add_argument("--only-ffmpeg", action="store_true", help="ffmpeg.exe and nothing else")
     options = parser.parse_args()
     dest: Path = options.dest
     assert find_hash(f"{'a' * 64}  other\n{'B' * 64} *x.exe\n", "x.exe") == "b" * 64
     assert find_hash(f"Hash : {'C' * 64}\r\nPath : C:\\a\\x.zip\r\n", "x.zip") == "c" * 64
     dest.mkdir(parents=True, exist_ok=True)
     for url, checksum_url, members in ASSETS:
-        if options.no_ffprobe:
+        if options.only_ffmpeg and not url.startswith(FFMPEG):
+            continue
+        if options.no_ffprobe or options.only_ffmpeg:
             members = {k: v for k, v in members.items() if k != FFPROBE}
         fetch(dest, url, checksum_url, members)
     for exe in sorted(dest.glob("*.exe")):

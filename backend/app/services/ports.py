@@ -12,6 +12,7 @@ from typing import Protocol
 from app.domain.engine import OnDuplicate
 from app.domain.history import HistoryEntry, HistoryRecord
 from app.domain.media import Format
+from app.domain.tags import Tags
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ class FinishedDownload:
     size_bytes: int
     file_path: str
     thumb: str | None = None
+    tags: Tags | None = None  # see DownloadResult
 
 
 class QueueSettings(Protocol):

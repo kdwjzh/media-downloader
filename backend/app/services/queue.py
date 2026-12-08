@@ -32,6 +32,7 @@ from app.domain.engine import (
 from app.domain.errors import ErrorCode, InvalidTransition
 from app.domain.media import Format, MediaInfo, PlaylistInfo
 from app.domain.progress import Progress
+from app.domain.tags import Tags
 from app.domain.task import DownloadTask, TaskStatus
 from app.services.media_info import MediaInfoService, normalize
 from app.services.ports import FinishedDownload, HistoryRecorder, QueueSettings
@@ -86,6 +87,7 @@ QueueEvent = TasksChanged | TasksRemoved | TaskProgress
 class _Entry:
     task: DownloadTask
     dest_dir: str  # decided when the task was added; a later change of folder does not move it
+    tags: Tags | None = None  # given when it was added; None: the engine works them out
     # Changes whenever a lookup or download of this task starts or is given up on. Whatever
     # arrives from an earlier run is ignored.
     run: int = 0
@@ -135,14 +137,22 @@ class QueueService:
                 log.exception("could not clean temporary folders")
 
     def add(
-        self, urls: Sequence[str], format: Format, quality: int, remember: bool = True
+        self,
+        urls: Sequence[str],
+        format: Format,
+        quality: int,
+        remember: bool = True,
+        tags: Tags | None = None,
     ) -> list[str]:
         """Returns the new task ids. Raises EngineError(INVALID_URL) when any URL is not
-        http(s), ValueError for a quality the format does not have; nothing is added then.
+        http(s), ValueError for a quality the format does not have or tags for more than one
+        URL; nothing is added then.
         remember=False is for "download again" from the history."""
         urls = [normalize(url) for url in urls]
         if not urls:
             raise ValueError("no URLs")
+        if tags is not None and len(urls) > 1:
+            raise ValueError("tags belong to one song")
         for url in urls:
             _require_http(url)
         tasks = []
@@ -154,7 +164,7 @@ class QueueService:
             if self._closing:
                 return []
             dest_dir = self._settings.download_dir
-            entries = [_Entry(task, dest_dir) for task in tasks]
+            entries = [_Entry(task, dest_dir, tags) for task in tasks]
             for entry in entries:
                 self._entries[entry.task.id] = entry
                 if entry.task.status is TaskStatus.FETCHING:
@@ -270,6 +280,7 @@ class QueueService:
                 task.quality,
                 entry.dest_dir,
                 self._settings.on_duplicate,  # read now, so a changed rule applies to waiting tasks
+                entry.tags,
             )
             worker = threading.Thread(
                 target=self._download, args=(request, entry.run), daemon=True
@@ -387,6 +398,7 @@ class QueueService:
                     outcome.size_bytes,
                     outcome.file_path,
                     task.thumb,
+                    outcome.tags,
                 )
             if isinstance(outcome, DownloadCancelled):
                 task.cancel()  # stopped by something other than cancel()

@@ -36,6 +36,9 @@ jobs:
         working-directory: backend
       - run: npm ci
         working-directory: frontend
+      # The tests that write MP3 tags need it and fail without it.
+      - name: Fetch FFmpeg
+        run: uv run --project backend python scripts/fetch_binaries.py --only-ffmpeg
       - run: uv run --project backend python scripts/check.py
 
       # The runner has Inno Setup 6; the build needs the 7.1.1 it was made with.

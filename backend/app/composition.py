@@ -77,7 +77,9 @@ def build(
     def requeue(record: HistoryRecord) -> str | None:
         entry = record.entry
         media_info.remember(entry.url, entry.title, record.thumb_url)
-        added = queue.add([entry.url], entry.format, entry.quality, remember=False)
+        added = queue.add(
+            [entry.url], entry.format, entry.quality, remember=False, tags=record.tags
+        )
         return added[0] if added else None
 
     settings = SettingsService(

@@ -19,6 +19,7 @@ from app.domain.history import HistoryEntry
 from app.domain.media import FormatOption, MediaInfo, PlaylistEntry, PlaylistInfo
 from app.domain.progress import Progress
 from app.domain.settings import Settings
+from app.domain.tags import Tags
 from app.services.queue import QueueItem
 from app.services.updates import (
     AboutInfo,
@@ -63,6 +64,7 @@ def queue_item_fields() -> Fields:
     ("name", "expected"),
     [
         ("FormatOption", lambda: py_fields(FormatOption)),
+        ("Tags", lambda: py_fields(Tags)),
         ("MediaInfo", lambda: py_fields(MediaInfo)),
         ("PlaylistEntry", lambda: py_fields(PlaylistEntry)),
         ("PlaylistInfo", lambda: py_fields(PlaylistInfo)),

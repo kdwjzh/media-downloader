@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- MP3 files now get song tags automatically: title and artist, plus album and year when YouTube provides the song's data. Without that data, title and artist are worked out from the video title and the channel name. Downloading a song again from the history uses the same tags.
+
 ## [1.0.2] - 2026-11-27
 
 ### Fixed

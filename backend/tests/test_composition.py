@@ -8,9 +8,13 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from fake_engine import WAIT, FakeEngine
 
 from app.composition import Backend, Event, build
+from app.domain.engine import DownloadResult
 from app.domain.media import Format
+from app.domain.tags import Tags
+from app.services.ports import FinishedDownload
 from app.services.settings import SettingsChanged
 
 
@@ -51,3 +55,18 @@ def test_the_services_work_together_on_real_files(
     assert "Media Downloader" in (tmp_path / "local" / "logs" / "app.log").read_text("utf-8")
     components = [component.name for component, _ in backend.updates._components]
     assert components == ["yt-dlp", "FFmpeg", "Deno", "Noto Sans TC", "Bricolage Grotesque"]
+
+
+def test_download_again_hands_the_engine_the_tags_of_the_history(
+    monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest, tmp_path: Path
+) -> None:
+    engine = FakeEngine()
+    monkeypatch.setattr("app.composition.YtDlpEngine", lambda: engine)
+    backend: Backend = request.getfixturevalue("backend")  # built with that engine
+    backend.settings.set_download_dir(str(tmp_path))
+    url, tags = "https://www.youtube.com/watch?v=abc", Tags("歌", "歌手")
+    backend.history.record(FinishedDownload(url, "T", Format.MP3, 320, 1, "x.mp3", None, tags))
+    backend.history.redownload(backend.history.list()[0].id)
+    download = engine.started.get(timeout=WAIT)
+    assert (download.request.url, download.request.tags) == (url, tags)
+    download.end(DownloadResult("y.mp3", 1, tags=tags))

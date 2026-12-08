@@ -5,7 +5,10 @@ A word goes into the noise lists only when a real title in tests/fixtures/ytdlp/
 (the traditional / simplified form of the same word is the one exception)."""
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
+
+MAX_TEXT = 500  # of a tag the user typed; Windows limits a whole command line to 32,767
 
 
 @dataclass(frozen=True)
@@ -76,6 +79,26 @@ _CHANNEL_END = re.compile(
 def one_line(text: str) -> str:
     """The text without invisible characters, with line breaks and runs of blanks as one space."""
     return _BLANK.sub(" ", _INVISIBLE.sub("", text)).strip()
+
+
+def from_user(values: Mapping[str, object]) -> Tags:
+    """The tags the user confirmed, tidied. A field that is missing or blank has no value and
+    is not written. Raises ValueError or TypeError for anything that is not such tags."""
+    tags = Tags(**values)  # type: ignore[arg-type]  # an unknown name is a TypeError
+
+    def tidy(text: object) -> str | None:
+        if text is None:
+            return None
+        if not isinstance(text, str):
+            raise TypeError("a tag is not text")
+        text = one_line(text)
+        if len(text) > MAX_TEXT:
+            raise ValueError("a tag is too long")
+        return text or None
+
+    if tags.year is not None and (type(tags.year) is not int or not 1000 <= tags.year <= 9999):
+        raise ValueError("not a year")
+    return Tags(tidy(tags.title), tidy(tags.artist), tidy(tags.album), tags.year)
 
 
 def infer(source: SongSource) -> Tags:

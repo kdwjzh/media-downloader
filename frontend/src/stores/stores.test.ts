@@ -43,6 +43,7 @@ const video = (url: string, heights = [360, 720, 1080]): MediaInfo => ({
     { format: 'mp3', quality: 320 },
     ...heights.map((quality) => ({ format: 'mp4' as const, quality })),
   ],
+  tags: {},
 })
 const found = (info: MediaInfo) => ok<LookupResult>({ kind: 'video', info })
 

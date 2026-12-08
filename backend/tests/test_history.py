@@ -1,7 +1,10 @@
 """HistoryService on a real SQLite file in a temporary folder. No network: thumbnails come
 from a fake."""
 
+import sqlite3
 import threading
+from contextlib import closing
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -10,6 +13,7 @@ from fakes import JPEG, FakeThumbnails
 
 from app.domain.history import HistoryRecord, data_url
 from app.domain.media import Format
+from app.domain.tags import Tags
 from app.infrastructure.storage.history_db import HistoryDb
 from app.services.history import HistoryAdded, HistoryService
 from app.services.ports import FinishedDownload
@@ -115,6 +119,67 @@ def test_download_again_requeues_with_the_original_format_and_thumbnail_address(
     assert record.thumb_url == THUMB  # not the data URL: the queue shows the real picture
     assert box.service.redownload("no such id") is None
     assert box.service.list() == [entry]  # the old entry is not touched
+
+
+@pytest.mark.parametrize("tags", [None, Tags(), Tags("歌", year=2019), Tags("a", "b", "😀", 1)])
+def test_download_again_has_the_tags_of_the_first_time(box: Box, tags: Tags | None) -> None:
+    box.service.record(replace(download(), tags=tags))
+    service = box.open()  # after a restart
+    service.redownload(service.list()[0].id)
+    assert [record.tags for record in box.requeued] == [tags]  # None and Tags() stay apart
+
+
+# The table as 1.0.0 to 1.0.2 create it.
+OLD_TABLE = """
+CREATE TABLE IF NOT EXISTS history (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT,
+    id TEXT NOT NULL UNIQUE,
+    url TEXT NOT NULL,
+    title TEXT NOT NULL,
+    format TEXT NOT NULL,
+    quality INTEGER NOT NULL,
+    size_bytes INTEGER NOT NULL,
+    finished_at TEXT NOT NULL,
+    file_path TEXT NOT NULL,
+    thumb_url TEXT,
+    thumb BLOB
+)"""
+OLD_INSERT = (
+    "INSERT INTO history (id, url, title, format, quality, size_bytes, finished_at,"
+    " file_path, thumb_url, thumb) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+)
+
+
+def old_row(entry_id: str) -> tuple[object, ...]:
+    return (entry_id, URL, "舊的歌", "mp3", 320, 1234, "2026-11-13T06:20:00Z", "C:\\dl\\a.mp3",
+            THUMB, JPEG)  # fmt: skip
+
+
+def test_the_history_of_version_1_0_is_kept_and_still_works_there(box: Box) -> None:
+    with closing(sqlite3.connect(box.path)) as db, db:
+        db.execute(OLD_TABLE)
+        db.execute(OLD_INSERT, old_row("old"))
+    [entry] = box.service.list()
+    assert (entry.id, entry.title, entry.thumb) == ("old", "舊的歌", data_url(JPEG))
+    box.service.redownload("old")
+    assert box.requeued[0].tags is None  # worked out again
+    box.service.record(replace(download("new"), tags=Tags("歌")))
+    assert [e.title for e in box.service.list()] == ["new", "舊的歌"]
+    assert list(box.path.parent.glob("history.broken-*")) == []
+    with closing(sqlite3.connect(box.path)) as db, db:  # back to 1.0 for a while
+        db.execute(OLD_TABLE)
+        db.execute(OLD_INSERT, old_row("older app"))
+    assert [e.title for e in box.service.list()] == ["舊的歌", "new", "舊的歌"]
+
+
+@pytest.mark.parametrize("text", ["{", "[]", '"x"', '{"genre": "Pop"}'])
+def test_tags_that_cannot_be_read_are_worked_out_again(box: Box, text: str) -> None:
+    box.service.record(replace(download(), tags=Tags("歌")))
+    with closing(sqlite3.connect(box.path)) as db, db:
+        db.execute("UPDATE history SET tags = ?", (text,))
+    [entry] = box.service.list()
+    assert box.service.redownload(entry.id) == "new-task"
+    assert box.requeued[0].tags is None
 
 
 def test_the_file_path_stays_in_the_back_end(box: Box) -> None:

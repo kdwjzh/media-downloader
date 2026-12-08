@@ -5,6 +5,7 @@ from typing import Protocol
 
 from app.domain.errors import ErrorCode
 from app.domain.media import Format, MediaInfo, PlaylistInfo
+from app.domain.tags import Tags
 
 
 class OnDuplicate(StrEnum):
@@ -23,6 +24,8 @@ class DownloadRequest:
     quality: int
     dest_dir: str
     on_duplicate: OnDuplicate = OnDuplicate.RENAME
+    # For an MP3. None: work them out from the song's data. Tags(): write none.
+    tags: Tags | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +62,9 @@ class DownloadResult:
     file_path: str
     size_bytes: int
     skipped: bool = False  # True: nothing was downloaded; file_path is the file that was there
+    # What an MP3 was meant to get, also when writing it failed. None: an MP4, a skipped
+    # file, or nothing to work them out from.
+    tags: Tags | None = None
 
 
 class EngineError(Exception):

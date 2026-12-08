@@ -157,6 +157,7 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
 - `check.py` deliberately has no format check and no coverage threshold, and pre-commit only runs gitleaks (decided 2026-11-29: the project is finished, and reformatting every file would bury the history). Don't add them unless the author asks.
 - `backend/tests/test_layering.py` checks the dependency direction; when it fails, change the code, not the lists in the test (unless the rule itself changed).
 - Logic in `domain/` and `services/` has pytest tests; tests never use the network, and yt-dlp output comes from recorded samples.
+- `test_write_tags.py` runs the real FFmpeg from `bin/` and fails without it; never turn that into a skip. CI and the release workflow fetch it with `fetch_binaries.py --only-ffmpeg`. It reads tags back with its own ID3 reader, never mutagen (GPL).
 
 - Tests involving threads never `sleep` or assume which thread runs first: use `tests/fake_engine.py` (each step is driven by the test) and an injected fake clock. Run a new queue test dozens of times to be sure it never fails now and then.
 - File names in `tests/` and `scripts/manual/` must not match a standard library module (e.g. `queue.py`): that folder comes first on the import path, so even the standard library's own `import queue` would import it.
@@ -230,6 +231,8 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
   - Quality uses `-S res:N,vcodec:h264,acodec:m4a` with `--merge-output-format mp4`, not `height<=N` (which picks wrong for vertical videos). 4K has no H.264, so it is VP9 inside mp4, without re-encoding.
 - MP3 tags are written by a separate FFmpeg run after yt-dlp ends (`-c copy -metadata`), never with `--embed-metadata` / `--parse-metadata` (`0024`): their FROM is an output template, so a one-word value is read as a field name ("NA"), a trailing backslash fails the whole download and a newline cuts the rest off. Write to a new file and replace only on success; a failed write keeps the untagged MP3.
 - The rules that work out the tags are in `domain/tags.py` (`0025`, `docs/1.1-計畫.md` section 5). A noise word is added only with a real title in `songs.json` whose expected value the author confirmed. "Official" alone is never noise (Official髭男dism). Never change an expected value to make the rules pass.
+- `DownloadRequest.tags`: `None` means the engine works them out, an empty `Tags()` means write none. Keep the two apart everywhere (the bridge's missing `tags` and `{}`, the history's NULL and JSON).
+- FFmpeg's error text names the files, and the file name is the video title: replace the paths before logging it.
 - ffprobe doesn't ship with the app: adding an MP3 cover and merging an MP4 don't need it. Add it back when a later feature needs it.
 
 ### Packaging and installer (reasons in `docs/decisions/0018`)

@@ -14,6 +14,7 @@ import type {
   QueueItem,
   Settings,
   SettingsChanges,
+  Tags,
 } from '../types'
 import { type Reply, invoke, receiveEvents } from './bridge'
 
@@ -23,7 +24,7 @@ export type { Reply } from './bridge'
  *  backend/tests/test_types_ts.py checks these names against the Python bridge. */
 export interface Commands {
   lookup(url: string): LookupResult
-  add_to_queue(urls: string[], format: Format, quality: number): { taskIds: string[] }
+  add_to_queue(urls: string[], format: Format, quality: number, tags?: Tags): { taskIds: string[] }
   get_queue(): QueueItem[]
   cancel_task(id: string): void
   retry_task(id: string): void
@@ -62,8 +63,8 @@ function call<K extends Command>(
 }
 
 export const lookup = (url: string) => call('lookup', url)
-export const addToQueue = (urls: string[], format: Format, quality: number) =>
-  call('add_to_queue', urls, format, quality)
+/** tags: only with a single URL. Left out, the backend works them out; `{}` writes none. */
+export const addToQueue = (...args: Parameters<Commands['add_to_queue']>) => call('add_to_queue', ...args)
 export const getQueue = () => call('get_queue')
 export const cancelTask = (id: string) => call('cancel_task', id)
 export const retryTask = (id: string) => call('retry_task', id)

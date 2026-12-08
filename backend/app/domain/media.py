@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from enum import StrEnum
 
+from app.domain.tags import Tags
+
 
 class Format(StrEnum):
     MP3 = "mp3"
@@ -31,6 +33,7 @@ class MediaInfo:
     options: tuple[FormatOption, ...]
     channel: str | None = None
     thumb: str | None = None
+    tags: Tags = Tags()  # what an MP3 of it gets unless the user changes it
 
 
 @dataclass(frozen=True)

@@ -2,6 +2,7 @@ import base64
 from dataclasses import dataclass
 
 from app.domain.media import Format
+from app.domain.tags import Tags
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ class HistoryRecord:
     entry: HistoryEntry
     file_path: str
     thumb_url: str | None = None  # where the thumbnail came from, for "download again"
+    tags: Tags | None = None  # for "download again"; None: work them out again
 
 
 def data_url(jpeg: bytes) -> str:

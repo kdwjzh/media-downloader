@@ -16,7 +16,8 @@ from app.domain.engine import (
 from app.domain.errors import ErrorCode
 from app.domain.media import QUALITIES, Format, MediaInfo, PlaylistInfo
 from app.domain.progress import ProgressTracker
-from app.infrastructure.engines.ytdlp import parse
+from app.domain.tags import SongSource, Tags, infer
+from app.infrastructure.engines.ytdlp import args, parse
 from app.infrastructure.engines.ytdlp.errors import classify, is_forbidden
 
 FIXTURES = Path(__file__).parent / "fixtures" / "ytdlp"
@@ -109,6 +110,45 @@ def test_only_a_403_error_counts_as_forbidden() -> None:
     assert not any(is_forbidden(p.read_text(encoding="utf-8")) for p in others)
     assert not is_forbidden(play("retry_then_give_up")[0].other_text)
     assert play("mp3")[0].downloaded and play("mp4")[0].downloaded
+
+
+def test_the_song_data_of_a_download() -> None:
+    output, events = play("mp3_song_data")
+    assert kinds(events) == [FileSizes, FileProgress, PostProcessing]
+    assert output.song == SongSource(
+        "不具名的花", "告五人Accusefive", "不具名的花", ("告五人",),
+        "我肯定在幾百年前就說過愛你", 2019,
+    )  # fmt: skip
+    output, events = play("mp3_year_only")  # a year of the video, but no song data
+    assert kinds(events) == [FileSizes, FileProgress, PostProcessing]
+    assert output.song == SongSource("YOASOBI「群青」Official Music Video", "YOASOBI", year=2020)
+    assert infer(output.song) == Tags("群青", "YOASOBI")
+
+
+@pytest.mark.parametrize("text", ["{", "", "[]", "null", "1"])
+def test_song_data_that_cannot_be_read_does_not_stop_the_download(text: str) -> None:
+    output = parse.DownloadOutput()
+    assert output.feed(f"{args.SONG}{text}\n") is None
+    assert output.song is None
+
+
+def test_song_data_of_the_wrong_kind_is_left_out() -> None:
+    odd = {"title": 1, "artists": "ab", "artist": "甲", "track": [], "release_year": "2019"}
+    assert parse.song(odd) == SongSource("", artists=("甲",))
+    # The channels that uploaded the video together are not the artists.
+    assert parse.song({"title": "t", "creators": ["a", "b"], "creator": "a, b"}) == SongSource("t")
+
+
+def test_a_lookup_suggests_the_same_tags_as_the_download() -> None:
+    songs = json.loads((FIXTURES / "songs.json").read_text(encoding="utf-8"))
+    for recorded in songs:
+        info = parse.info("u", json.dumps(recorded["ytdlp"]))
+        assert isinstance(info, MediaInfo)
+        output = parse.DownloadOutput()
+        output.feed(args.SONG + json.dumps(recorded["ytdlp"]))
+        assert output.song is not None and info.tags == infer(output.song)
+        if recorded["id"] != "L95MSV_wzLc":  # the known wrong one, see test_tags.py
+            assert info.tags == Tags(**recorded["expected"])
 
 
 def lookup(name: str) -> MediaInfo | PlaylistInfo:

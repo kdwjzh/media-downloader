@@ -8,6 +8,8 @@ Real output of yt-dlp 2026.10.26, recorded with `scripts/spike/s11_record.py` (2
 - `download/*.txt` are stdout and stderr together, the way the engine reads them.
 - `download/http_403.txt` was recorded on 2026-11-16 with `s11_record.py forbidden`: five downloads
   at a time until YouTube refused one (the 70th).
+- `download/mp3_song_data.txt` (song data) and `download/mp3_year_only.txt` (a `release_year` but no
+  song data) were recorded on 2026-12-08 with the `MD-SONG` line; the recordings before them don't have it.
 - `selected.json` is what yt-dlp itself chose for every MP4 quality of the four sample videos.
 - `errors/update_no_permission.txt` is the line recorded on 2026-11-12 (docs/技術驗證.md item 9).
 - `songs.json` (54 on 2026-12-06, 17 more on 2026-12-08, `scripts/spike/s12_tags.py fields`): the song fields of 71 public videos,

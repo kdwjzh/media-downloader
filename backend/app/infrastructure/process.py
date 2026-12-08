@@ -8,6 +8,7 @@ them are stopped together, and how they die with the app even if the app is kill
 import ctypes
 import subprocess
 import threading
+from collections.abc import Callable
 from ctypes import wintypes
 
 _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -103,10 +104,15 @@ class JobProcess:
                 self._job = None
 
 
-def run(args: list[str], timeout: float) -> tuple[int, str, str]:
-    """Runs to the end; returns (exit code, stdout, stderr). Raises TimeoutError."""
+def run(
+    args: list[str], timeout: float, started: Callable[[JobProcess], None] | None = None
+) -> tuple[int, str, str]:
+    """Runs to the end; returns (exit code, stdout, stderr). Raises TimeoutError.
+    started gets the process, for a caller that may have to kill it from another thread."""
     process = JobProcess(args)
     try:
+        if started:
+            started(process)
         out, err = process.popen.communicate(timeout=timeout)
         return process.popen.returncode, out, err
     except subprocess.TimeoutExpired:

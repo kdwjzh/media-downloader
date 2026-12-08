@@ -1,16 +1,19 @@
 """The history, in one SQLite file. Thumbnails are stored in it, so deleting an entry
 deletes its thumbnail and nothing is left behind."""
 
+import json
 import logging
 import sqlite3
 import threading
 from collections.abc import Callable, Sequence
 from contextlib import closing
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
 from app.domain.history import HistoryEntry, HistoryRecord, data_url
 from app.domain.media import Format
+from app.domain.tags import Tags
 from app.infrastructure.storage.json_file import set_aside
 
 log = logging.getLogger(__name__)
@@ -27,8 +30,12 @@ CREATE TABLE IF NOT EXISTS history (
     finished_at TEXT NOT NULL,
     file_path TEXT NOT NULL,
     thumb_url TEXT,
-    thumb BLOB
+    thumb BLOB,
+    tags TEXT
 )"""
+# tags came with 1.1: JSON, or NULL where they are not known (every older entry). Version 1.0
+# names its columns, so it still works with a file that has this one.
+_ADD_TAGS = "ALTER TABLE history ADD COLUMN tags TEXT"
 _BROKEN = (sqlite3.SQLITE_CORRUPT, sqlite3.SQLITE_NOTADB)
 
 
@@ -44,7 +51,7 @@ class HistoryDb:
         self._run(
             lambda db: db.execute(
                 "INSERT INTO history (id, url, title, format, quality, size_bytes, finished_at,"
-                " file_path, thumb_url, thumb) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                " file_path, thumb_url, thumb, tags) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     entry.id,
                     entry.url,
@@ -56,6 +63,7 @@ class HistoryDb:
                     record.file_path,
                     record.thumb_url,
                     thumb,
+                    None if record.tags is None else json.dumps(asdict(record.tags)),
                 ),
             )
         )
@@ -80,12 +88,12 @@ class HistoryDb:
         row = self._run(
             lambda db: db.execute(
                 "SELECT id, url, title, format, quality, size_bytes, finished_at, file_path,"
-                " thumb_url FROM history WHERE id = ?",
+                " thumb_url, tags FROM history WHERE id = ?",
                 (entry_id,),
             ).fetchone()
         )
         entry = _entry(row[:7], None) if row else None
-        return HistoryRecord(entry, row[7], row[8]) if entry else None
+        return HistoryRecord(entry, row[7], row[8], _tags(row[9])) if entry else None
 
     def delete(self, entry_id: str) -> None:
         self._run(lambda db: db.execute("DELETE FROM history WHERE id = ?", (entry_id,)))
@@ -111,7 +119,19 @@ class HistoryDb:
         # A connection per call: sqlite3 connections do not like changing threads.
         with closing(sqlite3.connect(self._path)) as db, db:
             db.execute(_CREATE)
+            if "tags" not in [row[1] for row in db.execute("PRAGMA table_info(history)")]:
+                db.execute(_ADD_TAGS)
             return action(db)
+
+
+def _tags(text: str | None) -> Tags | None:
+    if text is None:
+        return None
+    try:
+        return Tags(**json.loads(text))
+    except (ValueError, TypeError):
+        log.warning("ignored tags in the history that cannot be read")
+        return None
 
 
 def _entry(fields: Sequence[Any], thumb: str | None) -> HistoryEntry | None:
