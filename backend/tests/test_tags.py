@@ -1,4 +1,4 @@
-"""The rules that work out the tags, against 67 real videos (songs.json) and the edge cases.
+"""The rules that work out the tags, against 71 real videos (songs.json) and the edge cases.
 The rules and the author's decisions are in docs/1.1-計畫.md."""
 
 import json
@@ -76,6 +76,13 @@ def test_real_videos(song: dict[str, Any]) -> None:
         ("Rock 'n' Roll", "Rock 'n' Roll", "Channel"),
         ("Michael Jackson - Don't Stop 'Til You Get Enough", "Don't Stop 'Til You Get Enough",
          "Michael Jackson"),
+        # Double quotes: a blank before them, and nothing but noise or a dash after them.
+        ('TWICE "LIKEY" MV', "LIKEY", "TWICE"),
+        ('12" Remix of "Yellow" by me', '12" Remix of "Yellow" by me', "Channel"),
+        # A version after the noise moves into the title only from behind quotes.
+        ("EXO-K 'History' M/V (Korean Ver.)", "History (Korean Ver.)", "EXO-K"),
+        ('TWICE "LIKEY" MV (Korean Ver.)', "LIKEY (Korean Ver.)", "TWICE"),
+        ("IU 'Palette' MV (Teaser)", "IU 'Palette' MV (Teaser)", "Channel"),
         # The whole title keeps what is after a bar; brackets without spaces hold no title.
         ("晴天｜吉他教學", "晴天｜吉他教學", "Channel"),
         ("晴天｜Official MV", "晴天", "Channel"),

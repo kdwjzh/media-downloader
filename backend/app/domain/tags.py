@@ -34,7 +34,7 @@ _BLANK = re.compile(r"[\s\x00-\x1f\x7f]+")
 _VIDEO = (
     r"(?<![A-Za-z])(?:"
     r"Official (?:(?:Music |Lyric |Dance |4K )?Video|Audio|Visualizer|MV)"
-    r"|Lyric Video|Music Video 4K|MV官方完整版|官方完整版 ?MV|MV"
+    r"|Lyric Video|Music Video 4K|MV官方完整版|官方完整版 ?MV|M/?V"
     r")(?![A-Za-z])"
 )
 _WORK = "(?:主[題题]曲|片尾曲)"
@@ -53,6 +53,8 @@ _NOISE_REMARK = re.compile(
 _WORK_REMARK = re.compile(rf"[(（][^()（）]*{_WORK}[)）]")
 _WORK_PART = re.compile(rf"(?:[電电]影)?《[^》]+》(?:[電电]影)?{_WORK}")
 _NOISE_END = re.compile(rf"(?:[\s-]*{_VIDEO}|(?:\s+{_DASH}+)+|[\s|｜]+)$", re.I)
+# 'title' MV (KOR Ver.): the version is part of the title, so it moves inside the quotes.
+_VERSION_END = re.compile(rf"(['‘’\"”]) {_VIDEO} ([(（][^()（）]*Ver\.[)）])$", re.I)
 
 _GUEST_REMARK = re.compile(r"[(（] ?(?:Prod\. ?& ?)?(?:ft|feat)\. ?([^()（）]+)[)）]", re.I)
 _GUEST_END = re.compile(r"\s(?:ft|feat)\.\s*(.+)$", re.I)
@@ -63,7 +65,7 @@ _BRACKETED = r"【([^】]+)】|《([^》]+)》|〈([^〉]+)〉|「([^」]+)」|�
 # Either the title in brackets or quotes (a group matches), or a dash (no group does). A dash
 # without spaces counts only next to a CJK character, so A-Lin and K-POP stay whole.
 _SEPARATOR = re.compile(
-    rf"{_BRACKETED}|(?<=\s)['‘](.+?)['‘’](?=$|\s*{_DASH})"
+    rf"{_BRACKETED}|(?<=\s)(?:['‘](.+?)['‘’]|[\"“](.+?)[\"”])(?=$|\s*{_DASH})"
     rf"|\s{_DASH}+\s|\s_\s|(?<={_CJK}){_DASH}|{_DASH}(?={_CJK})"
 )
 _CHANNEL_END = re.compile(
@@ -101,7 +103,7 @@ def _from_video_title(video_title: str, channel: str) -> tuple[str, str | None, 
     text = video_title
     for noise in (_GUEST_REMARK, _NOISE_TAG, _WORK_REMARK, _NOISE_REMARK):
         text = noise.sub(" ", text)
-    text = one_line(text)
+    text = _VERSION_END.sub(r" \2\1", one_line(text))
 
     # 【tag】artist《title》: the first brackets are a label, unless only they can be split.
     tags = _LEADING_TAGS.match(text)

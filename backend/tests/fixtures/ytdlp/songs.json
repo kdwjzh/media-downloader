@@ -1235,5 +1235,73 @@
    "year": null
   },
   "note": "both separators: artist - 《title》"
+ },
+ {
+  "id": "6pA_Tou-DPI",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "Girls' Generation 소녀시대 'The Boys' MV (KOR Ver.)",
+   "channel": "SMTOWN",
+   "uploader": "SMTOWN"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "The Boys (KOR Ver.)",
+   "artist": "Girls' Generation 소녀시대",
+   "album": null,
+   "year": null
+  },
+  "note": "the version after MV belongs to the title"
+ },
+ {
+  "id": "_Q8Jskeps9w",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "NMIXX(엔믹스) “별별별 (See that?)” M/V",
+   "channel": "JYP Entertainment",
+   "uploader": "JYP Entertainment"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "별별별 (See that?)",
+   "artist": "NMIXX(엔믹스)",
+   "album": null,
+   "year": null
+  },
+  "note": "the title in “ ”, and M/V"
+ },
+ {
+  "id": "piSq8IioghU",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "ITZY \"TUNNEL VISION\" M/V",
+   "channel": "JYP Entertainment",
+   "uploader": "JYP Entertainment"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "TUNNEL VISION",
+   "artist": "ITZY",
+   "album": null,
+   "year": null
+  },
+  "note": "the title in straight double quotes"
+ },
+ {
+  "id": "Ys7-6_t7OEQ",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Justin Bieber - Beauty And A Beat (Official Music Video) ft. Nicki Minaj",
+   "channel": "Justin Bieber",
+   "uploader": "Justin Bieber"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Beauty And A Beat",
+   "artist": "Justin Bieber, Nicki Minaj",
+   "album": null,
+   "year": null
+  },
+  "note": "the guest after the noise"
  }
 ]
