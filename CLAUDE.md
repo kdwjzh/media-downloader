@@ -92,7 +92,7 @@ UI frontend/  →  bridge bridge/  →  services services/  →  domain domain/ 
 backend/app/
   bridge/            between the UI and the backend; no business logic
   services/          queue, video info, history, settings, updates
-  domain/            models and rules: DownloadTask (state machine), MediaInfo, ErrorCode, the MediaEngine interface
+  domain/            models and rules: DownloadTask (state machine), MediaInfo, ErrorCode, the MediaEngine interface, song tags (tags.py)
   infrastructure/
     engines/ytdlp/   YtDlpEngine, implements MediaEngine
     storage/         settings file, history database, folder locations
@@ -229,6 +229,7 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
   - A URL given to yt-dlp first passes `urls.check` (http/https, the YouTube domain list) and comes after `--`.
   - Quality uses `-S res:N,vcodec:h264,acodec:m4a` with `--merge-output-format mp4`, not `height<=N` (which picks wrong for vertical videos). 4K has no H.264, so it is VP9 inside mp4, without re-encoding.
 - MP3 tags are written by a separate FFmpeg run after yt-dlp ends (`-c copy -metadata`), never with `--embed-metadata` / `--parse-metadata` (`0024`): their FROM is an output template, so a one-word value is read as a field name ("NA"), a trailing backslash fails the whole download and a newline cuts the rest off. Write to a new file and replace only on success; a failed write keeps the untagged MP3.
+- The rules that work out the tags are in `domain/tags.py` (`0025`, `docs/1.1-計畫.md` section 5). A noise word is added only with a real title in `songs.json` whose expected value the author confirmed. "Official" alone is never noise (Official髭男dism). Never change an expected value to make the rules pass.
 - ffprobe doesn't ship with the app: adding an MP3 cover and merging an MP4 don't need it. Add it back when a later feature needs it.
 
 ### Packaging and installer (reasons in `docs/decisions/0018`)

@@ -1014,5 +1014,226 @@
    "year": null
   },
   "note": "expected title: the whole title"
+ },
+ {
+  "id": "LsoLEjrDogU",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Bruno Mars - Finesse (Remix) (feat. Cardi B) (Official Music Video)",
+   "channel": "Bruno Mars",
+   "uploader": "Bruno Mars"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Finesse (Remix)",
+   "artist": "Bruno Mars, Cardi B",
+   "album": null,
+   "year": null
+  },
+  "note": "(feat. ...)"
+ },
+ {
+  "id": "b6w86ywhN10",
+  "category": "japanese mv",
+  "ytdlp": {
+   "title": "One Ok Rock - Gravity feat. 藤原聡 (Official髭男dism) [Official Audio]",
+   "channel": "ONE OK ROCK",
+   "uploader": "ONE OK ROCK"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Gravity",
+   "artist": "One Ok Rock, 藤原聡 (Official髭男dism)",
+   "album": null,
+   "year": null
+  },
+  "note": "feat. without brackets; 'Official' is part of the name"
+ },
+ {
+  "id": "XKaMUm7YwZc",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Taylor Swift ft. Maren Morris - You All Over Me (From The Vault) (Official Lyric Video)",
+   "channel": "Taylor Swift",
+   "uploader": "Taylor Swift"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "You All Over Me (From The Vault)",
+   "artist": "Taylor Swift, Maren Morris",
+   "album": null,
+   "year": null
+  },
+  "note": "ft. before the separator"
+ },
+ {
+  "id": "APgx1k-2Tqc",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "周杰倫 JAY CHOU ft. JABBAWOCKEEZ【紅顏如霜 Cold Hearted】Official MV",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "紅顏如霜 Cold Hearted",
+   "artist": "周杰倫 JAY CHOU, JABBAWOCKEEZ",
+   "album": null,
+   "year": null
+  },
+  "note": "ft. before the separator"
+ },
+ {
+  "id": "rKFtivD7Rvw",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "周杰倫 Jay Chou【傻笑 Smile (feat. 袁詠琳 Cindy)】Official MV",
+   "channel": "周杰倫 Jay Chou",
+   "uploader": "周杰倫 Jay Chou"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "傻笑 Smile",
+   "artist": "周杰倫 Jay Chou, 袁詠琳 Cindy",
+   "album": null,
+   "year": null
+  },
+  "note": "(feat. ...) inside the title's brackets"
+ },
+ {
+  "id": "TgOu00Mf3kI",
+  "category": "korean mv",
+  "ytdlp": {
+   "title": "[MV] IU(아이유) _ eight(에잇) (Prod.&Feat. SUGA of BTS)",
+   "channel": "1theK (원더케이)",
+   "uploader": "1theK (원더케이)"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "eight(에잇)",
+   "artist": "IU(아이유), SUGA of BTS",
+   "album": null,
+   "year": null
+  },
+  "note": "(Prod.&Feat. ...)"
+ },
+ {
+  "id": "FUwxFGt6k6M",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Madison Beer - make you mine (Official Visualizer)",
+   "channel": "Madison Beer",
+   "uploader": "Madison Beer"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "make you mine",
+   "artist": "Madison Beer",
+   "album": null,
+   "year": null
+  },
+  "note": "Official Visualizer"
+ },
+ {
+  "id": "vC8qJfVYxZY",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Jason Derulo - Take You Dancing [Official Dance Video]",
+   "channel": "Jason Derulo",
+   "uploader": "Jason Derulo"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Take You Dancing",
+   "artist": "Jason Derulo",
+   "album": null,
+   "year": null
+  },
+  "note": "Official Dance Video"
+ },
+ {
+  "id": "jOD86iMAEY0",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Taylor Swift - I Can See You (Taylor’s Version) (From The Vault) (Lyric Video)",
+   "channel": "Taylor Swift",
+   "uploader": "Taylor Swift"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "I Can See You (Taylor’s Version) (From The Vault)",
+   "artist": "Taylor Swift",
+   "album": null,
+   "year": null
+  },
+  "note": "Lyric Video without Official"
+ },
+ {
+  "id": "RB-RcX5DS5A",
+  "category": "english mv",
+  "ytdlp": {
+   "title": "Coldplay - The Scientist (Official 4K Video)",
+   "channel": "Coldplay",
+   "uploader": "Coldplay"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "The Scientist",
+   "artist": "Coldplay",
+   "album": null,
+   "year": null
+  },
+  "note": "Official 4K Video"
+ },
+ {
+  "id": "4U60-Hfz66Y",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "阿肆 - 喜歡【動態歌詞Lyrics】",
+   "channel": "親親2o音樂LîvË【中文音樂】",
+   "uploader": "親親2o音樂LîvË【中文音樂】"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "喜歡",
+   "artist": "阿肆",
+   "album": null,
+   "year": null
+  },
+  "note": "noise in the brackets that often hold the title"
+ },
+ {
+  "id": "i30Mxr92C6Y",
+  "category": "japanese mv",
+  "ytdlp": {
+   "title": "ゆるめるモ！（You'll Melt More!）『id アイドル』(Official Music Video)",
+   "channel": "ゆるめるモ!OFFICIAL",
+   "uploader": "ゆるめるモ!OFFICIAL"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "id アイドル",
+   "artist": "ゆるめるモ！（You'll Melt More!）",
+   "album": null,
+   "year": null
+  },
+  "note": "the title in 『』"
+ },
+ {
+  "id": "-yKnlZlQ5ug",
+  "category": "chinese mv",
+  "ytdlp": {
+   "title": "陳奕迅 - 《六月飛霜》MV",
+   "channel": "Eason Chan",
+   "uploader": "Eason Chan"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "六月飛霜",
+   "artist": "陳奕迅",
+   "album": null,
+   "year": null
+  },
+  "note": "both separators: artist - 《title》"
  }
 ]
