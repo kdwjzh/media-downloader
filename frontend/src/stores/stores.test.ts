@@ -19,7 +19,7 @@ const api = vi.hoisted(() => ({
 vi.mock('../api', () => api)
 vi.mock('../i18n', () => ({ default: { language: 'zh-TW', changeLanguage: vi.fn() }, systemLanguage: () => 'zh-TW' }))
 
-const { usePreview, lookUp, closePreview, addPreview, choose, resetPreview, resolve } = await import('./preview')
+const { usePreview, lookUp, closePreview, addPreview, choose, editTags, resetPreview, resolve } = await import('./preview')
 const { useQueue, resetQueue, openFolder, clearFinished } = await import('./queue')
 const { useNotices } = await import('./notices')
 const { useSettings } = await import('./settings')
@@ -186,6 +186,14 @@ test('settingsChanged updates the settings and an untouched preview, not a touch
 })
 
 // ---- preview
+
+test('editing the tags counts as touching: new defaults do not turn the preview into MP4', async () => {
+  api.lookup.mockResolvedValue(found(video('a')))
+  await lookUp('a')
+  editTags({ title: 'Mine' })
+  handle({ type: 'settingsChanged', settings })
+  expect(usePreview.getState().choice.format).toBe('mp3')
+})
 
 test('a preview starts from what was used last', async () => {
   useSettings.setState({ settings })

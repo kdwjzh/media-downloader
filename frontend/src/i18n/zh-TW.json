@@ -48,6 +48,25 @@
     "title": "影片預覽",
     "slow": "已查詢 {{n}} 秒。播放列表或頻道的影片很多時，要等比較久。"
   },
+  "tags": {
+    "edit": "編輯標籤",
+    "edited": "已修改",
+    "noTitle": "未填歌名",
+    "noArtist": "未填演出者",
+    "notFound": "無法推算標籤",
+    "none": "不寫標籤",
+    "title": "歌名",
+    "artist": "演出者",
+    "album": "專輯",
+    "year": "年份",
+    "hint": "留空的欄位不會寫入。",
+    "hintEmpty": "欄位都是空的，不會寫入標籤。封面照舊。",
+    "useSuggested": "恢復自動推算",
+    "clear": "清空欄位",
+    "apply": "套用標籤",
+    "tooLong": "{{field}}太長（{{n, number}} 字）。請縮短到 {{max, number}} 字以內。",
+    "badYear": "年份要是 1000 到 9999 的四位數。請修改或留空。"
+  },
   "queue": {
     "title": "佇列（{{count, number}}）",
     "clearFinished": "清除已結束的",

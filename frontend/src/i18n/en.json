@@ -48,6 +48,25 @@
     "title": "Video preview",
     "slow": "Still looking ({{n}} s). Playlists and channels with many videos take longer."
   },
+  "tags": {
+    "edit": "Edit tags",
+    "edited": "Edited",
+    "noTitle": "No title",
+    "noArtist": "No artist",
+    "notFound": "Couldn't work out tags",
+    "none": "No tags",
+    "title": "Title",
+    "artist": "Artist",
+    "album": "Album",
+    "year": "Year",
+    "hint": "Leave a field empty to write nothing for it.",
+    "hintEmpty": "All fields are empty, so no tags will be written. The cover stays.",
+    "useSuggested": "Use suggested tags",
+    "clear": "Clear fields",
+    "apply": "Apply tags",
+    "tooLong": "{{field}} is too long ({{n, number}} characters). Shorten it to {{max, number}} or fewer.",
+    "badYear": "Year must be four digits from 1000 to 9999. Fix it or leave it empty."
+  },
   "queue": {
     "title": "Queue ({{count, number}})",
     "clearFinished": "Clear finished",

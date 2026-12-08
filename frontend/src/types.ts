@@ -62,7 +62,9 @@ export interface MediaInfo {
 export type Preview =
   /** `started`: Date.now() when the lookup began, for the "still looking" line. */
   | { kind: 'loading'; url: string; started: number }
-  | { kind: 'ready'; info: MediaInfo }
+  /** `tags`: the person's own for the MP3, `{}` for none. Left out: the suggested ones.
+   *  Kept in here so they go away with the video they belong to. */
+  | { kind: 'ready'; info: MediaInfo; tags?: Tags }
   | { kind: 'error'; url: string; code: ErrorCode }
   // Shown as the tick list in place of the preview and the queue (pages/playlist.md).
   | { kind: 'playlist'; playlist: PlaylistInfo }

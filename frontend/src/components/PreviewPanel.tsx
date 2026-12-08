@@ -3,10 +3,12 @@ import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatBytes, formatDuration } from '../format'
 import { openLog } from '../stores/queue'
-import { addPreview, choose, closePreview, heightsOf, lookUp, resolve, usePreview } from '../stores/preview'
-import { MP3_BITRATES, type MediaInfo, RETRYABLE } from '../types'
+import { addPreview, choose, closePreview, editTags, heightsOf, lookUp, resolve, usePreview } from '../stores/preview'
+import { MP3_BITRATES, type MediaInfo, RETRYABLE, type Tags } from '../types'
 import { Button } from './Button'
 import { FormatSwitch } from './FormatSwitch'
+import { useRowTitle } from './rowTitle'
+import { TagsDialog } from './TagsDialog'
 import { Thumb } from './Thumb'
 
 // A long playlist or channel can take a minute (1,700 videos took 11 s): after this long a
@@ -36,9 +38,41 @@ interface Props {
   onDone: () => void
 }
 
-function Ready({ info, onDone }: Props & { info: MediaInfo }) {
+/** "Title — artist" as the MP3 will get them, and the way to change them. */
+function TagLine({ info, tags, onEdit }: { info: MediaInfo; tags?: Tags; onEdit: () => void }) {
   const { t } = useTranslation()
   const id = useId()
+  const now = tags ?? info.tags
+  const text =
+    Object.keys(now).length === 0
+      ? t(tags ? 'tags.none' : 'tags.notFound')
+      : `${now.title ?? t('tags.noTitle')} — ${now.artist ?? t('tags.noArtist')}`
+  const { rowProps, titleLine } = useRowTitle(text, undefined, 'text-xs')
+  return (
+    <div className="flex min-w-0 flex-1 gap-3" {...rowProps}>
+      <div id={id} className="min-w-0 flex-1 text-text">
+        {titleLine}
+      </div>
+      {tags && <span className="shrink-0">{t('tags.edited')}</span>}
+      {/* 24 high in a 16 line: most of the rest hangs into the panel's padding, away from "Add to queue". */}
+      <button
+        type="button"
+        aria-describedby={id}
+        // Focus comes back here when the dialog closes: a held Enter would open it again.
+        onKeyDown={(e) => e.repeat && e.preventDefault()}
+        onClick={onEdit}
+        className="-mx-1 -mt-0.5 h-6 shrink-0 cursor-pointer rounded px-1 pt-0.5 pb-1.5 whitespace-nowrap text-accent transition-colors duration-150 hover:bg-accent-soft"
+      >
+        {t('tags.edit')}
+      </button>
+    </div>
+  )
+}
+
+function Ready({ info, tags, onDone }: Props & { info: MediaInfo; tags?: Tags }) {
+  const { t } = useTranslation()
+  const id = useId()
+  const [editing, setEditing] = useState(false)
   const choice = usePreview((s) => s.choice)
   const heights = heightsOf(info)
   const { format, quality } = resolve(info, choice)
@@ -79,16 +113,22 @@ function Ready({ info, onDone }: Props & { info: MediaInfo }) {
             {t('action.addToQueue')}
           </Button>
         </div>
-        {/* Fixed-height line: the 4K note appears here without resizing the panel. */}
-        <p className="mt-1 flex h-4 gap-3 overflow-hidden text-xs whitespace-nowrap text-text-muted tabular-nums">
-          <span>{size === undefined ? t('size.unknown') : t('size.approx', { size: formatBytes(size) })}</span>
+        {/* Fixed-height line: the tags (MP3) or the 4K note (MP4) appear here without resizing the panel. */}
+        <div className="mt-1 flex h-4 gap-3 text-xs text-text-muted tabular-nums">
+          <span className="shrink-0 whitespace-nowrap">{size === undefined ? t('size.unknown') : t('size.approx', { size: formatBytes(size) })}</span>
+          {isAudio && <TagLine info={info} tags={tags} onEdit={() => setEditing(true)} />}
           {!isAudio && quality === 2160 && (
             <span className="truncate" title={t('preview.note4k')}>
               {t('preview.note4k')}
             </span>
           )}
-        </p>
+        </div>
       </div>
+      {/* Not in the tag line: the dialog would inherit its small type, and focus in the dialog
+          would count as focus in the row. */}
+      {editing && (
+        <TagsDialog tags={tags ?? info.tags} suggested={info.tags} onApply={editTags} onClose={() => setEditing(false)} />
+      )}
     </>
   )
 }
@@ -120,7 +160,7 @@ export function PreviewPanel({ onDone }: Props) {
           </div>
         </>
       )}
-      {preview.kind === 'ready' && <Ready info={preview.info} onDone={onDone} />}
+      {preview.kind === 'ready' && <Ready info={preview.info} tags={preview.tags} onDone={onDone} />}
       {preview.kind === 'error' && (
         <div role="alert" className="flex min-w-0 flex-1 gap-3">
           <Warning size={20} aria-hidden="true" className="shrink-0 text-danger" />

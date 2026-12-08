@@ -27,8 +27,9 @@ const same = (a?: Shown, b?: Shown) =>
 /** A list row's title line. Keyboard users never see the title attribute: while focus is in
  *  a row whose title is cut off, the full title lies over the text column instead (design
  *  step 5). A failed queue row's error can be cut off the same way (`[data-detail]`, two
- *  lines): only then does the overlay add `detail` under the title. Spread `rowProps` on the <li>. */
-export function useRowTitle(title: string, detail?: ReactNode) {
+ *  lines): only then does the overlay add `detail` under the title. Spread `rowProps` on the <li>.
+ *  The preview's tag line works the same way in smaller type (`textClass`). */
+export function useRowTitle(title: string, detail?: ReactNode, textClass = 'font-medium') {
   const [shown, setShown] = useState<Shown>()
   const rowProps = {
     onFocus: (e: FocusEvent<HTMLElement>) => {
@@ -60,7 +61,7 @@ export function useRowTitle(title: string, detail?: ReactNode) {
   }, [shown])
   const titleLine = (
     <>
-      <p data-title className="truncate font-medium" title={title}>
+      <p data-title className={`truncate ${textClass}`} title={title}>
         {title}
       </p>
       {shown && (
@@ -70,7 +71,7 @@ export function useRowTitle(title: string, detail?: ReactNode) {
           style={{ top: shown.top, left: shown.left - 4, width: shown.width + 8 }}
           className="fixed z-20 rounded-lg border border-border bg-surface px-1 wrap-anywhere"
         >
-          <p className="line-clamp-3 font-medium">{title}</p>
+          <p className={`line-clamp-3 ${textClass}`}>{title}</p>
           {shown.detail && detail && <p className="text-xs">{detail}</p>}
         </div>
       )}

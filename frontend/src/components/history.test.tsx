@@ -288,7 +288,7 @@ test('a lookup that answers on another screen is waiting in the preview on retur
   fireEvent.click(nav('History'))
   answer({
     ok: true,
-    data: { kind: 'video', info: { url: 'https://youtu.be/v', title: 'Late video', durationSec: 60, platform: 'youtube', options: [{ format: 'mp3', quality: 320 }] } },
+    data: { kind: 'video', info: { url: 'https://youtu.be/v', title: 'Late video', durationSec: 60, platform: 'youtube', options: [{ format: 'mp3', quality: 320 }], tags: {} } },
   })
   await settle()
   fireEvent.click(nav('Downloads'))

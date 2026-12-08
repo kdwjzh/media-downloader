@@ -4,7 +4,7 @@
 
 import { create } from 'zustand'
 import * as api from '../api'
-import type { Format, MediaInfo, Preview, Settings } from '../types'
+import type { Format, MediaInfo, Preview, Settings, Tags } from '../types'
 import { announce } from './notices'
 import { useSettings } from './settings'
 
@@ -18,7 +18,7 @@ export interface Choice {
 interface PreviewState {
   preview: Preview | null
   choice: Choice
-  /** The person changed format or quality on this preview: settingsChanged leaves it alone. */
+  /** The person changed format, quality or tags on this preview: settingsChanged leaves it alone. */
   touched: boolean
 }
 
@@ -51,16 +51,25 @@ export function resolve(info: MediaInfo, choice: Choice): { format: Format; qual
   return { format: 'mp4', quality: heights.find((h) => h <= choice.mp4Height) ?? heights.at(-1)! }
 }
 
+type AddArgs = Parameters<typeof api.addToQueue>
+
+/** The whole add for a found video. Only an MP3 gets tags, and only edited ones are sent:
+ *  without them the backend works out the same ones it suggested. */
+function addArgs({ info, tags }: Extract<Preview, { kind: 'ready' }>, choice: Choice): AddArgs {
+  const { format, quality } = resolve(info, choice)
+  return format === 'mp3' && tags ? [[info.url], format, quality, tags] : [[info.url], format, quality]
+}
+
 /** Looks a URL up. Whatever the old preview was, it is dealt with first (decisions/0006). */
 export async function lookUp(text: string): Promise<void> {
   const url = text.trim()
   if (url === '') return
   const { preview, choice } = usePreview.getState()
-  if (preview?.kind === 'ready') void addAuto(preview.info.url, resolve(preview.info, choice))
+  if (preview?.kind === 'ready') void addAuto(...addArgs(preview, choice))
   if (preview?.kind === 'loading') {
     // Its options are unknown yet: the remembered height is a valid ceiling for any video.
     const format = choice.format
-    void addAuto(preview.url, { format, quality: format === 'mp3' ? choice.mp3Bitrate : choice.mp4Height })
+    void addAuto([preview.url], format, format === 'mp3' ? choice.mp3Bitrate : choice.mp4Height)
   }
   const mine = ++current
   usePreview.setState({ preview: { kind: 'loading', url, started: Date.now() }, choice: remembered(), touched: false })
@@ -77,17 +86,16 @@ export async function lookUp(text: string): Promise<void> {
   })
 }
 
-async function addAuto(url: string, { format, quality }: { format: Format; quality: number }): Promise<void> {
-  if ((await api.addToQueue([url], format, quality)).ok) announce('queue.autoAdded')
+async function addAuto(...args: AddArgs): Promise<void> {
+  if ((await api.addToQueue(...args)).ok) announce('queue.autoAdded')
 }
 
 /** The preview's own button. True when added; a failure turns the preview into its error. */
 export async function addPreview(): Promise<boolean> {
   const { preview, choice } = usePreview.getState()
   if (preview?.kind !== 'ready') return false
-  const { format, quality } = resolve(preview.info, choice)
   const mine = ++current
-  const reply = await api.addToQueue([preview.info.url], format, quality)
+  const reply = await api.addToQueue(...addArgs(preview, choice))
   if (mine !== current) return false
   if (!reply.ok) {
     usePreview.setState({ preview: { kind: 'error', url: preview.info.url, code: reply.error } })
@@ -125,6 +133,15 @@ export function closePreview(): void {
 
 export function choose(change: Partial<Choice>): void {
   usePreview.setState((s) => ({ choice: { ...s.choice, ...change }, touched: true }))
+}
+
+/** What the tags dialog applied. The same as suggested counts as not edited. */
+export function editTags(tags: Tags): void {
+  const { preview, touched } = usePreview.getState()
+  if (preview?.kind !== 'ready') return
+  const suggested = preview.info.tags
+  const edited = (['title', 'artist', 'album', 'year'] as const).some((name) => tags[name] !== suggested[name])
+  usePreview.setState({ preview: { ...preview, tags: edited ? tags : undefined }, touched: touched || edited })
 }
 
 export function previewSettingsChanged(settings: Settings): void {

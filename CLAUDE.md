@@ -304,6 +304,9 @@ Implementation rules (reasons in `MASTER.md`, set when the stage 2 mock-ups were
 - The close confirmation (`ConfirmCloseDialog`) sits **outside** the main content's error boundary and subscribes to `onCloseRequested` itself: when it breaks it stops subscribing, so `api/` closes the window directly. Don't move the subscription into a store, or a broken screen leaves a window that can't be closed.
 - The pre-update confirmation (`AppUpdateDialog`) also sits outside the screens: the installer may be ready while the user is on another screen, and a `<dialog>` inside a `hidden` screen never shows.
 - The preview's "currently chosen format" lives in the store, not the component: pasting URLs in a row uses it to add automatically.
+- Edited tags live inside the store's `ready` preview (`Preview` in `types.ts`), so they go away with their video; don't move them next to `choice`, where every path that changes the preview would have to clear them. They are sent only for an MP3 and only when they differ from the suggested ones (`addArgs` in `stores/preview.ts`).
+- The preview's content fills its 172 exactly when the title takes two lines: anything new shares the bottom line. A dialog is never rendered inside that line, or it inherits the 12 px type.
+- Chromium sends a `<dialog>`'s `close` event with the next drawn frame: in a browser pane that isn't drawing, a closed dialog stays mounted until something draws (a screenshot). That is the pane, not a bug.
 - A late `lookup` result is dropped by its lookup number; a new lookup, closing the preview and adding to the queue all move the number forward.
 - Component tests use jsdom (`// @vitest-environment jsdom` at the top of the file) and test the real `api/` and stores against a fake `window.pywebview.api`. jsdom has no `<dialog>` `showModal()`; tests provide it.
 - pywebview window sizes include the title bar and frame: a 960x680 page is really about 947x645, and 720x520 about 707x485.
