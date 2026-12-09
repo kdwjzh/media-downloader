@@ -1,6 +1,7 @@
 # yt-dlp samples
 
 Real output of yt-dlp 2026.10.26, recorded with `scripts/spike/s11_record.py` (2026-11-14).
+Compared with yt-dlp 2026.12.06 in 1.1e: the same output shapes, events and error classes, so they were not recorded again (`docs/1.1-技術驗證.md` section 13).
 
 - Personal paths are replaced with `<TEMP>`, `<REPO>`, `<HOME>`.
 - `info/*.json` keep only the fields the engine could read; the kept values are unchanged.

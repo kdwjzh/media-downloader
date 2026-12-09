@@ -27,7 +27,7 @@ When `docs/` disagrees with this file, this file wins; bring `docs/` in line. As
 - A format converter.
 - A help window with picture tutorials, or a menu bar (docs / about / check for updates live on the settings screen).
 - Testing or supporting platforms other than YouTube in the first version.
-- Not in the first version: automatic MP3 tagging, original audio formats (m4a / opus), dark mode, searching the history, Windows notifications, subtitles, trimming to a time range, signing in with browser cookies.
+- Not in the first version: original audio formats (m4a / opus), dark mode, searching the history, Windows notifications, subtitles, trimming to a time range, signing in with browser cookies.
 - No silent background updates of the app; a new version is only announced inside the app.
 - No "download a zip and run a .bat" release.
 
@@ -77,6 +77,10 @@ The full spec and the table of the old version's bugs are in `docs/功能規格.
 - The installer includes every external program; no console window ever appears.
 
 Screens: main (paste a URL + queue), empty state, playlist selection, history, settings.
+
+Added in 1.1 (plan and decisions in `docs/1.1-計畫.md`):
+
+- MP3 tags: title and artist are written automatically, plus album and year when YouTube has the song's data; the preview shows them and they can be edited, or left out, before adding to the queue. MP3 only; playlist items get them automatically; download again from the history uses the same tags.
 
 Done means: every old-version problem in section 2 of `docs/功能規格.md` (U1–U4, C1–C11) checked one by one.
 
@@ -232,6 +236,7 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
 - MP3 tags are written by a separate FFmpeg run after yt-dlp ends (`-c copy -metadata`), never with `--embed-metadata` / `--parse-metadata` (`0024`): their FROM is an output template, so a one-word value is read as a field name ("NA"), a trailing backslash fails the whole download and a newline cuts the rest off. Write to a new file and replace only on success; a failed write keeps the untagged MP3.
 - The rules that work out the tags are in `domain/tags.py` (`0025`, `docs/1.1-計畫.md` section 5). A noise word is added only with a real title in `songs.json` whose expected value the author confirmed. "Official" alone is never noise (Official髭男dism). Never change an expected value to make the rules pass.
 - `DownloadRequest.tags`: `None` means the engine works them out, an empty `Tags()` means write none. Keep the two apart everywhere (the bridge's missing `tags` and `{}`, the history's NULL and JSON).
+- File names (`files.final_name`) and every tag (`tags.one_line`) are normalized to NFC; don't remove it: YouTube gives some titles with their Hangul as separate letters (NFD), and File Explorer shows them apart (`test_a_korean_title_in_separate_letters_becomes_whole_syllables`, `test_korean_in_separate_letters_becomes_whole_syllables`).
 - FFmpeg's error text names the files, and the file name is the video title: replace the paths before logging it.
 - ffprobe doesn't ship with the app: adding an MP3 cover and merging an MP4 don't need it. Add it back when a later feature needs it.
 
