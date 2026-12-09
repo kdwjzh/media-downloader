@@ -12,10 +12,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
 ### Added
 
 - MP3 files now get song tags automatically: title and artist, plus album and year when YouTube provides the song's data. Without that data, title and artist are worked out from the video title and the channel name. Downloading a song again from the history uses the same tags.
 - The preview shows the title and artist an MP3 will get. Choose Edit tags to change the title, artist, album and year before adding it to the queue, or to write no tags.
+
+### Changed
+
+- The installer now includes yt-dlp 2026.12.06, which can solve YouTube's current JavaScript challenges. An installed app already updates yt-dlp by itself.
+
+### Fixed
+
+- The license of yt-dlp is now given as GPL-3.0-or-later, in Settings and in the README: yt-dlp's own code is Unlicense, but the Windows executable includes GPLv3+ code. The installer now also includes yt-dlp's third-party licenses and where to get its source.
 
 ## [1.0.2] - 2026-11-27
 
@@ -75,7 +85,8 @@ The first public version of Media Downloader, a Windows app that downloads music
 - The app's own network requests verify certificates with Windows, like a browser.
 - The log masks your user folder in paths.
 
-[Unreleased]: https://github.com/kdwjzh/media-downloader/compare/v1.0.2...HEAD
+[Unreleased]: https://github.com/kdwjzh/media-downloader/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/kdwjzh/media-downloader/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/kdwjzh/media-downloader/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/kdwjzh/media-downloader/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/kdwjzh/media-downloader/releases/tag/v1.0.0

@@ -13,6 +13,7 @@ A Windows desktop app for downloading music (MP3) and video (MP4) from YouTube. 
 - Queue: many downloads at once, each with its own progress; cancel, retry, add again.
 - Playlists and channels: list every video and tick the ones you want.
 - MP3 at 128 / 192 / 320 kbps with the cover embedded; MP4 in the qualities the video actually has.
+- MP3 files get title and artist tags automatically, plus album and year when available; you can edit them before downloading.
 - History of finished downloads; interface in English and Traditional Chinese.
 
 ## Requirements
@@ -49,11 +50,21 @@ The navigation on the left has three screens: Downloads, History and Settings. S
 1. Copy the URL of a YouTube video and press Ctrl+V anywhere in the window. You can also paste it into "Video or playlist URL" and choose "Look up" or press Enter.
 2. The preview shows the thumbnail, title, channel and length. Choose the format (MP3 or MP4) and the audio or video quality:
    - MP3: 128, 192 or 320 kbps. The thumbnail is square, and the file gets the cover embedded.
-   - MP4: only the qualities this video actually has. 4K uses VP9, which some players can't play.
+   - MP4: only the qualities this video actually has. Above 1080p, and for some ultra-wide videos at 1080p, the video is VP9, which some players can't play.
    - The estimated size is shown below; "Size unknown" when there is no estimate.
 3. Choose "Add to queue".
 
 Format and quality remember what you used last. If you paste another URL while a preview hasn't been added yet: one already looked up is added with the format chosen at that moment, one still being looked up is added too and starts when found, and one that failed is simply replaced.
+
+### MP3 tags
+
+An MP3 gets the song's title and artist as tags, plus album and year when they are known. Music players show these instead of the file name.
+
+- When YouTube provides the song's data (mostly official audio), the app uses it, including album and year. Otherwise it works out the title and artist from the video title, and uses the channel name when no artist can be found.
+- The preview shows the title and artist the file will get. To change them, choose "Edit tags", make your changes and choose "Apply tags", then add it to the queue. "Use suggested tags" fills in the values the app worked out.
+- To write no tags, choose "Clear fields", then "Apply tags". The cover stays.
+- Only MP3 files get tags; MP4 files don't. Playlist items are tagged automatically and can't be edited one by one.
+- File names are still the video title.
 
 ### Playlists
 
@@ -79,7 +90,7 @@ Paste the URL of a playlist or of a channel's videos page to get a list to tick:
 
 Every finished download is listed here, newest first:
 
-- "Download again" adds it to the queue with the same format and quality.
+- "Download again" adds it to the queue with the same format, quality and MP3 tags.
 - "Open folder" selects the file in File Explorer; if the file is gone, its original folder opens instead.
 - The trash icon deletes that entry; "Clear history" asks first. Both delete only entries, never files.
 
@@ -136,7 +147,11 @@ The log files don't record video titles, and your user folder is masked in paths
 
 **Why does Windows warn me when I run the installer?** The installer isn't code-signed (certificates are paid yearly). See step 3 of [Installing](#installing), and check the SHA-256 if you want to be sure the file is the one released here.
 
-**A 4K video won't play.** 4K on YouTube is VP9, which some players can't play. Try a player such as VLC, or choose 1080p.
+**A 4K video won't play.** Above 1080p, and for some ultra-wide videos at 1080p, YouTube's video is VP9, which some players can't play. Try a player such as VLC, or choose a lower quality.
+
+**The tags of an MP3 are wrong.** Video titles have no fixed format, so the title and artist the app works out are sometimes wrong (for example, reversed when the title puts the song before the singer). Move or delete the old file, paste the URL again, and correct the tags with "Edit tags" before adding it. "Download again" in the history repeats the same tags.
+
+**Why do some songs have no album or year?** Those are filled in only when YouTube provides the song's data, which is mostly the case for official audio. Music videos usually don't have it. You can enter them yourself with "Edit tags".
 
 ## Terms of use
 
@@ -150,7 +165,7 @@ The installer includes these components, each under its own license:
 
 | Component | License | Notes |
 | --- | --- | --- |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | Unlicense | Downloads from YouTube |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | GPL-3.0-or-later | Downloads from YouTube. yt-dlp's own code is Unlicense; the Windows executable shipped here includes GPLv3+ code, so it is GPLv3+ as a whole. Source: [the 2026.12.06 release](https://github.com/yt-dlp/yt-dlp/tree/8e2116f51251506f0f041f089695a375b528ed4b) |
 | [FFmpeg](https://ffmpeg.org/) | GPL-3.0-or-later | Converts and merges; shipped unchanged from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-10-31-18-18). Source: [FFmpeg at this build's commit](https://github.com/FFmpeg/FFmpeg/tree/6d1bfd760916ab52814b950692d1c1635d29f3c7) and [the build scripts](https://github.com/yt-dlp/FFmpeg-Builds/tree/5ece62897c650b863c1ddda7b6964845344aef2d) |
 | [Deno](https://github.com/denoland/deno) | MIT | JavaScript runtime that yt-dlp needs |
 | [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) | OFL-1.1 | Font |
