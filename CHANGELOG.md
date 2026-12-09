@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
+- When a download or lookup fails for an unknown reason, the message now also suggests updating yt-dlp in Settings if it keeps failing.
 - The installer now includes yt-dlp 2026.12.06, which can solve YouTube's current JavaScript challenges. An installed app already updates yt-dlp by itself.
 
 ### Fixed

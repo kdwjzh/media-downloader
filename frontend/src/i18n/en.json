@@ -140,7 +140,7 @@
     },
     "unknown": {
       "title": "Something unexpected went wrong",
-      "hint": "You can retry. The log file has details."
+      "hint": "You can retry. If it keeps failing, update yt-dlp in Settings. The log file has details."
     },
     "checksumMismatch": {
       "title": "The downloaded file is damaged",

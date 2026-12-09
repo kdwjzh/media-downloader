@@ -269,7 +269,7 @@ test('a cut-off error shows in full while focus is in its row', () => {
   const box = vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(32)
   try {
     row(item('failed', { error: 'unknown' }))
-    const hint = "You can retry. The log file has details."
+    const hint = "You can retry. If it keeps failing, update yt-dlp in Settings. The log file has details."
     const shown = () => [...document.querySelectorAll('span')].filter((s) => s.textContent === hint)
     expect(shown()).toHaveLength(1)
     fireEvent.focus(screen.getByRole('button', { name: 'Retry: A song' }))
@@ -332,7 +332,7 @@ test('the overlay is measured again when its row changes under the focus', async
     const button = screen.getByRole('button', { name: 'Cancel: A very long title' })
     act(() => button.focus())
     await send({ type: 'tasksChanged', tasks: [item('failed', { error: 'unknown', title: 'A very long title' })] })
-    const hint = 'You can retry. The log file has details.'
+    const hint = 'You can retry. If it keeps failing, update yt-dlp in Settings. The log file has details.'
     expect([...document.querySelectorAll('span')].filter((s) => s.textContent === hint)).toHaveLength(2)
   } finally {
     for (const spy of [wide, narrow, tall, short]) spy.mockRestore()
