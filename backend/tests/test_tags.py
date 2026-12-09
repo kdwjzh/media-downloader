@@ -156,6 +156,15 @@ def test_one_line() -> None:
     assert one_line("👩‍🎤 ☕️") == "👩‍🎤 ☕️"  # the joiners inside an emoji stay
 
 
+def test_korean_in_separate_letters_becomes_whole_syllables() -> None:
+    # Video 6F2CAjmm4J4 has its title's Hangul as separate letters (NFD).
+    letters = "\u1106\u116e\u11ab\u1107\u1167\u11af"  # the two syllables as six letters
+    whole = "\ubb38\ubcc4"
+    title = f"{letters} (Moon Byul) 'Nice 2 meet U' Special Clip"
+    assert infer(SongSource(title)).title == f"{whole} (Moon Byul) 'Nice 2 meet U' Special Clip"
+    assert from_user({"artist": letters}).artist == whole
+
+
 def test_tags_from_the_user_are_tidied() -> None:
     values = {"title": " 第一行\n第二行 ", "artist": " \u200b", "album": None, "year": 2019}
     assert from_user(values) == Tags("第一行 第二行", None, None, 2019)

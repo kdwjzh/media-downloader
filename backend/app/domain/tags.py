@@ -5,6 +5,7 @@ A word goes into the noise lists only when a real title in tests/fixtures/ytdlp/
 (the traditional / simplified form of the same word is the one exception)."""
 
 import re
+import unicodedata
 from collections.abc import Mapping
 from dataclasses import dataclass
 
@@ -77,8 +78,10 @@ _CHANNEL_END = re.compile(
 
 
 def one_line(text: str) -> str:
-    """The text without invisible characters, with line breaks and runs of blanks as one space."""
-    return _BLANK.sub(" ", _INVISIBLE.sub("", text)).strip()
+    """The text without invisible characters, with line breaks and runs of blanks as one space.
+    NFC: some titles come as decomposed letters (Hangul as separate jamo), which players and
+    File Explorer may show apart."""
+    return _BLANK.sub(" ", _INVISIBLE.sub("", unicodedata.normalize("NFC", text))).strip()
 
 
 def from_user(values: Mapping[str, object]) -> Tags:

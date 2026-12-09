@@ -4,6 +4,7 @@ import ctypes
 import os
 import shutil
 import time
+import unicodedata
 from pathlib import Path
 
 from app.domain.engine import OnDuplicate
@@ -50,7 +51,8 @@ def remove_stale(dest_dir: str) -> None:
 def final_name(printed: str, format: Format) -> str:
     """The name the finished file will have, from the name yt-dlp prints before downloading
     (which for MP3 still has the extension of the source audio)."""
-    stem = Path(printed).stem
+    # Some titles come as decomposed letters (Hangul as separate jamo), shown apart in Explorer.
+    stem = unicodedata.normalize("NFC", Path(printed).stem)
     if stem.split(".")[0].strip().upper() in _RESERVED:
         stem = f"_{stem}"
     return f"{stem}.{format}"

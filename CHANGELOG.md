@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Fixed
+
+- Some Korean titles came out as loose letters in the file name and the MP3 tags (File Explorer showed them apart) because YouTube gave them as separate jamo. File names and tags now use whole syllables (Unicode NFC).
+
 ## [1.1.0] - 2026-12-09
 
 ### Added

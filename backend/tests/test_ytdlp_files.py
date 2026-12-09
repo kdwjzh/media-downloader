@@ -57,6 +57,13 @@ def test_final_name(printed: str, format: Format, expected: str) -> None:
     assert files.final_name(printed, format) == expected
 
 
+def test_a_korean_title_in_separate_letters_becomes_whole_syllables() -> None:
+    # Video 6F2CAjmm4J4: YouTube gives the title's Hangul as separate letters (NFD), which
+    # File Explorer shows as loose letters instead of whole syllables.
+    printed = "C:\\dl\\.md-tmp-1\\\u1106\u116e\u11ab\u1107\u1167\u11af (Moon Byul).webm"
+    assert files.final_name(printed, Format.MP3) == "\ubb38\ubcc4 (Moon Byul).mp3"
+
+
 @pytest.mark.parametrize("name", ["..\\x.mp3", "sub\\x.mp3", "sub/x.mp3", "C:\\other\\x.mp3", ".."])
 def test_target_must_stay_in_the_download_folder(tmp_path: Path, name: str) -> None:
     with pytest.raises(ValueError):
