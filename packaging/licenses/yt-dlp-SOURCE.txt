@@ -1,0 +1,28 @@
+yt-dlp in Media Downloader
+==========================
+
+Media Downloader ships yt-dlp.exe unchanged from this release:
+
+  Release: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06
+
+yt-dlp's own code is released under the Unlicense (see yt-dlp-LICENSE.txt). The Windows
+executable is built with PyInstaller and includes GPLv3+ licensed code, so yt-dlp.exe as a
+whole is licensed under the GNU General Public License, version 3 or later (the text is in
+FFmpeg-LICENSE.txt). The licenses of everything bundled into it are in
+yt-dlp-THIRD_PARTY_LICENSES.txt. Media Downloader runs it as a separate program.
+
+The app can update yt-dlp.exe to a newer official release by itself; that version comes
+straight from yt-dlp's GitHub releases.
+
+Corresponding source code
+-------------------------
+
+yt-dlp source, at the exact commit of this release, including the build scripts
+(bundle/ and devscripts/):
+  https://github.com/yt-dlp/yt-dlp/tree/8e2116f51251506f0f041f089695a375b528ed4b
+
+yt-dlp names the source of the bundled third-party components in
+yt-dlp-THIRD_PARTY_LICENSES.txt and offers to provide it on request.
+
+If any of these links stops working, open an issue in the Media Downloader
+repository and the source will be provided.

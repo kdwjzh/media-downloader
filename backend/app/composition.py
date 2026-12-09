@@ -95,7 +95,8 @@ def build(
         releases.latest_tag,
         JsonFile(local_dir / "update-check.json"),
         [
-            (Component("yt-dlp", "Unlicense"), engine.version),
+            # yt-dlp's own code is Unlicense, but the yt-dlp.exe we ship is GPLv3+ as a whole.
+            (Component("yt-dlp", "GPL-3.0-or-later"), engine.version),
             (Component("FFmpeg", "GPL-3.0-or-later"), binaries.ffmpeg_version),
             (Component("Deno", "MIT"), binaries.deno_version),
             (Component("Noto Sans TC", "OFL-1.1"), None),
