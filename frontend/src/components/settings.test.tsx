@@ -493,6 +493,46 @@ test('a week away: the strip follows the update, sends a failure to Settings, an
   expect(document.activeElement?.getAttribute('aria-describedby')).toBeTruthy()
 })
 
+test('up to date: the strip goes 5 seconds after the Downloads screen shows it, not while pointed at', async () => {
+  render(<App />)
+  const strip = () => screen.queryByRole('button', { name: 'Close reminder', hidden: true })
+  vi.useFakeTimers()
+  try {
+    // Fixed on the settings screen: the count starts only back on Downloads.
+    py.get_engine_update.mockResolvedValueOnce({ ok: true, data: { checkedAt: AT, error: 'network', updating: false, idleDays: 9 } })
+    await act(() => loadEngineUpdate())
+    act(() => usePage.setState({ page: 'settings' }))
+    act(() => useUpdates.setState({ engine: { state: 'latest', version: '2026.12.20' } }))
+    act(() => vi.advanceTimersByTime(10000))
+    expect(strip()).toBeTruthy()
+    act(() => usePage.setState({ page: 'downloads' }))
+    act(() => vi.advanceTimersByTime(4999))
+    expect(strip()).toBeTruthy()
+    act(() => vi.advanceTimersByTime(1))
+    expect(strip()).toBeNull()
+
+    // Up to date at start, while on Downloads; the pointer on it holds it.
+    resetUpdates()
+    py.get_engine_update.mockResolvedValueOnce({ ok: true, data: { checkedAt: AT, updating: false, idleDays: 9 } })
+    await act(() => loadEngineUpdate())
+    fireEvent.mouseEnter(strip()!.parentElement!)
+    act(() => vi.advanceTimersByTime(10000))
+    expect(strip()).toBeTruthy()
+    fireEvent.mouseLeave(strip()!.parentElement!)
+    act(() => vi.advanceTimersByTime(5000))
+    expect(strip()).toBeNull()
+
+    // A failure stays.
+    resetUpdates()
+    py.get_engine_update.mockResolvedValueOnce({ ok: true, data: { checkedAt: AT, error: 'unknown', updating: false, idleDays: 9 } })
+    await act(() => loadEngineUpdate())
+    act(() => vi.advanceTimersByTime(60000))
+    expect(strip()).toBeTruthy()
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
 test('no strip without a week away', async () => {
   render(<App />)
   await engineAuto({ checkedAt: AT, error: 'network', updating: false })

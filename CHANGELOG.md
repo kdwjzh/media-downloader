@@ -15,7 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - When the automatic yt-dlp update at start fails, Settings now says so under yt-dlp, with the time and what to do, and a dot appears on Settings in the navigation. It goes away once yt-dlp updates, automatically or with Retry.
-- After a week or more without using the app, a strip at the top of the Downloads screen shows the yt-dlp update running at start and how it ended, so you know when it's safe to start downloading.
+- After a week or more without using the app, a strip at the top of the Downloads screen shows the yt-dlp update running at start and how it ended, so you know when it's safe to start downloading. Once yt-dlp is up to date, the strip goes away by itself.
 
 ### Fixed
 
