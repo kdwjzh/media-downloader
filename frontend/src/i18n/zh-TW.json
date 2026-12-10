@@ -9,7 +9,9 @@
     "settings": "設定",
     "updateAvailable": "有新版",
     "unfinished_one": "，{{count, number}} 個還沒完成",
-    "unfinished_other": "，{{count, number}} 個還沒完成"
+    "unfinished_other": "，{{count, number}} 個還沒完成",
+    "engineUpdateFailed": "yt-dlp 自動更新失敗",
+    "updateAndEngineFailed": "有新版；yt-dlp 自動更新失敗"
   },
   "format": {
     "label": "格式",
@@ -250,7 +252,9 @@
     "openLogFolder": "開啟記錄檔資料夾",
     "folderNotWritable": "這個資料夾無法寫入，請選其他資料夾。",
     "keptOldFolder_one": "已換成新的下載資料夾。佇列裡還沒完成的 {{count, number}} 個項目仍會存到原本的資料夾。",
-    "keptOldFolder_other": "已換成新的下載資料夾。佇列裡還沒完成的 {{count, number}} 個項目仍會存到原本的資料夾。"
+    "keptOldFolder_other": "已換成新的下載資料夾。佇列裡還沒完成的 {{count, number}} 個項目仍會存到原本的資料夾。",
+    "autoUpdateFailed": "上次自動更新失敗（{{time}}）：連不上網路。請檢查網路連線後重試。",
+    "autoUpdateFailedUnknown": "上次自動更新失敗（{{time}}）。可以重試；如果還是不行，記錄檔裡有詳細資訊。"
   },
   "appUpdate": {
     "updateNow": "立即更新",
@@ -269,5 +273,13 @@
     "confirmTitle_other": "要停止 {{count, number}} 個下載並更新嗎？",
     "confirmBody": "更新時 App 會關閉：進行中與等待中的項目會停止，佇列不會保留，下次要重新加入。已完成的檔案不受影響。",
     "confirm": "停止並更新"
+  },
+  "reminder": {
+    "updating_one": "已經 {{count, number}} 天沒有使用，正在更新 yt-dlp…等它做完再下載比較保險。",
+    "updating_other": "已經 {{count, number}} 天沒有使用，正在更新 yt-dlp…等它做完再下載比較保險。",
+    "done": "yt-dlp 已是最新版，可以開始下載了。",
+    "failed": "yt-dlp 沒能自動更新。請到「設定」按「重試」。",
+    "toSettings": "前往設定",
+    "close": "關閉提示"
   }
 }

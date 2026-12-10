@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '../components/Button'
 import { ConfirmDialog } from '../components/ConfirmDialog'
+import { EngineReminder } from '../components/EngineReminder'
 import { PlaylistPanel } from '../components/PlaylistPanel'
 import { PreviewPanel } from '../components/PreviewPanel'
 import { QueueList } from '../components/QueueList'
@@ -74,6 +75,7 @@ export function MainPage() {
   return (
     <main className="flex min-w-0 flex-1 flex-col gap-4 p-6 pl-2">
       <h1 className="sr-only">{t('nav.downloads')}</h1>
+      <EngineReminder />
       <form
         className="flex flex-col gap-1"
         onSubmit={(e) => {

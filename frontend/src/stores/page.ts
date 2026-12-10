@@ -9,12 +9,20 @@ interface PageState {
   page: Page
   /** Goes up each time the URL box should take focus once the main screen shows. */
   urlFocus: number
+  /** Goes up each time the yt-dlp update button should take focus on the settings screen. */
+  engineFocus: number
 }
 
-export const usePage = create<PageState>(() => ({ page: 'downloads', urlFocus: 0 }))
+export const usePage = create<PageState>(() => ({ page: 'downloads', urlFocus: 0, engineFocus: 0 }))
 
 export function showPage(page: Page): void {
   usePage.setState({ page })
+}
+
+/** To the settings screen with focus on the yt-dlp update button (the reminder's "Go to
+ *  Settings"): the button pressed is hidden with its screen, and focus would be lost. */
+export function goToEngineUpdate(): void {
+  usePage.setState((s) => ({ page: 'settings', engineFocus: s.engineFocus + 1 }))
 }
 
 /** To the main screen with focus in the URL box ("Go to Downloads", a paste elsewhere). */

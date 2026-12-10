@@ -1,5 +1,8 @@
 """UpdateService with a fake engine, a fake clock and a fake "ask GitHub". No network."""
 
+import threading
+from collections.abc import Callable
+
 import pytest
 from fake_engine import FakeEngine
 from fakes import MemoryFile
@@ -12,10 +15,12 @@ from app.services.updates import (
     ENGINE_FAILED_TTL,
     FAILED_TTL,
     FOUND_TTL,
+    IDLE_DAYS,
     AboutInfo,
     AppUpdateInfo,
     Component,
     EngineUpdateResult,
+    EngineUpdateStatus,
     UpdateService,
 )
 
@@ -28,6 +33,8 @@ class Box:
         self.now = 1_000_000.0
         self.cache = MemoryFile()
         self.engine_cache = MemoryFile()
+        self.opened = MemoryFile()
+        self.spawned: list[Callable[[], None]] = []
         self.reads = 0
         self.service = self.open(current)
 
@@ -45,7 +52,9 @@ class Box:
                 (Component("Font", "OFL-1.1"), None),
             ],
             self.engine_cache,
+            self.opened,
             lambda: self.now,
+            self.spawned.append,
         )
 
     def ask(self) -> str:
@@ -259,7 +268,7 @@ def test_a_failed_engine_check_is_tried_again_after_an_hour_and_never_raises(
 
     box.engine.update = fail  # type: ignore[method-assign]
     box.service.auto_update_engine()
-    assert box.engine_cache.data == {"checked_at": box.now, "ok": False}
+    assert box.engine_cache.data == {"checked_at": box.now, "ok": False, "error": "network"}
     assert "could not update the engine at start" in caplog.text
     box.now += ENGINE_FAILED_TTL - 1
     box.service.auto_update_engine()
@@ -277,8 +286,6 @@ def test_a_broken_engine_cache_is_no_error() -> None:
 
 
 def test_the_about_list_waits_for_an_update_that_is_running() -> None:
-    import threading
-
     box = Box()
     started, release = threading.Event(), threading.Event()
 
@@ -303,3 +310,138 @@ def test_the_about_list_waits_for_an_update_that_is_running() -> None:
     updater.join(5)
     reader.join(5)
     assert versions == ["new"]
+
+
+# ---- what the page learns about the automatic update (1.2b, S2)
+
+AT = "1970-01-12T13:46:40Z"  # Box.now
+
+
+def fail_with(box: Box, error: Exception) -> None:
+    def fail() -> bool:
+        raise error
+
+    box.engine.update = fail  # type: ignore[method-assign]
+
+
+def test_a_failed_automatic_update_is_told_with_its_cause() -> None:
+    box = Box()
+    fail_with(box, EngineError(ErrorCode.NETWORK, "offline"))
+    box.service.auto_update_engine()
+    assert box.service.engine_status() == EngineUpdateStatus(AT, ErrorCode.NETWORK)
+    assert box.open("1.2.3").engine_status().error is ErrorCode.NETWORK  # after a restart
+
+
+def test_any_other_failure_is_unknown() -> None:
+    box = Box()
+    fail_with(box, RuntimeError("a bug"))
+    box.service.auto_update_engine()
+    assert box.engine_cache.data == {"checked_at": box.now, "ok": False, "error": "unknown"}
+    assert box.service.engine_status().error is ErrorCode.UNKNOWN
+
+
+def test_a_failure_written_before_the_cause_was_kept_is_unknown() -> None:
+    box = Box()
+    box.engine_cache.data = {"checked_at": box.now, "ok": False}  # 1.1's file
+    assert box.service.engine_status() == EngineUpdateStatus(AT, ErrorCode.UNKNOWN)
+    box.engine_cache.data = {"checked_at": box.now, "ok": False, "error": "private"}
+    assert box.service.engine_status().error is ErrorCode.UNKNOWN
+
+
+def test_a_successful_update_by_hand_clears_the_failure_and_counts_for_a_day() -> None:
+    box = Box()
+    fail_with(box, EngineError(ErrorCode.NETWORK, "offline"))
+    box.service.auto_update_engine()
+    box.engine = FakeEngine()
+    box.service = box.open("1.2.3")
+    box.now += 10
+    box.service.update_engine()
+    assert box.engine_cache.data == {"checked_at": box.now, "ok": True}
+    assert box.service.engine_status().error is None
+    calls: list[str] = []
+
+    def update() -> bool:
+        calls.append("update")
+        return False
+
+    box.engine.update = update  # type: ignore[method-assign]
+    box.now += ENGINE_CHECKED_TTL - 11
+    box.service.auto_update_engine()
+    assert calls == []
+
+
+def test_a_failed_update_by_hand_leaves_the_record_alone() -> None:
+    box = Box()
+    box.engine_cache.data = {"checked_at": 1.0, "ok": True}
+    fail_with(box, EngineError(ErrorCode.NETWORK, "offline"))
+    with pytest.raises(EngineError):
+        box.service.update_engine()
+    assert box.engine_cache.data == {"checked_at": 1.0, "ok": True}
+
+
+def test_nothing_is_known_before_any_update_or_without_a_file() -> None:
+    box = Box()
+    assert box.service.engine_status() == EngineUpdateStatus()
+    box.engine_cache.data = {"checked_at": "soon", "ok": False}
+    assert box.service.engine_status() == EngineUpdateStatus()
+
+
+def test_starting_runs_the_update_on_its_own_thread_and_says_it_is_running() -> None:
+    box = Box()
+    box.service.start_auto_update()
+    assert len(box.spawned) == 1
+    assert box.service.engine_status().updating
+    box.spawned[0]()
+    assert box.service.engine_status() == EngineUpdateStatus(AT)
+
+
+def test_starting_inside_a_day_after_a_success_runs_nothing() -> None:
+    box = Box()
+    box.engine_cache.data = {"checked_at": box.now - 60, "ok": True}
+    box.service.start_auto_update()
+    assert box.spawned == []
+    assert not box.service.engine_status().updating
+
+
+def test_waiting_for_the_status_waits_for_the_running_update() -> None:
+    box = Box()
+    box.service.start_auto_update()
+    answers: list[EngineUpdateStatus] = []
+    reader = threading.Thread(target=lambda: answers.append(box.service.engine_status(wait=True)))
+    reader.start()
+    reader.join(0.2)
+    assert reader.is_alive()
+    box.spawned[0]()
+    reader.join(5)
+    assert answers == [EngineUpdateStatus(AT)]
+
+
+def test_waiting_without_an_automatic_update_answers_at_once() -> None:
+    box = Box()  # development: start_auto_update is never called
+    assert box.service.engine_status(wait=True) == EngineUpdateStatus()
+
+
+@pytest.mark.parametrize(
+    ("away", "idle"),
+    [
+        (None, None),
+        (IDLE_DAYS * 86400 - 1, None),
+        (IDLE_DAYS * 86400, IDLE_DAYS),
+        (30.5 * 86400, 30),
+    ],
+)
+def test_a_start_after_a_week_away_says_how_many_days(away: float | None, idle: int | None) -> None:
+    box = Box()
+    if away is not None:
+        box.opened.data = {"opened_at": box.now - away}
+    box.service.start_auto_update()
+    assert box.service.engine_status().idle_days == idle
+    assert box.opened.data == {"opened_at": box.now}
+
+
+def test_an_unreadable_or_unwritable_open_time_is_no_error() -> None:
+    box = Box()
+    box.opened.data = {"opened_at": "last week"}
+    box.opened.fail = True
+    box.service.start_auto_update()
+    assert box.service.engine_status().idle_days is None

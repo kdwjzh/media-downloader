@@ -32,7 +32,7 @@
 7. **啟動安裝程式**：`process.py` 的 `launch_detached()`，不放進我們的 Job，並要求離開 App 所在的 Job（不允許就不要求）；參數 `/SILENT /NORESTART /UPDATE=1`，不加 `/SUPPRESSMSGBOXES`。啟動後 App 照「確定關閉」的路徑停止下載並關窗。只有打包後才會啟動。
 8. **安裝程式等 App 結束**：`/UPDATE=1` 時 `InitializeSetup` 每 0.2 秒看一次 App 的 mutex，最多 10 秒，並跳過 WebView2 檢查。10 秒後還在，就是 Inno 原本的「請關閉 App」框。裝完由 `[Run]` 的 `skipifnotsilent` 加 `Check: IsAppUpdate` 那一項重新開啟 App。
 9. **`AllowCancelDuringInstall=no`**，手動安裝也一樣。
-10. **yt-dlp 的自動更新**：只有打包後，`main.py` 在啟動後開一條 daemon 執行緒叫 `UpdateService.auto_update_engine()`。成功或已是最新版後 24 小時內不再做，失敗 1 小時（`engine-update.json`）。結果只寫記錄檔。更新與讀版本共用一把鎖：設定頁的「檢查更新」與版本會等它做完。
+10. **yt-dlp 的自動更新**：只有打包後，`main.py` 在啟動後開一條 daemon 執行緒叫 `UpdateService.auto_update_engine()`。成功或已是最新版後 24 小時內不再做，失敗 1 小時（`engine-update.json`）。結果只寫記錄檔（1.2b 起也交給介面顯示，見 `0026`）。更新與讀版本共用一把鎖：設定頁的「檢查更新」與版本會等它做完。
 11. **`yt-dlp.exe.old` 由 App 刪**：每次啟動（`remove_stale_temp`）與每次更新成功後。被還在跑的下載鎖住時留到下次。
 12. **測試用的更新來源**：`build_installer.py --test-update-source` 在 `build/` 放一個標記檔，PyInstaller 把它放進 `_internal`，App 看到它就改問 `http://127.0.0.1:8765`（只有這個位址可以用 http）。安裝檔叫 `…-TEST.exe`。不加選項時打包腳本確認 App 裡沒有標記，`test_update_source.py` 檢查三處的名字一致、只有選項會寫標記。伺服器是 `scripts/manual/serve_update.py`。
 13. **畫面**：設定頁 App 那一列，有新版時「立即更新」取代「前往下載」；下載中有進度條、百分比與大小、「取消」；核對中是不確定進度條；失敗時說原因，給「重試」與「前往下載」。同一顆按鈕換文字與動作，焦點不會掉。確認視窗放在畫面外面（跟關閉確認一樣），更新可能在別的畫面時準備好。導覽列圓點不變。

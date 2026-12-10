@@ -8,7 +8,6 @@ import ctypes
 import logging
 import platform
 import sys
-import threading
 from pathlib import Path
 
 import webview
@@ -129,7 +128,7 @@ def main() -> None:
     if FROZEN:
         # Only the installed app: development keeps the yt-dlp in bin/ that the recorded
         # test samples came from (ADR 0019).
-        threading.Thread(target=backend.updates.auto_update_engine, daemon=True).start()
+        backend.updates.start_auto_update()
 
     api = BridgeApi(backend, events, choose_folder, destroy)
     created = webview.create_window(

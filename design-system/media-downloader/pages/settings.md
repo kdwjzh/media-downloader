@@ -50,6 +50,7 @@
     - 失敗：磚紅一行加警告圖示說明原因（`network`、`checksumMismatch` 各有一句，其他用 `appUpdate.failedUnknown` 加「開啟記錄檔」），按鈕變「重試」，旁邊多一顆「前往下載」（開啟瀏覽器到發佈頁）。
     - 一直是同一顆按鈕，只換文字與動作，焦點留在它上面。
   - yt-dlp 那一列有「檢查更新」。按下後變成「檢查中…」並停用（`aria-disabled`，焦點留在按鈕上），下方一行「可能要二十秒左右」；結果顯示在那一列下方，到下一次檢查：「已是最新版」、「已更新到 x」、`network` 用 `settings.updateFailed`、其他用 `settings.updateFailedUnknown` 加「開啟記錄檔」。失敗時按鈕寫「重試」。
+  - 打包後的 App 啟動時自動更新 yt-dlp。最近一次自動更新失敗、之後也沒有成功過時，那一列下方顯示磚紅一行加警告圖示，帶失敗的時間：`network` 用 `settings.autoUpdateFailed`，其他用 `settings.autoUpdateFailedUnknown` 加「開啟記錄檔」，按鈕寫「重試」。這次執行按過「檢查更新」之後，改顯示那次的結果。導覽列的圓點也一起出現（`docs/decisions/0026`）。
 - 版本（App、yt-dlp、元件清單）第一次進這個畫面才讀（約 1.5 秒），讀取中用骨架佔位。
 - 關於：App 名稱與版本、授權 MIT、使用的元件與各自的授權與版本（yt-dlp、FFmpeg、Deno、Noto Sans TC、Bricolage Grotesque），表格下方一行次要文字說明所有授權全文在安裝資料夾的 `licenses`、「原始碼」、「開啟記錄檔資料夾」（兩顆次要按鈕）。
 
@@ -91,6 +92,8 @@
 | `settings.languageEn` | English | English |
 | `settings.checkingSlow` | 可能要二十秒左右。 | This can take about 20 seconds. |
 | `settings.updateFailedUnknown` | 無法更新 yt-dlp。可以重試；如果還是不行，記錄檔裡有詳細資訊。 | Couldn't update yt-dlp. You can retry. The log file has details. |
+| `settings.autoUpdateFailed` | 上次自動更新失敗（{{time}}）：連不上網路。請檢查網路連線後重試。 | Automatic update failed ({{time}}). Check your internet connection, then retry. |
+| `settings.autoUpdateFailedUnknown` | 上次自動更新失敗（{{time}}）。可以重試；如果還是不行，記錄檔裡有詳細資訊。 | Automatic update failed ({{time}}). You can retry. The log file has details. |
 | `settings.appLicense` | {{version}}，MIT 授權 | {{version}}, MIT License |
 | `settings.componentName` | 名稱 | Name |
 | `settings.version` | 版本 | Version |

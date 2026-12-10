@@ -9,7 +9,7 @@ import type { AboutInfo, BackendEvent, QueueItem, Settings } from '../types'
 const COMMANDS = [
   'ping', 'lookup', 'add_to_queue', 'get_queue', 'get_settings', 'update_settings', 'choose_download_folder',
   'check_app_update', 'update_engine', 'get_about', 'open_log_file', 'open_log_folder', 'open_link', 'list_history',
-  'start_app_update', 'cancel_app_update', 'install_app_update',
+  'start_app_update', 'cancel_app_update', 'install_app_update', 'get_engine_update',
 ]
 const py: Record<string, ReturnType<typeof vi.fn>> = Object.fromEntries(COMMANDS.map((name) => [name, vi.fn()]))
 window.pywebview = { api: py as never }
@@ -32,7 +32,7 @@ const { resetQueue, loadQueue } = await import('../stores/queue')
 const { resetPreview, usePreview } = await import('../stores/preview')
 const { useNotices } = await import('../stores/notices')
 const { setSettings, useSettings } = await import('../stores/settings')
-const { checkAppUpdate, resetUpdates, useUpdates } = await import('../stores/updates')
+const { checkAppUpdate, loadEngineUpdate, resetUpdates, useUpdates } = await import('../stores/updates')
 const { handle } = await import('../stores/start')
 const { onEvent } = await import('../api')
 onEvent(handle)
@@ -106,7 +106,7 @@ beforeEach(async () => {
   resetUpdates()
   setSettings(SETTINGS)
   useSettings.setState({ folderFailed: false })
-  usePage.setState({ page: 'downloads', urlFocus: 0 })
+  usePage.setState({ page: 'downloads', urlFocus: 0, engineFocus: 0 })
   useNotices.setState({ toast: undefined, spoken: [] })
 })
 
@@ -403,6 +403,100 @@ test('yt-dlp unknown failure: its own message, Retry and the log file', async ()
   await click(button)
   await settle()
   expect(inPage().getByText('Up to date')).toBeTruthy()
+})
+
+// ---- the automatic yt-dlp update (1.2b S2) and the reminder after a week away
+
+const AT = '2026-12-10T06:03:00Z'
+const engineAuto = async (...replies: object[]) => {
+  for (const data of replies) py.get_engine_update.mockResolvedValueOnce({ ok: true, data })
+  await act(() => loadEngineUpdate())
+  await settle()
+}
+const AUTO_NETWORK = /^Automatic update failed \(.+\)\. Check your internet connection, then retry\.$/
+
+test('a failed automatic update: the cause and its time under yt-dlp, Retry, and the dot', async () => {
+  await openSettings()
+  await engineAuto({ checkedAt: AT, error: 'network', updating: false })
+  expect(py.get_engine_update).toHaveBeenCalledTimes(1) // not running: no waiting
+  expect(inPage().getByText(AUTO_NETWORK)).toBeTruthy()
+  expect(inPage().queryByRole('button', { name: 'Open log file' })).toBeNull()
+  expect(within(nav('Settings')).getByRole('img', { name: "yt-dlp couldn't update automatically" })).toBeTruthy()
+  // A check by hand that works clears both.
+  py.update_engine.mockResolvedValue({ ok: true, data: { updated: true, version: '2026.12.20' } })
+  await click(inPage().getByRole('button', { name: /^Retry/ }))
+  await settle()
+  expect(inPage().queryByText(AUTO_NETWORK)).toBeNull()
+  expect(inPage().getByText('Updated to 2026.12.20')).toBeTruthy()
+  expect(within(nav('Settings')).queryByRole('img')).toBeNull()
+})
+
+test('an unknown automatic failure offers the log file; a check by hand that fails keeps the dot', async () => {
+  await openSettings()
+  await engineAuto({ checkedAt: AT, error: 'unknown', updating: false })
+  expect(inPage().getByText(/^Automatic update failed \(.+\)\. You can retry\. The log file has details\.$/)).toBeTruthy()
+  await click(inPage().getByRole('button', { name: 'Open log file' }))
+  expect(py.open_log_file).toHaveBeenCalled()
+  py.update_engine.mockResolvedValue({ ok: false, error: 'network' })
+  await click(inPage().getByRole('button', { name: /^Retry/ }))
+  await settle()
+  expect(inPage().getByText("Couldn't check for updates. Check your internet connection, then retry.")).toBeTruthy()
+  expect(inPage().queryByText(/^Automatic update failed/)).toBeNull() // one message at a time
+  expect(within(nav('Settings')).getByRole('img', { name: "yt-dlp couldn't update automatically" })).toBeTruthy()
+})
+
+test('no failure, no message and no dot; a newer app and a failure share one dot', async () => {
+  await openSettings()
+  await engineAuto({ checkedAt: AT, updating: false })
+  expect(inPage().queryByText(/^Automatic update failed/)).toBeNull()
+  expect(within(nav('Settings')).queryByRole('img')).toBeNull()
+  py.check_app_update.mockResolvedValue({ ok: true, data: { currentVersion: '0.1.0', latestVersion: '0.2.0' } })
+  await act(() => checkAppUpdate())
+  await engineAuto({ checkedAt: AT, error: 'network', updating: false })
+  expect(within(nav('Settings')).getAllByRole('img').map((el) => el.getAttribute('aria-label'))).toEqual([
+    "Update available; yt-dlp couldn't update automatically",
+  ])
+})
+
+test('while the automatic update runs, the page waits for its end', async () => {
+  await openSettings()
+  await engineAuto({ updating: true }, { checkedAt: AT, error: 'network', updating: false })
+  expect(py.get_engine_update.mock.calls).toEqual([[false], [true]])
+  expect(inPage().getByText(AUTO_NETWORK)).toBeTruthy()
+})
+
+test('a week away: the strip follows the update, sends a failure to Settings, and closes', async () => {
+  render(<App />)
+  const main = () => within(screen.getByRole('heading', { level: 1, name: 'Downloads' }).closest('main')!)
+  let answer: (value: object) => void = () => {}
+  py.get_engine_update
+    .mockResolvedValueOnce({ ok: true, data: { updating: true, idleDays: 12 } })
+    .mockReturnValueOnce(new Promise((r) => (answer = r)))
+  void loadEngineUpdate()
+  await settle()
+  expect(main().getByRole('status').textContent).toBe(
+    "You haven't used the app for 12 days. Updating yt-dlp… Downloads are safest after it finishes.",
+  )
+  await act(async () => answer({ ok: true, data: { checkedAt: AT, updating: false, idleDays: 12 } }))
+  await settle()
+  expect(main().getByRole('status').textContent).toBe('yt-dlp is up to date. You can start downloading.')
+  await click(main().getByRole('button', { name: 'Close reminder' }))
+  expect(main().queryByRole('status')).toBeNull()
+
+  resetUpdates()
+  await engineAuto({ checkedAt: AT, error: 'unknown', updating: false, idleDays: 7 })
+  expect(main().getByRole('status').textContent).toBe("yt-dlp couldn't update automatically. Go to Settings and select Retry.")
+  await click(main().getByRole('button', { name: 'Go to Settings' }))
+  expect(usePage.getState().page).toBe('settings')
+  // The pressed button is hidden with its screen: focus goes to the button that retries.
+  expect(document.activeElement?.textContent).toMatch(/^Retry/)
+  expect(document.activeElement?.getAttribute('aria-describedby')).toBeTruthy()
+})
+
+test('no strip without a week away', async () => {
+  render(<App />)
+  await engineAuto({ checkedAt: AT, error: 'network', updating: false })
+  expect(screen.queryByRole('button', { name: 'Close reminder' })).toBeNull()
 })
 
 test('About opens the source code and the log folder', async () => {

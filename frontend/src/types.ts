@@ -59,13 +59,25 @@ export interface MediaInfo {
   tags: Tags
 }
 
+/** A video found: `tags` are the person's own for the MP3, `{}` for none. Left out: the
+ *  suggested ones. Kept in here so they go away with the video they belong to. */
+export interface ReadyPreview {
+  kind: 'ready'
+  info: MediaInfo
+  tags?: Tags
+}
+
 export type Preview =
   /** `started`: Date.now() when the lookup began, for the "still looking" line. */
   | { kind: 'loading'; url: string; started: number }
-  /** `tags`: the person's own for the MP3, `{}` for none. Left out: the suggested ones.
-   *  Kept in here so they go away with the video they belong to. */
-  | { kind: 'ready'; info: MediaInfo; tags?: Tags }
-  | { kind: 'error'; url: string; code: ErrorCode }
+  | ReadyPreview
+  /** `back`: an add that failed; Retry puts that preview and choice back (1.2b S3). */
+  | {
+      kind: 'error'
+      url: string
+      code: ErrorCode
+      back?: { preview: ReadyPreview; choice: { format: Format; mp3Bitrate: number; mp4Height: number }; touched: boolean }
+    }
   // Shown as the tick list in place of the preview and the queue (pages/playlist.md).
   | { kind: 'playlist'; playlist: PlaylistInfo }
 
@@ -181,6 +193,18 @@ export interface AppUpdateStatus {
 export interface EngineUpdateResult {
   updated: boolean
   version: string
+}
+
+/** The automatic yt-dlp update (contract 2.17). */
+export interface EngineUpdateStatus {
+  /** ISO 8601, UTC: the last success, or the failed automatic try. */
+  checkedAt?: string
+  /** Only when the last automatic update failed and nothing succeeded since. */
+  error?: 'network' | 'unknown'
+  /** The automatic update of this start is still running. */
+  updating: boolean
+  /** Only when this start came after 7 days or more without the app. */
+  idleDays?: number
 }
 
 export interface Component {

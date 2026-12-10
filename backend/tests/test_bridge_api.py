@@ -26,6 +26,7 @@ from app.services.updates import (
     AppUpdateStatus,
     Component,
     EngineUpdateResult,
+    EngineUpdateStatus,
 )
 from app.services.updates import (
     Stage as UpdateStage,
@@ -37,7 +38,7 @@ COMMANDS = [
     "open_history_folder", "delete_history", "clear_history", "get_settings",
     "update_settings", "choose_download_folder", "check_app_update", "update_engine",
     "get_about", "open_log_file", "open_log_folder", "open_link", "confirm_close", "ping",
-    "start_app_update", "cancel_app_update", "install_app_update",
+    "start_app_update", "cancel_app_update", "install_app_update", "get_engine_update",
 ]  # fmt: skip
 # Arguments that are valid for each command.
 ARGS: dict[str, tuple[object, ...]] = {
@@ -107,7 +108,7 @@ def call(stage: Stage, command: str, *args: object) -> object:
 def test_the_page_sees_exactly_the_commands_of_the_contract(stage: Stage) -> None:
     # pywebview exposes every public attribute, nested ones included.
     public = {name for name in dir(stage.api) if not name.startswith("_")}
-    assert public == set(COMMANDS) and len(COMMANDS) == 28
+    assert public == set(COMMANDS) and len(COMMANDS) == 29
 
 
 @pytest.mark.parametrize("command", COMMANDS)
@@ -532,6 +533,23 @@ def test_update_engine(stage: Stage) -> None:
 def test_update_engine_failures(stage: Stage, code: ErrorCode) -> None:
     stage.updates.update_engine.side_effect = EngineError(code, "raw")
     assert stage.api.update_engine() == {"ok": False, "error": code.value}
+
+
+def test_get_engine_update(stage: Stage) -> None:
+    stage.updates.engine_status.return_value = EngineUpdateStatus(
+        "2026-12-10T06:03:00Z", ErrorCode.NETWORK, True, 12
+    )
+    assert stage.api.get_engine_update() == {
+        "ok": True,
+        "data": {
+            "checkedAt": "2026-12-10T06:03:00Z", "error": "network", "updating": True,
+            "idleDays": 12,
+        },
+    }  # fmt: skip
+    stage.updates.engine_status.assert_called_with(wait=False)
+    stage.updates.engine_status.return_value = EngineUpdateStatus()
+    assert stage.api.get_engine_update(True) == {"ok": True, "data": {"updating": False}}
+    stage.updates.engine_status.assert_called_with(wait=True)
 
 
 def test_get_about(stage: Stage) -> None:

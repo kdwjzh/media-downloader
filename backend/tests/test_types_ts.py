@@ -27,6 +27,7 @@ from app.services.updates import (
     AppUpdateStatus,
     Component,
     EngineUpdateResult,
+    EngineUpdateStatus,
 )
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend" / "src"
@@ -75,6 +76,7 @@ def queue_item_fields() -> Fields:
         ("AppUpdateInfo", lambda: py_fields(AppUpdateInfo)),
         ("AppUpdateStatus", lambda: py_fields(AppUpdateStatus)),
         ("EngineUpdateResult", lambda: py_fields(EngineUpdateResult)),
+        ("EngineUpdateStatus", lambda: py_fields(EngineUpdateStatus)),
         ("Component", lambda: py_fields(Component)),
         ("AboutInfo", lambda: py_fields(AboutInfo)),
         ("OpenResult", lambda: {"opened": False}),

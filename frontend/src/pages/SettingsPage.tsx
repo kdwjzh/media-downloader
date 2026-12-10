@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Button } from '../components/Button'
 import { ProgressBar } from '../components/QueueRow'
 import { Segmented } from '../components/Segmented'
-import { formatBytes, shortenPath } from '../format'
+import { formatBytes, formatTime, shortenPath } from '../format'
 import { usePage } from '../stores/page'
 import { openLog } from '../stores/queue'
 import { changeSettings, chooseFolder, useSettings } from '../stores/settings'
@@ -337,11 +337,18 @@ function AppRow({ version }: { version: ReactNode }) {
 }
 
 function UpdatesSection() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const ytdlpId = useId()
-  const { about, aboutStatus, engine } = useUpdates()
+  const { about, aboutStatus, engine, engineAuto } = useUpdates()
   const checking = engine.state === 'checking'
-  const failed = engine.state === 'failed'
+  // The automatic update's failure, until this run's own check has something to say (1.2b S2).
+  const autoFailed = engine.state === 'idle' && engineAuto?.error !== undefined ? engineAuto : undefined
+  const failed = engine.state === 'failed' || autoFailed !== undefined
+  const engineButton = useRef<HTMLButtonElement>(null)
+  const engineFocus = usePage((s) => s.engineFocus)
+  useEffect(() => {
+    if (engineFocus > 0) engineButton.current?.focus()
+  }, [engineFocus])
   // After an update the new version is known before the About list is read again.
   const ytdlp = engine.state === 'updated' ? engine.version : about?.components.find((c) => c.name === 'yt-dlp')?.version
   const version = (v: string | undefined) => (aboutStatus === 'loading' && !v ? <Skeleton /> : <span className="tabular-nums">{v ?? '—'}</span>)
@@ -360,13 +367,21 @@ function UpdatesSection() {
                 {engine.state === 'latest' ? t('settings.upToDate') : t('settings.updatedTo', { version: engine.version })}
               </p>
             )}
-            {failed && (
+            {engine.state === 'failed' && (
               <p className="flex items-center gap-1 font-medium text-danger">
                 <Warning size={16} aria-hidden="true" className="shrink-0" />
                 {t(engine.code === 'network' ? 'settings.updateFailed' : 'settings.updateFailedUnknown')}
               </p>
             )}
-            {failed && engine.code === 'unknown' && (
+            {autoFailed && (
+              <p className="flex items-center gap-1 font-medium text-danger">
+                <Warning size={16} aria-hidden="true" className="shrink-0" />
+                {t(autoFailed.error === 'network' ? 'settings.autoUpdateFailed' : 'settings.autoUpdateFailedUnknown', {
+                  time: autoFailed.checkedAt ? formatTime(autoFailed.checkedAt, i18n.language) : '—',
+                })}
+              </p>
+            )}
+            {(engine.state === 'failed' ? engine.code : autoFailed?.error) === 'unknown' && (
               <Button variant="text" onClick={() => void openLog()}>
                 {t('action.openLog')}
               </Button>
@@ -377,6 +392,7 @@ function UpdatesSection() {
         {version(ytdlp)}
         {/* aria-disabled, not disabled: a disabled button drops keyboard focus to the page. */}
         <Button
+          ref={engineButton}
           aria-disabled={checking || undefined}
           aria-describedby={ytdlpId}
           className="aria-disabled:pointer-events-none aria-disabled:opacity-45"

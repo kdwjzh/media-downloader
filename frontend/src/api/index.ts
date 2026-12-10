@@ -7,6 +7,7 @@ import type {
   AppUpdateStatus,
   BackendEvent,
   EngineUpdateResult,
+  EngineUpdateStatus,
   Format,
   HistoryEntry,
   LookupResult,
@@ -46,6 +47,7 @@ export interface Commands {
   install_app_update(): void
   update_engine(): EngineUpdateResult
   get_about(): AboutInfo
+  get_engine_update(wait?: boolean): EngineUpdateStatus
   open_log_file(): void
   open_log_folder(): void
   open_link(target: 'releasePage' | 'sourceCode'): void
@@ -89,6 +91,8 @@ export const cancelAppUpdate = () => call('cancel_app_update')
 export const installAppUpdate = () => call('install_app_update')
 export const updateEngine = () => call('update_engine')
 export const getAbout = () => call('get_about')
+/** wait: answers once the automatic update of this start is done (up to 3 minutes). */
+export const getEngineUpdate = (wait = false) => call('get_engine_update', wait)
 export const openLogFile = () => call('open_log_file')
 export const openLogFolder = () => call('open_log_folder')
 export const openLink = (target: 'releasePage' | 'sourceCode') => call('open_link', target)

@@ -2,7 +2,7 @@ import { ClockCounterClockwise, DownloadSimple, GearSix } from '@phosphor-icons/
 import { useTranslation } from 'react-i18next'
 import { type Page, showPage, usePage } from '../stores/page'
 import { FINISHED, useQueue } from '../stores/queue'
-import { useUpdates } from '../stores/updates'
+import { engineFailed, useUpdates } from '../stores/updates'
 
 const items = [
   { key: 'downloads', Icon: DownloadSimple },
@@ -15,6 +15,9 @@ export function NavRail() {
   const current = usePage((s) => s.page)
   // A state, not a notice: shown as long as a newer version exists (decisions/0016).
   const updateAvailable = useUpdates((s) => s.latestVersion !== undefined)
+  // Also a state: until an update of yt-dlp works (1.2b D2).
+  const failed = useUpdates(engineFailed)
+  const dot = updateAvailable && failed ? 'nav.updateAndEngineFailed' : updateAvailable ? 'nav.updateAvailable' : 'nav.engineUpdateFailed'
   // Seen from any screen: downloads still running while the history is open (decisions/0015).
   const unfinished = useQueue((s) => s.items.filter((item) => !FINISHED.has(item.status)).length)
   return (
@@ -45,11 +48,11 @@ export function NavRail() {
                 <span className="sr-only">{t('nav.unfinished', { count: unfinished })}</span>
               </>
             )}
-            {key === 'settings' && updateAvailable && (
+            {key === 'settings' && (updateAvailable || failed) && (
               <span
                 role="img"
-                aria-label={t('nav.updateAvailable')}
-                title={t('nav.updateAvailable')}
+                aria-label={t(dot)}
+                title={t(dot)}
                 className="absolute top-1.5 right-4 size-2 rounded-full bg-accent"
               />
             )}

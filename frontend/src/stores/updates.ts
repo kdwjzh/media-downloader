@@ -3,7 +3,7 @@
 
 import { create } from 'zustand'
 import * as api from '../api'
-import type { AboutInfo, AppUpdateStatus, ErrorCode } from '../types'
+import type { AboutInfo, AppUpdateStatus, EngineUpdateStatus, ErrorCode } from '../types'
 import { FINISHED, useQueue } from './queue'
 
 export type EngineCheck =
@@ -21,9 +21,19 @@ interface UpdatesState {
   app: AppUpdateStatus
   /** Ask before installing: unfinished downloads would stop. */
   askInstall: boolean
+  /** The automatic yt-dlp update at start (1.2b S2); unknown until the backend answers. */
+  engineAuto?: EngineUpdateStatus
+  /** The reminder after a week away was closed. */
+  reminderClosed: boolean
 }
 
-const INITIAL: UpdatesState = { aboutStatus: 'idle', engine: { state: 'idle' }, app: { stage: 'idle' }, askInstall: false }
+const INITIAL: UpdatesState = {
+  aboutStatus: 'idle',
+  engine: { state: 'idle' },
+  app: { stage: 'idle' },
+  askInstall: false,
+  reminderClosed: false,
+}
 
 export const useUpdates = create<UpdatesState>(() => INITIAL)
 
@@ -93,6 +103,23 @@ export async function updateEngine(): Promise<void> {
   // The backend forgets its versions after an update; the About list asks again.
   if (updated) void loadAbout(true)
 }
+
+/** Once at start: the last outcome at once, then the end of the update this start runs. */
+export async function loadEngineUpdate(): Promise<void> {
+  const first = await api.getEngineUpdate()
+  if (!first.ok) return
+  useUpdates.setState({ engineAuto: first.data })
+  if (!first.data.updating) return
+  const done = await api.getEngineUpdate(true)
+  // Not knowing how it ended is told like a failure: the way out is the same, update by hand.
+  useUpdates.setState({ engineAuto: done.ok ? done.data : { ...first.data, updating: false, error: 'unknown' } })
+}
+
+/** The automatic update failed and no update by hand has worked since. */
+export const engineFailed = (s: UpdatesState) =>
+  s.engineAuto?.error !== undefined && s.engine.state !== 'latest' && s.engine.state !== 'updated'
+
+export const closeReminder = () => useUpdates.setState({ reminderClosed: true })
 
 export const openLink = (target: 'releasePage' | 'sourceCode') => api.openLink(target)
 export const openLogFolder = () => api.openLogFolder()

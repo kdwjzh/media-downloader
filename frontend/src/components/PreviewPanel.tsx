@@ -3,7 +3,7 @@ import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatBytes, formatDuration } from '../format'
 import { openLog } from '../stores/queue'
-import { addPreview, choose, closePreview, editTags, heightsOf, lookUp, resolve, usePreview } from '../stores/preview'
+import { addPreview, choose, closePreview, editTags, heightsOf, resolve, retryPreview, usePreview } from '../stores/preview'
 import { MP3_BITRATES, type MediaInfo, RETRYABLE, type Tags } from '../types'
 import { Button } from './Button'
 import { FormatSwitch } from './FormatSwitch'
@@ -171,7 +171,7 @@ export function PreviewPanel({ onDone }: Props) {
             <div className="mt-auto flex justify-end gap-2">
               {preview.code === 'unknown' && <Button onClick={() => void openLog()}>{t('action.openLog')}</Button>}
               {RETRYABLE.has(preview.code) && (
-                <Button onClick={() => void lookUp(preview.url)}>{t('action.retry')}</Button>
+                <Button onClick={() => void retryPreview()}>{t('action.retry')}</Button>
               )}
             </div>
           </div>

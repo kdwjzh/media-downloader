@@ -4,7 +4,7 @@
 
 import { create } from 'zustand'
 import * as api from '../api'
-import type { Format, MediaInfo, Preview, Settings, Tags } from '../types'
+import type { Format, MediaInfo, Preview, ReadyPreview, Settings, Tags } from '../types'
 import { announce } from './notices'
 import { useSettings } from './settings'
 
@@ -55,7 +55,7 @@ type AddArgs = Parameters<typeof api.addToQueue>
 
 /** The whole add for a found video. Only an MP3 gets tags, and only edited ones are sent:
  *  without them the backend works out the same ones it suggested. */
-function addArgs({ info, tags }: Extract<Preview, { kind: 'ready' }>, choice: Choice): AddArgs {
+function addArgs({ info, tags }: ReadyPreview, choice: Choice): AddArgs {
   const { format, quality } = resolve(info, choice)
   return format === 'mp3' && tags ? [[info.url], format, quality, tags] : [[info.url], format, quality]
 }
@@ -92,13 +92,14 @@ async function addAuto(...args: AddArgs): Promise<void> {
 
 /** The preview's own button. True when added; a failure turns the preview into its error. */
 export async function addPreview(): Promise<boolean> {
-  const { preview, choice } = usePreview.getState()
+  const { preview, choice, touched } = usePreview.getState()
   if (preview?.kind !== 'ready') return false
   const mine = ++current
   const reply = await api.addToQueue(...addArgs(preview, choice))
   if (mine !== current) return false
   if (!reply.ok) {
-    usePreview.setState({ preview: { kind: 'error', url: preview.info.url, code: reply.error } })
+    const back = { preview, choice, touched }
+    usePreview.setState({ preview: { kind: 'error', url: preview.info.url, code: reply.error, back } })
     return false
   }
   usePreview.setState({ preview: null })
@@ -123,6 +124,17 @@ export async function addPlaylist(urls: string[]): Promise<boolean> {
   usePreview.setState({ preview: null })
   announce('live.addedMany', { count: urls.length })
   return true
+}
+
+/** The error's Retry: an add that failed gets its preview back as it was, tags, format and
+ *  quality included; a lookup that failed is looked up again. */
+export async function retryPreview(): Promise<void> {
+  const { preview } = usePreview.getState()
+  if (preview?.kind !== 'error') return
+  if (!preview.back) return lookUp(preview.url)
+  current++
+  const { preview: ready, choice, touched } = preview.back
+  usePreview.setState({ preview: ready, choice, touched })
 }
 
 /** Closing a preview still looking makes its late answer go nowhere. */

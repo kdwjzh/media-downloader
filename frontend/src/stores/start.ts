@@ -4,7 +4,7 @@ import { historyAdded } from './history'
 import { previewSettingsChanged } from './preview'
 import { loadQueue, taskProgress, tasksChanged, tasksRemoved } from './queue'
 import { setSettings } from './settings'
-import { appUpdateChanged, checkAppUpdate } from './updates'
+import { appUpdateChanged, checkAppUpdate, loadEngineUpdate } from './updates'
 
 export function handle(event: DataEvent): void {
   switch (event.type) {
@@ -34,5 +34,6 @@ export function start(): () => void {
     previewSettingsChanged(reply.data)
   })
   void checkAppUpdate()
+  void loadEngineUpdate()
   return stop
 }

@@ -202,6 +202,12 @@ class BridgeApi:
     def update_engine(self) -> Reply:
         return _run("update_engine", lambda: shapes.to_json(self._backend.updates.update_engine()))
 
+    def get_engine_update(self, wait: bool = False) -> Reply:
+        return _run(
+            "get_engine_update",
+            lambda: shapes.to_json(self._backend.updates.engine_status(wait=wait is True)),
+        )
+
     def get_about(self) -> Reply:
         return _run("get_about", lambda: shapes.to_json(self._backend.updates.get_about()))
 

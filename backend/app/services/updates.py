@@ -8,6 +8,7 @@ import threading
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, replace
+from datetime import UTC, datetime
 from enum import StrEnum
 
 from app.domain import version
@@ -24,6 +25,9 @@ FAILED_TTL = 3600
 # yt-dlp updates itself through the same GitHub API, so the same limits apply (ADR 0019).
 ENGINE_CHECKED_TTL = 24 * 3600
 ENGINE_FAILED_TTL = 3600
+# Away this long, the next start reminds the user that the engine is being updated (1.2b, D12).
+IDLE_DAYS = 7
+_DAY = 24 * 3600
 
 
 class Stage(StrEnum):
@@ -62,6 +66,16 @@ class EngineUpdateResult:
 
 
 @dataclass(frozen=True)
+class EngineUpdateStatus:
+    """Contract 2.17. error: the last automatic update failed and nothing succeeded since."""
+
+    checked_at: str | None = None  # ISO 8601, UTC
+    error: ErrorCode | None = None  # NETWORK or UNKNOWN
+    updating: bool = False  # the automatic update of this start is still running
+    idle_days: int | None = None  # only when this start came after IDLE_DAYS or more away
+
+
+@dataclass(frozen=True)
 class Component:
     name: str
     license: str
@@ -74,6 +88,17 @@ class AboutInfo:
     components: tuple[Component, ...]
 
 
+def _daemon(work: Callable[[], None]) -> None:
+    threading.Thread(target=work, daemon=True).start()
+
+
+def _load(file: KeyValueFile) -> dict[str, object]:
+    try:
+        return file.load() or {}
+    except Exception:
+        return {}
+
+
 class UpdateService:
     def __init__(
         self,
@@ -83,18 +108,27 @@ class UpdateService:
         cache: KeyValueFile,
         components: Sequence[tuple[Component, Callable[[], str | None] | None]],
         engine_cache: KeyValueFile,
+        opened: KeyValueFile,
         now: Callable[[], float] = time.time,
+        spawn: Callable[[Callable[[], None]], None] = _daemon,
     ) -> None:
         """latest_tag asks the network and raises OSError or ValueError when it cannot tell.
         components: each third-party component, with how to read its version if it has one.
-        engine_cache: when the engine last updated itself at start."""
+        engine_cache: when the engine last updated (by hand: successes only) and how it went.
+        opened: when the app was last started."""
         self._engine = engine
         self._app_version = app_version
         self._latest_tag = latest_tag
         self._cache = cache
         self._components = components
         self._engine_cache = engine_cache
+        self._opened = opened
         self._now = now
+        self._spawn = spawn
+        # Cleared while the automatic update of this start runs; set in development.
+        self._auto_done = threading.Event()
+        self._auto_done.set()
+        self._idle_days: int | None = None
         self._lock = threading.Lock()
         # Held while the engine updates itself, and while its version is read: reading it
         # halfway through an update would show the old one. Taken before _lock, never after.
@@ -144,32 +178,74 @@ class UpdateService:
                 raise
             with self._lock:
                 self._about = None
+            # A success by hand counts like an automatic one and clears its failure.
+            self._save_engine({"checked_at": self._now(), "ok": True})
         return EngineUpdateResult(updated, found)
 
-    def auto_update_engine(self) -> None:
-        """At start, on a thread of its own: updates the engine when the last try is old
-        enough. Never raises; the outcome only goes to the log file."""
+    def start_auto_update(self) -> None:
+        """Packaged app, once at start, before the window opens: notes how long the app was
+        away, and starts updating the engine on a thread of its own when it is due."""
+        now = self._now()
+        opened_at = _load(self._opened).get("opened_at")
+        if isinstance(opened_at, int | float) and now - opened_at >= IDLE_DAYS * _DAY:
+            self._idle_days = int((now - opened_at) // _DAY)
         try:
-            cached = self._engine_cache.load() or {}
-        except Exception:
-            cached = {}
+            self._opened.save({"opened_at": now})
+        except OSError:
+            log.exception("could not save when the app was opened")
+        if self._engine_due(now):
+            self._auto_done.clear()  # before the page can ask (engine_status)
+            self._spawn(self.auto_update_engine)
+
+    def _engine_due(self, now: float) -> bool:
+        cached = _load(self._engine_cache)
         at, ok = cached.get("checked_at"), cached.get("ok") is True
         ttl = ENGINE_CHECKED_TTL if ok else ENGINE_FAILED_TTL
-        now = self._now()
-        if isinstance(at, int | float) and 0 <= now - at < ttl:
-            return
+        return not (isinstance(at, int | float) and 0 <= now - at < ttl)
+
+    def auto_update_engine(self) -> None:
+        """Updates the engine when the last try is old enough. Never raises; a failure is
+        kept with its cause for engine_status."""
         try:
-            result = self.update_engine()
-            log.info("engine checked at start: %s %s",
-                     "updated to" if result.updated else "already", result.version)  # fmt: skip
-            ok = True
-        except Exception:
-            log.exception("could not update the engine at start")
-            ok = False
+            now = self._now()
+            if not self._engine_due(now):
+                return
+            try:
+                result = self.update_engine()
+                log.info("engine checked at start: %s %s",
+                         "updated to" if result.updated else "already", result.version)  # fmt: skip
+            except Exception as error:
+                log.exception("could not update the engine at start")
+                code = error.code if isinstance(error, EngineError) else ErrorCode.UNKNOWN
+                if code is not ErrorCode.NETWORK:
+                    code = ErrorCode.UNKNOWN  # the page has words for these two only
+                self._save_engine({"checked_at": now, "ok": False, "error": code.value})
+        finally:
+            self._auto_done.set()
+
+    def _save_engine(self, record: dict[str, object]) -> None:
         try:
-            self._engine_cache.save({"checked_at": now, "ok": ok})
+            self._engine_cache.save(record)
         except OSError:
             log.exception("could not save when the engine was checked")
+
+    def engine_status(self, wait: bool = False) -> EngineUpdateStatus:
+        """wait: answer once the automatic update of this start is done (contract 3.5)."""
+        if wait:
+            self._auto_done.wait()
+        cached = _load(self._engine_cache)
+        at = cached.get("checked_at")
+        if not isinstance(at, int | float):
+            return EngineUpdateStatus(None, None, not self._auto_done.is_set(), self._idle_days)
+        error = None
+        if cached.get("ok") is not True:
+            error = ErrorCode.NETWORK if cached.get("error") == "network" else ErrorCode.UNKNOWN
+        return EngineUpdateStatus(
+            _iso(at),
+            error,
+            not self._auto_done.is_set(),
+            self._idle_days,
+        )
 
     def get_about(self) -> AboutInfo:
         """Reading the versions starts the programs, so it is done once and kept."""
@@ -183,6 +259,10 @@ class UpdateService:
                     ),
                 )
             return self._about
+
+
+def _iso(at: float) -> str:
+    return datetime.fromtimestamp(at, UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _safely(read: Callable[[], str | None]) -> str | None:
@@ -203,10 +283,6 @@ def parse_checksum(text: str, name: str) -> str | None:
     anything else, so that a file we cannot read is never taken as a match."""
     found = _CHECKSUM.fullmatch(text.strip()) if len(text) < 1024 else None
     return found[1].lower() if found and found[2] == name else None
-
-
-def _daemon(work: Callable[[], None]) -> None:
-    threading.Thread(target=work, daemon=True).start()
 
 
 class AppUpdateService:

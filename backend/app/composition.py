@@ -103,6 +103,7 @@ def build(
             (Component("Bricolage Grotesque", "OFL-1.1"), None),
         ],
         JsonFile(local_dir / "engine-update.json"),
+        JsonFile(local_dir / "last-opened.json"),
     )
     app_update = AppUpdateService(
         updates.check_app_update, AppInstaller(local_dir / "updates"), emit

@@ -12,8 +12,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- When the automatic yt-dlp update at start fails, Settings now says so under yt-dlp, with the time and what to do, and a dot appears on Settings in the navigation. It goes away once yt-dlp updates, automatically or with Retry.
+- After a week or more without using the app, a strip at the top of the Downloads screen shows the yt-dlp update running at start and how it ended, so you know when it's safe to start downloading.
+
 ### Fixed
 
+- When adding a video to the queue failed, Retry looked the video up again and lost the edited tags, format and quality. Retry now puts the preview back as it was.
 - Tags of MP3 files from titles written "song - artist" had the title and artist swapped. They now come out right when the channel is the artist's own (its name follows the dash), and for Japanese titles written "song / artist". Titles from lyric, label and cover channels can still come out swapped; for a single video, change them with Edit tags before adding it to the queue.
 - Some Korean titles came out as loose letters in the file name and the MP3 tags (File Explorer showed them apart) because YouTube gave them as separate jamo. File names and tags now use whole syllables (Unicode NFC).
 

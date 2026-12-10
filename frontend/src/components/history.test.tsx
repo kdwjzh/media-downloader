@@ -76,7 +76,7 @@ beforeEach(async () => {
   loadQueue([])
   resetPreview()
   resetHistory()
-  usePage.setState({ page: 'downloads', urlFocus: 0 })
+  usePage.setState({ page: 'downloads', urlFocus: 0, engineFocus: 0 })
   useNotices.setState({ toast: undefined, spoken: [] })
 })
 afterEach(cleanup)

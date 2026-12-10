@@ -15,11 +15,14 @@ const api = vi.hoisted(() => ({
   clearFinished: vi.fn(),
   openTaskFolder: vi.fn(),
   checkAppUpdate: vi.fn(),
+  getEngineUpdate: vi.fn(),
 }))
 vi.mock('../api', () => api)
 vi.mock('../i18n', () => ({ default: { language: 'zh-TW', changeLanguage: vi.fn() }, systemLanguage: () => 'zh-TW' }))
 
-const { usePreview, lookUp, closePreview, addPreview, choose, editTags, resetPreview, resolve } = await import('./preview')
+const { usePreview, lookUp, closePreview, addPreview, choose, editTags, resetPreview, resolve, retryPreview } = await import(
+  './preview'
+)
 const { useQueue, resetQueue, openFolder, clearFinished } = await import('./queue')
 const { useNotices } = await import('./notices')
 const { useSettings } = await import('./settings')
@@ -77,19 +80,21 @@ beforeEach(() => {
   useNotices.setState({ toast: undefined, spoken: [] })
   api.addToQueue.mockResolvedValue(ok({ taskIds: ['t'] }))
   api.checkAppUpdate.mockResolvedValue(ok({ currentVersion: '0.1.0' }))
+  api.getEngineUpdate.mockResolvedValue(ok({ updating: false }))
 })
 
 // ---- start and events
 
-test('start listens before it asks for the queue, the settings and a newer app', () => {
+test('start listens before it asks for the queue, the settings, a newer app and the yt-dlp update', () => {
   const order: string[] = []
   api.onEvent.mockImplementation(() => (order.push('onEvent'), () => {}))
   api.getQueue.mockImplementation(() => (order.push('getQueue'), new Promise(() => {})))
   api.getSettings.mockImplementation(() => (order.push('getSettings'), new Promise(() => {})))
   api.checkAppUpdate.mockImplementation(() => (order.push('checkAppUpdate'), new Promise(() => {})))
+  api.getEngineUpdate.mockImplementation(() => (order.push('getEngineUpdate'), new Promise(() => {})))
   start()
   expect(order[0]).toBe('onEvent')
-  expect(order.slice(1).sort()).toEqual(['checkAppUpdate', 'getQueue', 'getSettings'])
+  expect(order.slice(1).sort()).toEqual(['checkAppUpdate', 'getEngineUpdate', 'getQueue', 'getSettings'])
 })
 
 test('events that arrive before getQueue answers win over the reply', async () => {
@@ -280,7 +285,38 @@ test('an add that fails shows its error in the preview', async () => {
   api.addToQueue.mockResolvedValue({ ok: false, error: 'invalidUrl' })
   await lookUp('https://youtu.be/x')
   expect(await addPreview()).toBe(false)
-  expect(usePreview.getState().preview).toEqual({ kind: 'error', url: 'https://youtu.be/x', code: 'invalidUrl' })
+  expect(usePreview.getState().preview).toMatchObject({ kind: 'error', url: 'https://youtu.be/x', code: 'invalidUrl' })
+})
+
+// 1.2b S3: a retry used to look the video up again, which forgot what had been changed.
+test.each([
+  ['edited tags and a bitrate', () => {
+    choose({ mp3Bitrate: 192 })
+    editTags({ title: 'Mine', artist: 'Me' })
+  }, ['https://youtu.be/x'], 'mp3', 192, { title: 'Mine', artist: 'Me' }],
+  ['MP4 at 720', () => choose({ format: 'mp4', mp4Height: 720 }), ['https://youtu.be/x'], 'mp4', 720, undefined],
+])('a retry after a failed add brings back %s, without looking it up again', async (_, change, ...sent) => {
+  api.lookup.mockResolvedValue(found(video('https://youtu.be/x')))
+  await lookUp('https://youtu.be/x')
+  change()
+  const expected = sent.at(-1) === undefined ? sent.slice(0, 3) : sent
+  api.addToQueue.mockResolvedValueOnce({ ok: false, error: 'unknown' })
+  expect(await addPreview()).toBe(false)
+  expect(api.addToQueue).toHaveBeenLastCalledWith(...expected)
+  await retryPreview()
+  expect(api.lookup).toHaveBeenCalledTimes(1)
+  expect(usePreview.getState().touched).toBe(true)
+  expect(await addPreview()).toBe(true)
+  expect(api.addToQueue).toHaveBeenLastCalledWith(...expected)
+})
+
+test('a retry after a failed lookup looks it up again', async () => {
+  api.lookup.mockResolvedValueOnce({ ok: false, error: 'network' })
+  await lookUp('https://youtu.be/x')
+  api.lookup.mockResolvedValueOnce(found(video('https://youtu.be/x')))
+  await retryPreview()
+  expect(api.lookup).toHaveBeenCalledTimes(2)
+  expect(usePreview.getState().preview?.kind).toBe('ready')
 })
 
 // ---- queue actions
