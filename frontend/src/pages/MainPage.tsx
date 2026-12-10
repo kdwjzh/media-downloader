@@ -75,7 +75,6 @@ export function MainPage() {
   return (
     <main className="flex min-w-0 flex-1 flex-col gap-4 p-6 pl-2">
       <h1 className="sr-only">{t('nav.downloads')}</h1>
-      <EngineReminder />
       <form
         className="flex flex-col gap-1"
         onSubmit={(e) => {
@@ -139,6 +138,8 @@ export function MainPage() {
           )}
         </>
       )}
+      {/* At the bottom, under the queue (the author, 2026-12-10). */}
+      <EngineReminder />
       <ConfirmDialog
         open={askCancelAll}
         title={t('cancelAll.title', { count: unfinished })}

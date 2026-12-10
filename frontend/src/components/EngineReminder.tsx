@@ -5,7 +5,7 @@ import { closeReminder, engineFailed, useUpdates } from '../stores/updates'
 import { Button } from './Button'
 
 /** After a week or more away: how the automatic yt-dlp update of this start is going (1.2b D9-D12).
- *  A strip on the main screen, never a dialog. */
+ *  A strip at the bottom of the main screen, never a dialog. */
 export function EngineReminder() {
   const { t } = useTranslation()
   const auto = useUpdates((s) => s.engineAuto)
