@@ -1,4 +1,4 @@
-"""The rules that work out the tags, against 71 real videos (songs.json) and the edge cases.
+"""The rules that work out the tags, against 110 real videos (songs.json) and the edge cases.
 The rules and the author's decisions are in docs/1.1-計畫.md."""
 
 import json
@@ -13,8 +13,14 @@ from app.domain.tags import MAX_TEXT, SongSource, Tags, from_user, infer, one_li
 SONGS = json.loads(
     (Path(__file__).parent / "fixtures/ytdlp/songs.json").read_text(encoding="utf-8")
 )
-# The expected value is the right answer, so it stays; a text rule can't tell the order.
-REVERSED = pytest.mark.xfail(
+# "Song - artist" where nothing (not even the channel) tells the order. The expected value is
+# the right answer, so it stays; the rule reads them as "artist - song".
+REVERSED = {
+    "L95MSV_wzLc", "CEbB9kdu8ng", "uPEW0H0J-YQ", "Oyw1Eo21q5k", "9udS0mpi1L4", "tXzg2ZA-9Us",
+    "JpB0UtlKG2Y", "kwwdY1bp-Ck", "CLD5aG3PHNg", "z7GCiVTlv04", "IenOy3g4vWY", "HE9DJZAJaPg",
+    "gvqT2Rft9dk", "xediHi1w1f4", "ClkOh5H7UIM",
+}  # fmt: skip
+_REVERSED = pytest.mark.xfail(
     strict=True, raises=AssertionError, reason="'song - artist': the rule reads 'artist - song'"
 )
 
@@ -33,7 +39,7 @@ def source(fields: dict[str, Any]) -> SongSource:
 @pytest.mark.parametrize(
     "song",
     [
-        pytest.param(s, id=s["id"], marks=REVERSED if s["id"] == "L95MSV_wzLc" else ())
+        pytest.param(s, id=s["id"], marks=_REVERSED if s["id"] in REVERSED else ())
         for s in SONGS
     ],
 )
@@ -100,6 +106,47 @@ def test_real_videos(song: dict[str, Any]) -> None:
 )  # fmt: skip
 def test_video_titles(video_title: str, title: str | None, artist: str) -> None:
     assert infer(SongSource(video_title, "Channel")) == Tags(title, artist)
+
+
+@pytest.mark.parametrize(
+    ("video_title", "channel", "title", "artist"),
+    [
+        # After a dash, the channel's name (in any case or width) means "song - artist".
+        ("Barsaat - Banjaare", "Banjaare", "Barsaat", "Banjaare"),
+        ("Peli De Terror - Køddy G (VIDEO OFICIAL)", "KØDDY-G", "Peli De Terror",
+         "Køddy G (VIDEO OFICIAL)"),
+        ("晴天 - ＪＡＹ ＣＨＯＵ", "Jay Chou官方頻道", "晴天", "ＪＡＹ ＣＨＯＵ"),
+        ("SUPERHÉROE - Ian Lucas x Fede Vigevani", "Fede Vigevani", "SUPERHÉROE",
+         "Ian Lucas x Fede Vigevani"),
+        ("FILAM - DURYODHAN", "DURYODHAN 315", "FILAM", "DURYODHAN"),
+        ("Perdóname - La Factoría ft. Eddy Lover", "La Factoría", "Perdóname",
+         "La Factoría, Eddy Lover"),
+        # Only the words before brackets or a bar count, and only after a dash.
+        ("YOASOBI - 夜に駆ける (Yoru ni Kakeru)┃Cover by Raon Lee", "Raon",
+         "夜に駆ける (Yoru ni Kakeru)┃Cover by Raon Lee", "YOASOBI"),
+        ("Ed Sheeran - Perfect (Piano Solo Cover) - The Piano Guys", "The Piano Guys",
+         "Perfect (Piano Solo Cover) - The Piano Guys", "Ed Sheeran"),
+        ("Ed Sheeran - Perfect | The Piano Guys", "The Piano Guys", "Perfect", "Ed Sheeran"),
+        ("アイドル【Covered by Kotoha】", "Kotoha", "Covered by Kotoha", "アイドル"),
+        # Part of a word is not the name; a channel only in the artist part changes nothing.
+        ("Dai Dai - Shakiras", "Shakira", "Shakiras", "Dai Dai"),
+        ("Dua Lipa - Training Season", "Dua Lipa", "Training Season", "Dua Lipa"),
+        ("Dua Lipa - Training Season", "", "Training Season", "Dua Lipa"),
+        # " / " (either width, blanks around it) means "song / artist".
+        ("マリーゴールド / あいみょん", "Channel", "マリーゴールド", "あいみょん"),
+        ("マリーゴールド ／ あいみょん(cover) by 天月", "Channel", "マリーゴールド",
+         "あいみょん(cover) by 天月"),
+        ("【歌ってみた】マリーゴールド / あいみょん", "Channel", "マリーゴールド", "あいみょん"),
+        ("YOASOBI - 夜に駆ける / THE HOME TAKE", "Channel", "夜に駆ける / THE HOME TAKE",
+         "YOASOBI"),
+        ("AC/DC - Thunderstruck", "Channel", "Thunderstruck", "AC/DC"),
+        ("12/05晚間整點新聞", "Channel", "12/05晚間整點新聞", "Channel"),
+    ],
+)  # fmt: skip
+def test_the_order_of_song_and_artist(
+    video_title: str, channel: str, title: str, artist: str
+) -> None:
+    assert infer(SongSource(video_title, channel)) == Tags(title, artist)
 
 
 @pytest.mark.parametrize(

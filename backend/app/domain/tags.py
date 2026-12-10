@@ -66,12 +66,16 @@ _GUEST_END = re.compile(r"\s(?:ft|feat)\.\s*(.+)$", re.I)
 _LEADING_TAGS = re.compile(rf"(?:[\[［【]([^\]］】]*)[\]］】]\s*)+(?:{_DASH}\s*)?")
 _BAR = re.compile(r"[|｜]|//(?=\s|$)")
 _BRACKETED = r"【([^】]+)】|《([^》]+)》|〈([^〉]+)〉|「([^」]+)」|『([^』]+)』|\[ ([^\]]+) \]"
-# Either the title in brackets or quotes (a group matches), or a dash (no group does). A dash
-# without spaces counts only next to a CJK character, so A-Lin and K-POP stay whole.
+# 曲名 / アーティスト: a slash with blanks around it, and the song comes first.
+_SONG_FIRST = re.compile(r"\s[/／]\s")
+# Either the title in brackets or quotes (a group matches), or a dash or slash (no group does). A
+# dash without spaces counts only next to a CJK character, so A-Lin and K-POP stay whole.
 _SEPARATOR = re.compile(
     rf"{_BRACKETED}|(?<=\s)(?:['‘](.+?)['‘’]|[\"“](.+?)[\"”])(?=$|\s*{_DASH})"
-    rf"|\s{_DASH}+\s|\s_\s|(?<={_CJK}){_DASH}|{_DASH}(?={_CJK})"
+    rf"|\s{_DASH}+\s|\s_\s|(?<={_CJK}){_DASH}|{_DASH}(?={_CJK})|{_SONG_FIRST.pattern}"
 )
+# What a name is compared with: the words before any bracket or bar.
+_BEFORE_BRACKETS = re.compile(r"[(（\[［【「『|｜]")
 _CHANNEL_END = re.compile(
     r"(?:\s*-\s*Topic|\s*VEVO|\s+Official(?: Channel)?|\s*官方(?:[專专][屬属])?[頻频]道)$", re.I
 )
@@ -133,7 +137,10 @@ def _from_video_title(video_title: str, channel: str) -> tuple[str, str | None, 
 
     # 【tag】artist《title》: the first brackets are a label, unless only they can be split.
     tags = _LEADING_TAGS.match(text)
-    found = _split(text[tags.end() :]) or _split(tags[1]) if tags else _split(text)
+    if tags:
+        found = _split(text[tags.end() :], channel) or _split(tags[1], channel)
+    else:
+        found = _split(text, channel)
     if not found:
         return _without_noise_end(text) or video_title, None, guests
 
@@ -153,8 +160,9 @@ def _from_video_title(video_title: str, channel: str) -> tuple[str, str | None, 
     return title, artist, guests
 
 
-def _split(text: str) -> tuple[str, str] | None:
-    """Artist and title around the leftmost separator of the first part that is not noise."""
+def _split(text: str, channel: str) -> tuple[str, str] | None:
+    """Artist and title around the leftmost separator of the first part that is not noise.
+    The part after a dash is the artist when it names the channel; after " / " it always is."""
     parts = (_without_noise_end(part.strip()) for part in _BAR.split(text))
     part = next((part for part in parts if part and not _WORK_PART.fullmatch(part)), "")
     for found in _SEPARATOR.finditer(part):
@@ -164,8 +172,27 @@ def _split(text: str) -> tuple[str, str] | None:
             re.findall(r"[)）\]］]", artist)
         )
         if artist and title and not inside_brackets:
+            if not found.lastindex and (
+                _SONG_FIRST.fullmatch(found[0]) or _names_channel(title, channel)
+            ):
+                return title, artist
             return artist, title
     return None
+
+
+def _names_channel(text: str, channel: str) -> bool:
+    """Whether the words of text before any bracket hold the channel's name or begin it
+    (DURYODHAN for DURYODHAN 315). Compared in any case or width; the values stay as they are."""
+    words, name = _words(_BEFORE_BRACKETS.split(text, 1)[0]), _words(channel)
+    if not words or not name:
+        return False
+    return name[: len(words)] == words or any(
+        words[i : i + len(name)] == name for i in range(len(words) - len(name) + 1)
+    )
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold())
 
 
 def _without_noise_end(text: str) -> str:

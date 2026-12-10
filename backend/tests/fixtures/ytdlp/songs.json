@@ -1303,5 +1303,774 @@
    "year": null
   },
   "note": "the guest after the noise"
+ },
+ {
+  "id": "CEbB9kdu8ng",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "GUZARISH (गुज़ारिश) - SATINDER SARTAAJ | BHUSHAN KUMAR",
+   "release_year": 2026,
+   "release_date": "20260917",
+   "creator": "T-Series, T-Series Apna Punjab, Satinder Sartaaj",
+   "creators": [
+    "T-Series",
+    "T-Series Apna Punjab",
+    "Satinder Sartaaj"
+   ],
+   "uploader": "T-Series",
+   "channel": "T-Series"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "GUZARISH (गुज़ारिश)",
+   "artist": "SATINDER SARTAAJ",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "l9Ez9rrEsVU",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "SUPERHÉROE - Ian Lucas x Fede Vigevani",
+   "release_year": 2026,
+   "release_date": "20261126",
+   "creator": "Fede Vigevani, Ian Lucas",
+   "creators": [
+    "Fede Vigevani",
+    "Ian Lucas"
+   ],
+   "uploader": "Fede Vigevani",
+   "channel": "Fede Vigevani"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "SUPERHÉROE",
+   "artist": "Ian Lucas x Fede Vigevani",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: the channel names the artist"
+ },
+ {
+  "id": "ebZj_nrmH-c",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Barsaat - Banjaare (Official Video)",
+   "creator": "Banjaare, Sony Music India",
+   "creators": [
+    "Banjaare",
+    "Sony Music India"
+   ],
+   "uploader": "Banjaare",
+   "channel": "Banjaare"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Barsaat",
+   "artist": "Banjaare",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: the channel names the artist"
+ },
+ {
+  "id": "q1nA6EYUcwg",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "MEGA HAIR - Netto Brito, Luan Pereira | Ilha do Arrocha (Ao Vivo em São Luís/MA) - OFICIAL",
+   "release_year": 2026,
+   "release_date": "20260918",
+   "creator": "Netto Brito, Luan Pereira LP",
+   "creators": [
+    "Netto Brito",
+    "Luan Pereira LP"
+   ],
+   "uploader": "Netto Brito",
+   "channel": "Netto Brito"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "MEGA HAIR",
+   "artist": "Netto Brito, Luan Pereira",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: the channel names the artist"
+ },
+ {
+  "id": "X8gidbVqflw",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Peli De Terror - Køddy G (VIDEO OFICIAL)",
+   "release_year": 2026,
+   "release_date": "20260916",
+   "creator": "KØDDY-G, THE FAVORITES",
+   "creators": [
+    "KØDDY-G",
+    "THE FAVORITES"
+   ],
+   "uploader": "KØDDY-G",
+   "channel": "KØDDY-G"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Peli De Terror",
+   "artist": "Køddy G (VIDEO OFICIAL)",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: the channel names the artist"
+ },
+ {
+  "id": "Jgd71pbGq2M",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "FILAM - DURYODHAN | JAIVEER | NEW HARYANVI SONG 2025",
+   "creator": "DURYODHAN 315, Fifty Nine Records",
+   "creators": [
+    "DURYODHAN 315",
+    "Fifty Nine Records"
+   ],
+   "uploader": "DURYODHAN 315",
+   "channel": "DURYODHAN 315"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "FILAM",
+   "artist": "DURYODHAN",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: the channel names the artist"
+ },
+ {
+  "id": "uPEW0H0J-YQ",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Kya Baat Hai - Bintu Pabra | Pranjal Dahiya | Manisha Sharma | Official Music Video",
+   "creator": "Pellet Drum Productions, Bintu Pabra",
+   "creators": [
+    "Pellet Drum Productions",
+    "Bintu Pabra"
+   ],
+   "uploader": "Pellet Drum Productions",
+   "channel": "Pellet Drum Productions"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Kya Baat Hai",
+   "artist": "Bintu Pabra",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "Oyw1Eo21q5k",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Kabze - Bintu Pabra | Shiva Choudhary | Pellet Drum Productions",
+   "creator": "Pellet Drum Productions, Bintu Pabra",
+   "creators": [
+    "Pellet Drum Productions",
+    "Bintu Pabra"
+   ],
+   "uploader": "Pellet Drum Productions",
+   "channel": "Pellet Drum Productions"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Kabze",
+   "artist": "Bintu Pabra",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "9udS0mpi1L4",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Udaarian (Badi lambi hai kahani mere pyaar di) - Satinder Sartaaj | Love Songs | New Punjabi Songs",
+   "uploader": "SagaHits",
+   "channel": "SagaHits"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Udaarian (Badi lambi hai kahani mere pyaar di)",
+   "artist": "Satinder Sartaaj",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "tXzg2ZA-9Us",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Perdóname - La Factoría ft. Eddy Lover (Video Ofical HD)",
+   "creator": "panamamusic, La Factoria Pty",
+   "creators": [
+    "panamamusic",
+    "La Factoria Pty"
+   ],
+   "uploader": "panamamusic",
+   "channel": "panamamusic"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perdóname",
+   "artist": "La Factoría, Eddy Lover (Video Ofical HD)",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "JpB0UtlKG2Y",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "เด๋อ - โจอี้ ภูวศิษฐ์ (JOEY PHUWASIT)「Official MV」",
+   "creator": "Genierock, JOEYPWS",
+   "creators": [
+    "Genierock",
+    "JOEYPWS"
+   ],
+   "uploader": "Genierock",
+   "channel": "Genierock"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "เด๋อ",
+   "artist": "โจอี้ ภูวศิษฐ์ (JOEY PHUWASIT)「Official MV」",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "kwwdY1bp-Ck",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Todo Lo Fue - (Video Oficial) - Lenin Ramirez - DEL Records 2026",
+   "release_year": 2026,
+   "release_date": "20260128",
+   "creator": "DEL Records, Lenin Ramirez Music",
+   "creators": [
+    "DEL Records",
+    "Lenin Ramirez Music"
+   ],
+   "uploader": "DEL Records",
+   "channel": "DEL Records"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Todo Lo Fue",
+   "artist": "(Video Oficial) - Lenin Ramirez - DEL Records 2026",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "CLD5aG3PHNg",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "Photograph - Ed Sheeran (Lyrics video dan terjemahan)",
+   "uploader": "DeLirik",
+   "channel": "DeLirik"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Photograph",
+   "artist": "Ed Sheeran (Lyrics video dan terjemahan)",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "z7GCiVTlv04",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "Someone Like You - Adele (Lyrics) 🎵",
+   "uploader": "Pillow",
+   "channel": "Pillow"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Someone Like You",
+   "artist": "Adele (Lyrics) 🎵",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "IenOy3g4vWY",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "晴天 - 周杰伦 歌词版",
+   "uploader": "yy lyric",
+   "channel": "yy lyric"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "晴天",
+   "artist": "周杰伦 歌词版",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "HE9DJZAJaPg",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "後來 (Afterwards) - 劉若英 Rene Liu【HQ高音質／歌詞／英文字幕】(Lyric Video, English Translation)",
+   "uploader": "DM Music Channel",
+   "channel": "DM Music Channel"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "後來 (Afterwards)",
+   "artist": "劉若英 Rene Liu【HQ高音質／歌詞／英文字幕】",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "gvqT2Rft9dk",
+  "category": "instrumental",
+  "ytdlp": {
+   "title": "Perfect - Ed Sheeran | EASY Piano Tutorial",
+   "uploader": "PHianonize",
+   "channel": "PHianonize"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "xediHi1w1f4",
+  "category": "instrumental",
+  "ytdlp": {
+   "title": "Perfect - Ed Sheeran (Live at Ball of the City) Piano cover by Peter Buka",
+   "uploader": "Peter Buka",
+   "channel": "Peter Buka"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect",
+   "artist": "Ed Sheeran (Live at Ball of the City) Piano cover by Peter Buka",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "ClkOh5H7UIM",
+  "category": "cover",
+  "ytdlp": {
+   "title": "Lemon - Kenshi Yonezu Cover",
+   "uploader": "Ovie Revaldi",
+   "channel": "Ovie Revaldi"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Lemon",
+   "artist": "Kenshi Yonezu Cover",
+   "album": null,
+   "year": null
+  },
+  "note": "song - artist: nothing tells the order, the rule gets it backwards"
+ },
+ {
+  "id": "CXxLUKQJK-Y",
+  "category": "cover",
+  "ytdlp": {
+   "title": "アイドル / YOASOBI 歌ってみた【渡会雲雀/にじさんじ】",
+   "release_year": 2025,
+   "release_date": "20250314",
+   "uploader": "渡会雲雀 / Watarai Hibari",
+   "channel": "渡会雲雀 / Watarai Hibari"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "アイドル",
+   "artist": "YOASOBI 歌ってみた【渡会雲雀/にじさんじ】",
+   "album": null,
+   "year": null
+  },
+  "note": "song / artist (Japanese)"
+ },
+ {
+  "id": "eN0_me2cCSI",
+  "category": "cover",
+  "ytdlp": {
+   "title": "アイドル / YOASOBI【Covered by Kotoha】",
+   "release_year": 2023,
+   "release_date": "20230428",
+   "uploader": "Kotoha",
+   "channel": "Kotoha"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "アイドル",
+   "artist": "YOASOBI【Covered by Kotoha】",
+   "album": null,
+   "year": null
+  },
+  "note": "song / artist (Japanese)"
+ },
+ {
+  "id": "ThmrW4-1wm8",
+  "category": "cover",
+  "ytdlp": {
+   "title": "【歌ってみた】マリーゴールド / あいみょん",
+   "uploader": "PARASTICA",
+   "channel": "PARASTICA"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "マリーゴールド",
+   "artist": "あいみょん",
+   "album": null,
+   "year": null
+  },
+  "note": "song / artist (Japanese)"
+ },
+ {
+  "id": "HFz1WF4CT08",
+  "category": "cover",
+  "ytdlp": {
+   "title": "マリーゴールド ／ あいみょん(cover) by 天月",
+   "uploader": "天月-あまつき-YouTube Official Channel",
+   "channel": "天月-あまつき-YouTube Official Channel"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "マリーゴールド",
+   "artist": "あいみょん(cover) by 天月",
+   "album": null,
+   "year": null
+  },
+  "note": "song / artist (Japanese)"
+ },
+ {
+  "id": "5pyY4YyQoXQ",
+  "category": "cover",
+  "ytdlp": {
+   "title": "夜に駆ける / YOASOBI Covered by 野口衣織",
+   "release_year": 2020,
+   "release_date": "20200822",
+   "uploader": "イコラブ ノイミー ニアジョイ チャンネル",
+   "channel": "イコラブ ノイミー ニアジョイ チャンネル"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "夜に駆ける",
+   "artist": "YOASOBI Covered by 野口衣織",
+   "album": null,
+   "year": null
+  },
+  "note": "song / artist (Japanese)"
+ },
+ {
+  "id": "fcnDmrtj6Sk",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Shakira, Burna Boy - Dai Dai (Official Video)",
+   "creator": "Shakira, Burna Boy, FIFA",
+   "creators": [
+    "Shakira",
+    "Burna Boy",
+    "FIFA"
+   ],
+   "uploader": "Shakira",
+   "channel": "Shakira"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Dai Dai",
+   "artist": "Shakira, Burna Boy",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
+ },
+ {
+  "id": "ZjBZ8MUnB0E",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Dua Lipa - Training Season (Official Music Video)",
+   "uploader": "Dua Lipa",
+   "channel": "Dua Lipa"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Training Season",
+   "artist": "Dua Lipa",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
+ },
+ {
+  "id": "3sB4Iv_tM7U",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "ADÉLA - Nicole Kidman",
+   "release_year": 2026,
+   "release_date": "20260904",
+   "uploader": "ADÉLA",
+   "channel": "ADÉLA"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Nicole Kidman",
+   "artist": "ADÉLA",
+   "album": null,
+   "year": null
+  },
+  "note": "control: the song title is a person's name"
+ },
+ {
+  "id": "6Db-cEgbmC4",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Dj Goja x Jason Derulo x Melody - Mi Chico (Official Music Video)",
+   "release_year": 2026,
+   "release_date": "20260626",
+   "creator": "Jason Derulo, MELODY OFICIAL, Dj Goja",
+   "creators": [
+    "Jason Derulo",
+    "MELODY OFICIAL",
+    "Dj Goja"
+   ],
+   "uploader": "Jason Derulo",
+   "channel": "Jason Derulo"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Mi Chico",
+   "artist": "Dj Goja x Jason Derulo x Melody",
+   "album": null,
+   "year": null
+  },
+  "note": "control: the channel is in the artist part"
+ },
+ {
+  "id": "HpphFd_mzXE",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "Ed Sheeran - Photograph (Lyrics)",
+   "uploader": "7clouds",
+   "channel": "7clouds"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Photograph (Lyrics)",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
+ },
+ {
+  "id": "hJsMCfrGdK8",
+  "category": "cover",
+  "ytdlp": {
+   "title": "YOASOBI - 夜に駆ける (Yoru ni Kakeru)┃Cover by Raon Lee",
+   "release_year": 2020,
+   "release_date": "20200911",
+   "uploader": "Raon",
+   "channel": "Raon"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "夜に駆ける (Yoru ni Kakeru)┃Cover by Raon Lee",
+   "artist": "YOASOBI",
+   "album": null,
+   "year": null
+  },
+  "note": "control: the channel is after the title (cover by)"
+ },
+ {
+  "id": "KLeiK0whCdY",
+  "category": "instrumental",
+  "ytdlp": {
+   "title": "Ed Sheeran - Perfect (Piano Solo Cover) - The Piano Guys",
+   "uploader": "The Piano Guys",
+   "channel": "The Piano Guys"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect (Piano Solo Cover) - The Piano Guys",
+   "artist": "Ed Sheeran",
+   "album": null,
+   "year": null
+  },
+  "note": "control: the channel is after the title (a second dash)"
+ },
+ {
+  "id": "M6KNHfqEmeU",
+  "category": "cover",
+  "ytdlp": {
+   "title": "Tanner Patrick - Perfect (Ed Sheeran Cover)",
+   "uploader": "Tanner Patrick",
+   "channel": "Tanner Patrick"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Perfect (Ed Sheeran Cover)",
+   "artist": "Tanner Patrick",
+   "album": null,
+   "year": null
+  },
+  "note": "control: the cover artist is the channel, the original singer is in the title"
+ },
+ {
+  "id": "j1hft9Wjq9U",
+  "category": "japanese mv",
+  "ytdlp": {
+   "title": "YOASOBI - 夜に駆ける / THE HOME TAKE",
+   "release_year": 2020,
+   "release_date": "20200515",
+   "uploader": "THE FIRST TAKE",
+   "channel": "THE FIRST TAKE"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "夜に駆ける / THE HOME TAKE",
+   "artist": "YOASOBI",
+   "album": null,
+   "year": null
+  },
+  "note": "control: a dash before ' / '"
+ },
+ {
+  "id": "SX_ViT4Ra7k",
+  "category": "japanese mv",
+  "ytdlp": {
+   "title": "米津玄師  Kenshi Yonezu  - Lemon",
+   "uploader": "Kenshi Yonezu  米津玄師",
+   "channel": "Kenshi Yonezu  米津玄師"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Lemon",
+   "artist": "米津玄師 Kenshi Yonezu",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
+ },
+ {
+  "id": "E7oRotpNfAo",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "韋禮安-如果可以【歌詞】",
+   "uploader": "dailyMusic 天天動聽",
+   "channel": "dailyMusic 天天動聽"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "如果可以【歌詞】",
+   "artist": "韋禮安",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
+ },
+ {
+  "id": "CSBrZbaN8Ao",
+  "category": "lyric reupload",
+  "ytdlp": {
+   "title": "陳奕迅-孤勇者【歌詞】",
+   "uploader": "dailyMusic 天天動聽",
+   "channel": "dailyMusic 天天動聽"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "孤勇者【歌詞】",
+   "artist": "陳奕迅",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
+ },
+ {
+  "id": "vSA7yMrTETg",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Xamdam Sobirov - Peshta / Хамдам Собиров - Пешта / Video Klip",
+   "release_year": 2026,
+   "release_date": "20260815",
+   "creator": "Xamdam Sobirov, Muzalar",
+   "creators": [
+    "Xamdam Sobirov",
+    "Muzalar"
+   ],
+   "uploader": "Xamdam Sobirov",
+   "channel": "Xamdam Sobirov"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Peshta / Хамдам Собиров - Пешта / Video Klip",
+   "artist": "Xamdam Sobirov",
+   "album": null,
+   "year": null
+  },
+  "note": "control: a dash before ' / '"
+ },
+ {
+  "id": "Up1N08vgU6U",
+  "category": "cover",
+  "ytdlp": {
+   "title": "N.Flying – 夜に駆ける / YOASOBI（Cover）【歌ってみた】",
+   "uploader": "N.Flying JAPAN",
+   "channel": "N.Flying JAPAN"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "夜に駆ける / YOASOBI（Cover）【歌ってみた】",
+   "artist": "N.Flying",
+   "album": null,
+   "year": null
+  },
+  "note": "control: a dash before ' / '"
+ },
+ {
+  "id": "WdJF9NY5YpA",
+  "category": "other mv",
+  "ytdlp": {
+   "title": "Mirjalol Nematov & Dilnoz - Yurakda Sevgi (Official Music Video)",
+   "release_year": 2026,
+   "release_date": "20261029",
+   "creator": "Mirjalol Nematov, DILNOZ",
+   "creators": [
+    "Mirjalol Nematov",
+    "DILNOZ"
+   ],
+   "uploader": "Mirjalol Nematov",
+   "channel": "Mirjalol Nematov"
+  },
+  "provided_to_youtube": false,
+  "expected": {
+   "title": "Yurakda Sevgi",
+   "artist": "Mirjalol Nematov & Dilnoz",
+   "album": null,
+   "year": null
+  },
+  "note": "control: artist - song"
  }
 ]

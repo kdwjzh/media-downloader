@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 
 import pytest
+from test_tags import REVERSED
 
 from app.domain.engine import (
     ConnectionLost,
@@ -147,7 +148,7 @@ def test_a_lookup_suggests_the_same_tags_as_the_download() -> None:
         output = parse.DownloadOutput()
         output.feed(args.SONG + json.dumps(recorded["ytdlp"]))
         assert output.song is not None and info.tags == infer(output.song)
-        if recorded["id"] != "L95MSV_wzLc":  # the known wrong one, see test_tags.py
+        if recorded["id"] not in REVERSED:  # the known wrong ones, see test_tags.py
             assert info.tags == Tags(**recorded["expected"])
 
 
