@@ -1,0 +1,46 @@
+[youtube] Extracting URL: https://www.youtube.com/watch?v=d49y7fqbpYU
+[youtube] d49y7fqbpYU: Downloading webpage
+[youtube] d49y7fqbpYU: Downloading tv samsung client config
+[youtube] d49y7fqbpYU: Downloading player b6fad11a-tv
+[youtube] d49y7fqbpYU: Downloading tv samsung player API JSON
+[youtube] d49y7fqbpYU: Downloading visionos player API JSON
+[youtube] [jsc:deno] Solving JS challenges using deno
+[youtube] d49y7fqbpYU: Downloading m3u8 information
+[info] d49y7fqbpYU: Downloading 1 format(s): 140
+[info] Downloading video thumbnail 44 ...
+[info] Writing video thumbnail 44 to: <TEMP>\media-downloader-spike\record\task\不具名的花.webp
+MD-SONG {"title": "\u4e0d\u5177\u540d\u7684\u82b1", "channel": "\u544a\u4e94\u4ebaAccusefive", "uploader": "\u544a\u4e94\u4ebaAccusefive", "track": "\u4e0d\u5177\u540d\u7684\u82b1", "artist": "\u544a\u4e94\u4eba", "artists": ["\u544a\u4e94\u4eba"], "album": "\u6211\u80af\u5b9a\u5728\u5e7e\u767e\u5e74\u524d\u5c31\u8aaa\u904e\u611b\u4f60", "release_year": 2019}
+MD-NAME <TEMP>\media-downloader-spike\record\task\不具名的花.m4a
+MD-SIZES [] {"format_id": "140", "filesize": 5492747, "filesize_approx": 5492725}
+MD-PP {"status": "started", "postprocessor": "ThumbnailsConvertor"}
+[ThumbnailsConvertor] Converting thumbnail "<TEMP>\media-downloader-spike\record\task\不具名的花.webp" to jpg
+MD-PP {"status": "finished", "postprocessor": "ThumbnailsConvertor"}
+Deleting original file <TEMP>\media-downloader-spike\record\task\不具名的花.webp (pass -k to keep)
+[download] Sleeping 6.00 seconds as required by the site...
+[download] Destination: <TEMP>\media-downloader-spike\record\task\不具名的花.m4a
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 1024, "total_bytes": 5492747}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 3072, "total_bytes": 5492747, "speed": 2576465.084583083}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 7168, "total_bytes": 5492747, "speed": 4606215.883560594}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 15360, "total_bytes": 5492747, "speed": 7739609.495434887}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 31744, "total_bytes": 5492747, "speed": 7118096.026516974}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 64512, "total_bytes": 5492747, "speed": 7375243.666812036}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 130048, "total_bytes": 5492747, "speed": 9467176.593168564}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 261120, "total_bytes": 5492747, "speed": 14125995.208172109}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 523264, "total_bytes": 5492747, "speed": 15670026.833377363}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 1047552, "total_bytes": 5492747, "speed": 15652670.416091029}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 2096128, "total_bytes": 5492747, "speed": 19150655.98801096}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 4193280, "total_bytes": 5492747, "speed": 23431994.539144382}
+MD-DL {"format_id": "140"} {"status": "downloading", "downloaded_bytes": 5492747, "total_bytes": 5492747, "speed": 25064161.851372596}
+MD-DL {"format_id": "140"} {"status": "finished", "downloaded_bytes": 5492747, "total_bytes": 5492747, "speed": 17457439.118308138}
+MD-PP {"status": "started", "postprocessor": "FixupM4a"}
+[FixupM4a] Correcting container of "<TEMP>\media-downloader-spike\record\task\不具名的花.m4a"
+MD-PP {"status": "finished", "postprocessor": "FixupM4a"}
+MD-PP {"status": "started", "postprocessor": "ExtractAudio"}
+[ExtractAudio] Not converting audio <TEMP>\media-downloader-spike\record\task\不具名的花.m4a; file is already in target format m4a
+MD-PP {"status": "finished", "postprocessor": "ExtractAudio"}
+MD-PP {"status": "started", "postprocessor": "EmbedThumbnail"}
+[EmbedThumbnail] mutagen: Adding thumbnail to "<TEMP>\media-downloader-spike\record\task\不具名的花.m4a"
+MD-PP {"status": "finished", "postprocessor": "EmbedThumbnail"}
+MD-PP {"status": "started", "postprocessor": "MoveFiles"}
+MD-PP {"status": "finished", "postprocessor": "MoveFiles"}
+MD-FILE <TEMP>\media-downloader-spike\record\task\不具名的花.m4a

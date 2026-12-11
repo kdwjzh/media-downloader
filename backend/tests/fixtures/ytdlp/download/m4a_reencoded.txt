@@ -1,0 +1,50 @@
+[youtube] Extracting URL: https://www.youtube.com/watch?v=jNQXAC9IVRw
+[youtube] jNQXAC9IVRw: Downloading webpage
+[youtube] jNQXAC9IVRw: Downloading tv samsung client config
+[youtube] jNQXAC9IVRw: Downloading player b6fad11a-tv
+[youtube] jNQXAC9IVRw: Downloading tv samsung player API JSON
+[youtube] jNQXAC9IVRw: Downloading visionos player API JSON
+[youtube] [jsc:deno] Solving JS challenges using deno
+[youtube] jNQXAC9IVRw: Downloading m3u8 information
+[info] jNQXAC9IVRw: Downloading 1 format(s): 251
+[info] Downloading video thumbnail 43 ...
+[info] Video Thumbnail 43 does not exist
+[info] Downloading video thumbnail 42 ...
+[info] Video Thumbnail 42 does not exist
+[info] Downloading video thumbnail 41 ...
+[info] Video Thumbnail 41 does not exist
+[info] Downloading video thumbnail 40 ...
+[info] Video Thumbnail 40 does not exist
+[info] Downloading video thumbnail 39 ...
+[info] Video Thumbnail 39 does not exist
+[info] Downloading video thumbnail 38 ...
+[info] Video Thumbnail 38 does not exist
+[info] Downloading video thumbnail 37 ...
+[info] Writing video thumbnail 37 to: <TEMP>\media-downloader-spike\record\task\Me at the zoo.webp
+MD-SONG {"title": "Me at the zoo", "channel": "jawed", "uploader": "jawed"}
+MD-NAME <TEMP>\media-downloader-spike\record\task\Me at the zoo.webm
+MD-SIZES [] {"format_id": "251", "filesize": 252182, "filesize_approx": 252180}
+MD-PP {"status": "started", "postprocessor": "ThumbnailsConvertor"}
+[ThumbnailsConvertor] Converting thumbnail "<TEMP>\media-downloader-spike\record\task\Me at the zoo.webp" to jpg
+MD-PP {"status": "finished", "postprocessor": "ThumbnailsConvertor"}
+Deleting original file <TEMP>\media-downloader-spike\record\task\Me at the zoo.webp (pass -k to keep)
+[download] Destination: <TEMP>\media-downloader-spike\record\task\Me at the zoo.webm
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 1024, "total_bytes": 252182}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 3072, "total_bytes": 252182, "speed": 2034244.0618882223}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 7168, "total_bytes": 252182, "speed": 3500788.434094085}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 15360, "total_bytes": 252182, "speed": 6189902.90545734}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 31744, "total_bytes": 252182, "speed": 8978016.599865139}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 64512, "total_bytes": 252182, "speed": 9112070.707122412}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 130048, "total_bytes": 252182, "speed": 13044933.433586838}
+MD-DL {"format_id": "251"} {"status": "downloading", "downloaded_bytes": 252182, "total_bytes": 252182, "speed": 18076802.955377437}
+MD-DL {"format_id": "251"} {"status": "finished", "downloaded_bytes": 252182, "total_bytes": 252182, "speed": 3878951.355151017}
+MD-PP {"status": "started", "postprocessor": "ExtractAudio"}
+[ExtractAudio] Destination: <TEMP>\media-downloader-spike\record\task\Me at the zoo.m4a
+MD-PP {"status": "finished", "postprocessor": "ExtractAudio"}
+Deleting original file <TEMP>\media-downloader-spike\record\task\Me at the zoo.webm (pass -k to keep)
+MD-PP {"status": "started", "postprocessor": "EmbedThumbnail"}
+[EmbedThumbnail] mutagen: Adding thumbnail to "<TEMP>\media-downloader-spike\record\task\Me at the zoo.m4a"
+MD-PP {"status": "finished", "postprocessor": "EmbedThumbnail"}
+MD-PP {"status": "started", "postprocessor": "MoveFiles"}
+MD-PP {"status": "finished", "postprocessor": "MoveFiles"}
+MD-FILE <TEMP>\media-downloader-spike\record\task\Me at the zoo.m4a
