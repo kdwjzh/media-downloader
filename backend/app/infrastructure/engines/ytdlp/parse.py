@@ -141,6 +141,20 @@ def _has(fmt: Json, codec: str) -> bool:
     return (fmt.get(codec) or "none") != "none"
 
 
+def _audio_rank(f: Json) -> tuple[Any, ...]:
+    return (
+        f.get("language_preference") or -1,
+        f.get("quality") or -1,
+        str(f.get("acodec")).startswith("mp4a"),
+        f.get("protocol") == "https",
+        f.get("abr") or 0,
+    )
+
+
+def _audio_only(formats: list[Json]) -> list[Json]:
+    return [f for f in formats if _has(f, "acodec") and not _has(f, "vcodec")]
+
+
 def pick_formats(formats: list[Json], quality: int) -> tuple[Json, Json | None] | None:
     """The video and audio formats yt-dlp downloads for an MP4 of this quality.
 
@@ -163,20 +177,16 @@ def pick_formats(formats: list[Json], quality: int) -> tuple[Json, Json | None] 
     video = max(fitting, key=video_rank)
     if _has(video, "acodec"):
         return video, None
-    audios = [f for f in formats if _has(f, "acodec") and not _has(f, "vcodec")]
+    audios = _audio_only(formats)
     if not audios:
         return video, None
+    return video, max(audios, key=_audio_rank)
 
-    def audio_rank(f: Json) -> tuple[Any, ...]:
-        return (
-            f.get("language_preference") or -1,
-            f.get("quality") or -1,
-            str(f.get("acodec")).startswith("mp4a"),
-            f.get("protocol") == "https",
-            f.get("abr") or 0,
-        )
 
-    return video, max(audios, key=audio_rank)
+def _m4a_size(formats: list[Json]) -> int | None:
+    """Of the audio `ba[acodec^=mp4a]` downloads. None without one: it will be re-encoded."""
+    aac = [f for f in _audio_only(formats) if str(f.get("acodec")).startswith("mp4a")]
+    return _size(max(aac, key=_audio_rank)) if aac else None
 
 
 def options(data: Json) -> tuple[FormatOption, ...]:
@@ -187,6 +197,7 @@ def options(data: Json) -> tuple[FormatOption, ...]:
         for kbps in QUALITIES[Format.MP3]
     ]
     formats: list[Json] = data.get("formats") or []
+    result.append(FormatOption(Format.M4A, QUALITIES[Format.M4A][0], _m4a_size(formats)))
     below = 0
     for quality in QUALITIES[Format.MP4]:
         # A quality is offered when the video has something between the previous step and it.

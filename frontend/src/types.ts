@@ -1,9 +1,12 @@
 // Shapes the UI renders, as agreed in docs/介面與後端的約定.md.
 // Stage 4 fills them from the bridge instead of src/mock.
 
-export type Format = 'mp3' | 'mp4'
+export type Format = 'mp3' | 'mp4' | 'm4a'
 
 export const MP3_BITRATES = [128, 192, 320] as const
+
+// The only quality of an M4A: the original audio.
+export const M4A_QUALITY = 0
 
 // MP4 height ceilings, best first; must match the backend's QUALITIES (domain/media.py).
 export const MP4_HEIGHTS = [2160, 1440, 1080, 720, 480, 360, 240, 144] as const
@@ -30,7 +33,7 @@ export type ErrorCode =
 // Only these get a Retry button; retrying the others cannot succeed.
 export const RETRYABLE: ReadonlySet<ErrorCode> = new Set(['network', 'unknown', 'checksumMismatch'])
 
-/** One selectable format and quality. MP3: kbps. MP4: height, short side for vertical videos. */
+/** One selectable format and quality. MP3: kbps. M4A: M4A_QUALITY. MP4: height, short side for vertical videos. */
 export interface FormatOption {
   format: Format
   quality: number
@@ -38,7 +41,7 @@ export interface FormatOption {
   sizeBytes?: number
 }
 
-/** Song tags of an MP3. A field without a value is not written. */
+/** Song tags of an MP3 or M4A. A field without a value is not written. */
 export interface Tags {
   title?: string
   artist?: string
@@ -52,10 +55,10 @@ export interface MediaInfo {
   channel?: string
   durationSec: number
   platform: string
-  /** Everything this video offers: the three MP3 bitrates and the heights it really has. */
+  /** Everything this video offers: the three MP3 bitrates, M4A and the heights it really has. */
   options: FormatOption[]
   thumb?: string
-  /** What an MP3 of it gets when addToQueue() is called without tags. */
+  /** What an MP3 or M4A of it gets when addToQueue() is called without tags. */
   tags: Tags
 }
 

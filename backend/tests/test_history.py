@@ -121,6 +121,26 @@ def test_download_again_requeues_with_the_original_format_and_thumbnail_address(
     assert box.service.list() == [entry]  # the old entry is not touched
 
 
+def test_an_m4a_is_downloaded_again_as_an_m4a(box: Box) -> None:
+    box.service.record(download(format=Format.M4A, quality=0))
+    service = box.open()  # after a restart
+    [entry] = service.list()
+    service.redownload(entry.id)
+    assert [(r.entry.format, r.entry.quality) for r in box.requeued] == [(Format.M4A, 0)]
+
+
+def test_an_entry_of_a_format_this_version_does_not_know_is_only_left_out(box: Box) -> None:
+    # What 1.1 does with an m4a after going back to it.
+    for title in ("first", "unknown", "last"):
+        box.service.record(download(title))
+    entry_id = box.service.list()[1].id
+    with closing(sqlite3.connect(box.path)) as db, db:
+        db.execute("UPDATE history SET format = 'opus' WHERE id = ?", (entry_id,))
+    assert [entry.title for entry in box.service.list()] == ["last", "first"]
+    assert box.service.redownload(entry_id) is None and box.requeued == []
+    assert list(box.path.parent.glob("history.broken-*")) == []
+
+
 @pytest.mark.parametrize("tags", [None, Tags(), Tags("歌", year=2019), Tags("a", "b", "😀", 1)])
 def test_download_again_has_the_tags_of_the_first_time(box: Box, tags: Tags | None) -> None:
     box.service.record(replace(download(), tags=tags))

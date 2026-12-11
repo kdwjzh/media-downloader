@@ -312,6 +312,20 @@ def test_cancel_while_converting(q: Harness) -> None:
     assert trail(q.flush(), task_id)[-2:] == ["converting", "cancelled"]
 
 
+def test_an_m4a_goes_through_converting_into_the_history(q: Harness) -> None:
+    [task_id] = q.add(format=Format.M4A, quality=0)
+    download = q.started()
+    assert (download.request.format, download.request.quality) == (Format.M4A, 0)
+    download.send(progress(1000))
+    download.send(PostProcessing())
+    download.end(RESULT)
+    assert trail(q.flush(), task_id)[-2:] == ["converting", "done"]
+    assert q.item(task_id).quality == 0
+    [recorded] = q.history.records
+    assert (recorded.format, recorded.quality) == (Format.M4A, 0)
+    assert q.settings.last_format == (Format.M4A, 0)
+
+
 def test_cancel_a_waiting_task_and_a_task_being_looked_up(make: Make) -> None:
     q = make(max_concurrent=1)
     ids = q.add(2)

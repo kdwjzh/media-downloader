@@ -15,7 +15,7 @@ from app.domain.engine import (
     PostProcessing,
 )
 from app.domain.errors import ErrorCode
-from app.domain.media import QUALITIES, Format, MediaInfo, PlaylistInfo
+from app.domain.media import QUALITIES, Format, FormatOption, MediaInfo, PlaylistInfo
 from app.domain.progress import ProgressTracker
 from app.domain.tags import SongSource, Tags, infer
 from app.infrastructure.engines.ytdlp import args, parse
@@ -53,6 +53,19 @@ def test_mp3_download_reports_sizes_then_progress_then_one_post_processing() -> 
     assert events[-2] == FileProgress(0, 1, 509908, 509908, events[-2].speed_bps)  # type: ignore[union-attr]
     assert output.name is not None and output.name.endswith("30秒搶先看！.webm")
     assert output.file is not None and output.file.endswith("30秒搶先看！.mp3")
+
+
+@pytest.mark.parametrize(
+    ("name", "size", "source"), [("m4a", 5492747, ".m4a"), ("m4a_reencoded", 252182, ".webm")]
+)
+def test_m4a_download_reports_the_same_events_as_mp3(name: str, size: int, source: str) -> None:
+    output, events = play(name)
+    assert kinds(events) == [FileSizes, FileProgress, PostProcessing]
+    assert events.count(PostProcessing()) == 1
+    assert events[0] == FileSizes((size,))
+    assert output.name is not None and output.name.endswith(source)
+    assert output.file is not None and output.file.endswith(".m4a")
+    assert output.song is not None
 
 
 def test_mp4_download_is_two_files_and_one_bar_from_0_to_100() -> None:
@@ -189,6 +202,41 @@ def test_wide_video_info() -> None:
     assert [k for k in sizes if k[0] is Format.MP3] == [(Format.MP3, q) for q in (128, 192, 320)]
     assert sizes[(Format.MP3, 320)] == 320_000 // 8 * 42
     assert sizes[(Format.MP4, 1080)] == 19428926 + 682151
+
+
+@pytest.mark.parametrize("name", ["wide", "vertical", "uhd", "old43"])
+def test_m4a_is_one_option_with_the_size_of_the_original_audio(name: str) -> None:
+    info = lookup(name)
+    assert isinstance(info, MediaInfo)
+    formats = json.loads(read(f"info/{name}.json"))["formats"]
+    [size] = [f["filesize"] for f in formats if f["format_id"] == "140"]
+    assert [o for o in info.options if o.format is Format.M4A] == [
+        FormatOption(Format.M4A, 0, size)
+    ]
+
+
+def m4a_size(*formats: dict[str, object]) -> int | None:
+    [option] = [o for o in parse.options({"formats": formats}) if o.format is Format.M4A]
+    return option.size_bytes
+
+
+def test_the_m4a_size_is_of_the_format_yt_dlp_picks() -> None:
+    def audio(id: str, size: int, language: int, quality: float) -> dict[str, object]:
+        return {"format_id": id, "acodec": "mp4a.40.2", "vcodec": "none", "filesize": size,
+                "language_preference": language, "quality": quality}  # fmt: skip
+
+    # Xj0Jtjg3lHQ, several languages: yt-dlp downloads 140-25.
+    assert m4a_size(
+        audio("139-25", 1, 10, 2), audio("140-drc", 2, 10, 2.5), audio("140-0", 3, -1, 3),
+        audio("140-25", 4, 10, 3),
+    ) == 4  # fmt: skip
+
+
+def test_without_aac_audio_the_m4a_size_is_unknown() -> None:
+    opus = {"format_id": "251", "acodec": "opus", "vcodec": "none", "filesize": 9}
+    video = {"format_id": "18", "acodec": "mp4a.40.2", "vcodec": "avc1", "filesize": 9}
+    assert m4a_size(opus, video) is None
+    assert m4a_size() is None
 
 
 def test_vertical_video_uses_the_short_side() -> None:

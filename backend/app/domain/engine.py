@@ -24,7 +24,7 @@ class DownloadRequest:
     quality: int
     dest_dir: str
     on_duplicate: OnDuplicate = OnDuplicate.RENAME
-    # For an MP3. None: work them out from the song's data. Tags(): write none.
+    # For an MP3 or M4A. None: work them out from the song's data. Tags(): write none.
     tags: Tags | None = None
 
 
@@ -62,7 +62,7 @@ class DownloadResult:
     file_path: str
     size_bytes: int
     skipped: bool = False  # True: nothing was downloaded; file_path is the file that was there
-    # What an MP3 was meant to get, also when writing it failed. None: an MP4, a skipped
+    # What an MP3 or M4A was meant to get, also when writing it failed. None: an MP4, a skipped
     # file, or nothing to work them out from.
     tags: Tags | None = None
 

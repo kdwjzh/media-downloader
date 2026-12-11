@@ -277,6 +277,11 @@ def test_add_to_queue_with_tags(
     stage.queue.add.assert_called_once_with(["u"], Format.MP3, 320, tags=tags)
 
 
+def test_add_an_m4a_with_tags(stage: Stage) -> None:
+    assert stage.api.add_to_queue(["u"], "m4a", 0, {"title": "歌"})["ok"] is True
+    stage.queue.add.assert_called_once_with(["u"], Format.M4A, 0, tags=Tags("歌"))
+
+
 def test_add_to_queue_while_closing_adds_nothing(stage: Stage) -> None:
     stage.queue.add.return_value = []
     assert stage.api.add_to_queue(["u"], "mp3", 128) == {"ok": True, "data": {"taskIds": []}}
@@ -314,6 +319,8 @@ QUEUE = [
     (QueueItem("c", "u", Format.MP3, 128, TaskStatus.CONVERTING, title="t"),
      {"id": "c", "url": "u", "format": "mp3", "quality": 128, "status": "converting",
       "title": "t"}),
+    (QueueItem("m", "u", Format.M4A, 0, TaskStatus.QUEUED, title="t"),
+     {"id": "m", "url": "u", "format": "m4a", "quality": 0, "status": "queued", "title": "t"}),
     (QueueItem("ok", "u", Format.MP3, 128, TaskStatus.DONE, title="t", size_bytes=4096),
      {"id": "ok", "url": "u", "format": "mp3", "quality": 128, "status": "done", "title": "t",
       "sizeBytes": 4096}),

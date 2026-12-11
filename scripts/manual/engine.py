@@ -6,17 +6,20 @@ Run from the repository root:
   uv run --project backend python scripts/manual/engine.py info <url>
   uv run --project backend python scripts/manual/engine.py mp3 <url> [--quality 320]
   uv run --project backend python scripts/manual/engine.py mp4 <url> [--quality 1080]
+  uv run --project backend python scripts/manual/engine.py m4a <url>
   uv run --project backend python scripts/manual/engine.py cancel-download [<url>]
   uv run --project backend python scripts/manual/engine.py cancel-convert [<url>]
+  uv run --project backend python scripts/manual/engine.py cancel-m4a [<url>]
   uv run --project backend python scripts/manual/engine.py version
   uv run --project backend python scripts/manual/engine.py update
 
-Options for mp3 / mp4 / cancel-*:
+Options for mp3 / mp4 / m4a / cancel-*:
   --dest <folder>          where to save (default: a media-downloader-manual folder in %TEMP%)
   --on-duplicate skip|overwrite|rename      (default: rename)
 
 cancel-download cancels 3 s after the first progress event; cancel-convert cancels 1 s after
-conversion starts. Without a URL they use a long 4K video and a one-hour audio track.
+conversion starts; cancel-m4a cancels an M4A as soon as its processing starts (it is
+over in a second or two). Without a URL they use a long 4K video and a one-hour audio track.
 After every run the script lists what is left in the folder and which of our processes
 are still alive (both should show nothing unexpected).
 """
@@ -87,7 +90,8 @@ def download(engine: YtDlpEngine, options: argparse.Namespace, format: Format, u
              cancel_on: type | None = None, cancel_after: float = 0) -> None:  # fmt: skip
     dest = Path(options.dest)
     dest.mkdir(parents=True, exist_ok=True)
-    quality = options.quality or (320 if format is Format.MP3 else 1080)
+    default = {Format.MP3: 320, Format.MP4: 1080, Format.M4A: 0}[format]
+    quality = default if options.quality is None else options.quality
     request = DownloadRequest("manual1", url, format, quality, str(dest),
                               OnDuplicate(options.on_duplicate))  # fmt: skip
     state = {"progress": 0, "armed": False}
@@ -115,8 +119,8 @@ def download(engine: YtDlpEngine, options: argparse.Namespace, format: Format, u
 def main() -> None:
     sys.stdout.reconfigure(encoding="utf-8")  # type: ignore[union-attr]
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    parser.add_argument("action", choices=["info", "mp3", "mp4", "cancel-download", "cancel-convert",
-                                           "version", "update"])  # fmt: skip
+    parser.add_argument("action", choices=["info", "mp3", "mp4", "m4a", "cancel-download",
+                                           "cancel-convert", "cancel-m4a", "version", "update"])  # fmt: skip
     parser.add_argument("url", nargs="?")
     parser.add_argument("--quality", type=int)
     parser.add_argument("--dest", default=str(Path(tempfile.gettempdir()) / "media-downloader-manual"))
@@ -132,6 +136,8 @@ def main() -> None:
             download(engine, options, Format.MP4, options.url or LONG_VIDEO, FileProgress, 3)
         elif options.action == "cancel-convert":
             download(engine, options, Format.MP3, options.url or LONG_AUDIO, PostProcessing, 1)
+        elif options.action == "cancel-m4a":
+            download(engine, options, Format.M4A, options.url or LONG_AUDIO, PostProcessing, 0.2)
         elif not options.url:
             parser.error("this action needs a URL")
         elif options.action == "info":

@@ -20,7 +20,7 @@ MAX_CONCURRENT = range(1, 6)
 @dataclass(frozen=True)
 class Settings:
     """Section 2.10 of the contract. format, mp3_bitrate and mp4_height are both the
-    defaults and "what was used last"."""
+    defaults and "what was used last". An M4A has no quality to keep."""
 
     download_dir: str
     max_concurrent: int = 3

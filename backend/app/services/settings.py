@@ -93,10 +93,14 @@ class SettingsService:
             return self._settings
 
     def remember_format(self, format: Format, quality: int) -> None:
-        field = "mp3_bitrate" if format is Format.MP3 else "mp4_height"
+        changes: dict[str, object] = {"format": format}
+        if format is Format.MP3:
+            changes["mp3_bitrate"] = quality
+        elif format is Format.MP4:
+            changes["mp4_height"] = quality
         with self._write:
             try:
-                self._commit(apply(self._settings, {"format": format, field: quality}))
+                self._commit(apply(self._settings, changes))
             except ValueError:
                 log.exception("could not remember %s %s", format, quality)
 

@@ -112,6 +112,16 @@ def test_mp3_download_arguments() -> None:
     assert follows(command, "--ppa").endswith("-vf \"crop='min(iw,ih)':'min(iw,ih)'\"")
 
 
+def test_m4a_download_arguments() -> None:
+    command = args.download(request(Format.M4A, 0), Path("C:\\dl\\.md-tmp-t1"))
+    # Converted only when the video has no AAC audio. Not by number: 140 is 140-25 in a video
+    # with several languages.
+    assert follows(command, "-f") == "ba[acodec^=mp4a]/ba/b"
+    assert "-x" in command and follows(command, "--audio-format") == "m4a"
+    assert "--audio-quality" not in command
+    assert "--embed-thumbnail" in command and "--ppa" in command
+
+
 def test_mp4_download_arguments() -> None:
     command = args.download(request(Format.MP4, 720), Path("C:\\dl\\.md-tmp-t1"))
     assert follows(command, "-S") == "res:720,vcodec:h264,acodec:m4a"
@@ -133,13 +143,21 @@ def test_download_stays_in_the_task_folder_and_prints_what_the_engine_reads() ->
 
 def test_writing_tags_copies_everything_and_adds_only_what_has_a_value() -> None:
     source, target = Path("C:\\dl\\song.mp3"), Path("C:\\dl\\new.tmp")
-    command = args.write_tags(source, target, Tags('-y "a"', "=b", None, 2019))
+    command = args.write_tags(source, target, Tags('-y "a"', "=b", None, 2019), Format.MP3)
     assert Path(command[0]).is_absolute() and command[0].endswith("ffmpeg.exe")
     assert follows(command, "-i") == str(source) and command[-1] == str(target)
     assert follows(command, "-map") == "0" and follows(command, "-c") == "copy"  # with the cover
     assert follows(command, "-id3v2_version") == "3" and follows(command, "-write_id3v1") == "0"
     given = [command[i + 1] for i, part in enumerate(command) if part == "-metadata"]
     assert given == ['title=-y "a"', "artist==b", "date=2019"]  # one argument each, as they are
+
+
+def test_writing_tags_into_an_m4a_names_its_own_format() -> None:
+    source, target = Path("C:\\dl\\song.m4a"), Path("C:\\dl\\md-tags.tmp")
+    command = args.write_tags(source, target, Tags("歌"), Format.M4A)
+    assert command[command.index("-f") : command.index("-map")] == ["-f", "mov", "-i", str(source)]
+    assert command[-5:] == ["-movflags", "+faststart", "-f", "ipod", str(target)]
+    assert "-id3v2_version" not in command
 
 
 def test_engine_offers_the_domain_interface_and_refuses_bad_urls_before_starting() -> None:

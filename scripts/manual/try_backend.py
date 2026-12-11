@@ -15,7 +15,8 @@ Commands (n is a number from the last "queue" or "history" list):
   set <field> <value>         change one, e.g.  set max_concurrent 2 / set on_duplicate skip
                               / set format mp4 / set mp4_height 720 / set language en
   dir <folder>                change the download folder (it must exist)
-  add <url> [mp3|mp4] [q]     add to the queue (default: mp3 320)
+  add <url> [mp3|mp4|m4a] [q] add to the queue (default: mp3 320)
+  addlist <url> [mp3|mp4|m4a] [q]   add the first 5 videos of a playlist
   queue                       list the queue
   history                     list the history, newest first
   redo <n>                    download history entry n again
@@ -59,7 +60,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "backend"))
 
 from app.composition import Backend, Event, build  # noqa: E402
 from app.domain.engine import EngineError  # noqa: E402
-from app.domain.media import Format  # noqa: E402
+from app.domain.media import Format, PlaylistInfo  # noqa: E402
 from app.services.history import HistoryAdded  # noqa: E402
 from app.services.queue import TaskProgress, TasksChanged, TasksRemoved  # noqa: E402
 from app.services.settings import SettingsChanged  # noqa: E402
@@ -98,10 +99,17 @@ def run(backend: Backend, command: str, args: list[str]) -> None:
         print(backend.settings.update({args[0]: value}))
     elif command == "dir":
         print(backend.settings.set_download_dir(" ".join(args)))
-    elif command == "add":
+    elif command in ("add", "addlist"):
         format = Format(args[1]) if len(args) > 1 else Format.MP3
-        quality = int(args[2]) if len(args) > 2 else (320 if format is Format.MP3 else 1080)
-        print("task", backend.queue.add([args[0]], format, quality))
+        default = {Format.MP3: 320, Format.MP4: 1080, Format.M4A: 0}[format]
+        quality = int(args[2]) if len(args) > 2 else default
+        urls = [args[0]]
+        if command == "addlist":
+            found = backend.media_info.lookup(args[0])
+            if not isinstance(found, PlaylistInfo):
+                raise ValueError("not a playlist")
+            urls = [entry.url for entry in found.entries if entry.available][:5]
+        print("tasks", backend.queue.add(urls, format, quality))
     elif command == "queue":
         for n, item in enumerate(backend.queue.items(), 1):
             print(f"  {n}. [{item.id[:6]}] {item.format} {item.quality} {item.status}"

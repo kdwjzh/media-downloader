@@ -7,13 +7,15 @@ from app.domain.tags import Tags
 class Format(StrEnum):
     MP3 = "mp3"
     MP4 = "mp4"
+    M4A = "m4a"  # the source's own audio, normally not re-encoded (ADR 0027)
 
 
-# MP3: bitrate in kbps. MP4: ceiling on the short side in pixels.
+# MP3: bitrate in kbps. MP4: ceiling on the short side in pixels. M4A: 0, the original quality.
 # Mirrored in frontend/src/types.ts; change both together.
 QUALITIES: dict[Format, tuple[int, ...]] = {
     Format.MP3: (128, 192, 320),
     Format.MP4: (144, 240, 360, 480, 720, 1080, 1440, 2160),
+    Format.M4A: (0,),
 }
 
 
@@ -33,7 +35,7 @@ class MediaInfo:
     options: tuple[FormatOption, ...]
     channel: str | None = None
     thumb: str | None = None
-    tags: Tags = Tags()  # what an MP3 of it gets unless the user changes it
+    tags: Tags = Tags()  # what an MP3 or M4A of it gets unless the user changes it
 
 
 @dataclass(frozen=True)

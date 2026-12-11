@@ -13,7 +13,7 @@ Compared with yt-dlp 2026.12.06 in 1.1e: the same output shapes, events and erro
   song data) were recorded on 2026-12-08 with the `MD-SONG` line; the recordings before them don't have it.
 - `download/m4a.txt` (the original audio, not re-encoded) and `download/m4a_reencoded.txt` (as if the
   video had no AAC audio) were recorded on 2026-12-11 with yt-dlp 2026.12.06: the MP3 arguments with
-  the format selection of `docs/1.2-技術驗證.md` section 2. The app cannot download M4A yet.
+  the format selection of `docs/1.2-技術驗證.md` section 2.
 - `selected.json` is what yt-dlp itself chose for every MP4 quality of the four sample videos.
 - `errors/update_no_permission.txt` is the line recorded on 2026-11-12 (docs/技術驗證.md item 9).
 - `songs.json` (54 on 2026-12-06, 17 more on 2026-12-08, 39 more on 2026-12-10, `scripts/spike/s12_tags.py fields`): the song fields of 110 public videos,

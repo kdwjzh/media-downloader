@@ -124,7 +124,7 @@ class YtDlpEngine:
                     raise _Forbidden
                 raise classify(output.other_text)
             file = Path(output.file)
-            tags = self._tag(request, output, file) if request.format is Format.MP3 else None
+            tags = None if request.format is Format.MP4 else self._tag(request, output, file)
             placed, skipped = files.place(
                 file,
                 request.dest_dir,
@@ -147,21 +147,21 @@ class YtDlpEngine:
     def _tag(
         self, request: DownloadRequest, output: parse.DownloadOutput, file: Path
     ) -> Tags | None:
-        """Writes the tags into the finished MP3 and returns them. A failure costs the tags, never
+        """Writes the tags into the finished song and returns them. A failure costs the tags, never
         the song: it goes to the log and the file stays as it was."""
         tags = request.tags
         if tags is None and output.song:
             tags = infer(output.song)
         if tags is None:
-            log.warning("task %s: no song data, the MP3 gets no tags", request.task_id)
+            log.warning("task %s: no song data, the file gets no tags", request.task_id)
         if tags is None or tags == Tags():
             return tags
-        # Not .mp3, so it cannot be the song itself. Left alone on failure: it goes with the
+        # Not .mp3 or .m4a, so it cannot be the song itself. Left alone on failure: it goes with the
         # task folder.
         tagged = file.with_name("md-tags.tmp")
         try:
             code, _, err = run(
-                args.write_tags(file, tagged, tags),
+                args.write_tags(file, tagged, tags, request.format),
                 TAGS_TIMEOUT,
                 lambda process: self._register(request.task_id, process),
             )

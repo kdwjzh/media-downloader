@@ -57,16 +57,22 @@ def test_the_services_work_together_on_real_files(
     assert components == ["yt-dlp", "FFmpeg", "Deno", "Noto Sans TC", "Bricolage Grotesque"]
 
 
+@pytest.mark.parametrize(("format", "quality"), [(Format.MP3, 320), (Format.M4A, 0)])
 def test_download_again_hands_the_engine_the_tags_of_the_history(
-    monkeypatch: pytest.MonkeyPatch, request: pytest.FixtureRequest, tmp_path: Path
+    monkeypatch: pytest.MonkeyPatch,
+    request: pytest.FixtureRequest,
+    tmp_path: Path,
+    format: Format,
+    quality: int,
 ) -> None:
     engine = FakeEngine()
     monkeypatch.setattr("app.composition.YtDlpEngine", lambda: engine)
     backend: Backend = request.getfixturevalue("backend")  # built with that engine
     backend.settings.set_download_dir(str(tmp_path))
     url, tags = "https://www.youtube.com/watch?v=abc", Tags("歌", "歌手")
-    backend.history.record(FinishedDownload(url, "T", Format.MP3, 320, 1, "x.mp3", None, tags))
+    backend.history.record(FinishedDownload(url, "T", format, quality, 1, "x", None, tags))
     backend.history.redownload(backend.history.list()[0].id)
     download = engine.started.get(timeout=WAIT)
     assert (download.request.url, download.request.tags) == (url, tags)
+    assert (download.request.format, download.request.quality) == (format, quality)
     download.end(DownloadResult("y.mp3", 1, tags=tags))

@@ -1,5 +1,5 @@
-"""Builds the command lines of yt-dlp, and of the FFmpeg run that writes an MP3's tags.
-Every argument here is backed by docs/技術驗證.md or docs/1.1-技術驗證.md."""
+"""Builds the command lines of yt-dlp, and of the FFmpeg run that writes a song's tags.
+Every argument here is backed by docs/技術驗證.md, 1.1-技術驗證.md or 1.2-技術驗證.md."""
 
 from pathlib import Path
 
@@ -62,6 +62,10 @@ def format_selection(format: Format, quality: int) -> list[str]:
     if format is Format.MP3:
         return ["-f", "ba/b", "-x", "--audio-format", "mp3", "--audio-quality", f"{quality}K",
                 *_SQUARE_COVER]  # fmt: skip
+    if format is Format.M4A:
+        # -x does nothing to an M4A; it converts when the video has no AAC audio (ADR 0027).
+        # Not by number: 140 is e.g. 140-25 in a video with several languages.
+        return ["-f", "ba[acodec^=mp4a]/ba/b", "-x", "--audio-format", "m4a", *_SQUARE_COVER]
     # res: is the short side, so vertical videos pick correctly (height<=N does not).
     return ["-S", f"res:{quality},vcodec:h264,acodec:m4a", "--merge-output-format", "mp4"]
 
@@ -101,17 +105,24 @@ def download(request: DownloadRequest, task_dir: Path) -> list[str]:
     ]
 
 
-def write_tags(source: Path, target: Path, tags: Tags) -> list[str]:
-    """Copies an MP3 with its cover and adds the tags that have a value (ADR 0024)."""
+# What FFmpeg calls each format it writes tags into: to read it, and to write it.
+_TAG_FORMATS = {
+    Format.MP3: ("mp3", ["-id3v2_version", "3", "-write_id3v1", "0", "-f", "mp3"]),
+    Format.M4A: ("mov", ["-movflags", "+faststart", "-f", "ipod"]),
+}
+
+
+def write_tags(source: Path, target: Path, tags: Tags, format: Format) -> list[str]:
+    """Copies an MP3 or M4A with its cover and adds the tags that have a value (ADR 0024)."""
+    reading, writing = _TAG_FORMATS[format]
     values = {"title": tags.title, "artist": tags.artist, "album": tags.album,
               "date": tags.year}  # fmt: skip
     return [
         str(binaries.ffmpeg()), "-hide_banner", "-loglevel", "error", "-nostdin", "-y",
-        "-f", "mp3", "-i", str(source), "-map", "0", "-c", "copy",
-        "-id3v2_version", "3", "-write_id3v1", "0",
+        "-f", reading, "-i", str(source), "-map", "0", "-c", "copy",
         *(part for name, value in values.items() if value is not None
           for part in ("-metadata", f"{name}={value}")),
-        "-f", "mp3", str(target),
+        *writing, str(target),
     ]  # fmt: skip
 
 

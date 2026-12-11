@@ -102,6 +102,18 @@ def test_new_task_looks_up_info_when_only_the_url_is_known() -> None:
 def test_quality_must_belong_to_the_format() -> None:
     with pytest.raises(ValueError):
         DownloadTask("a", "u", Format.MP3, 1080)
+    with pytest.raises(ValueError):
+        DownloadTask("a", "u", Format.M4A, 128)
+    with pytest.raises(ValueError):
+        DownloadTask("a", "u", Format.M4A, False)  # equal to 0, but not a number
+    assert DownloadTask("a", "u", Format.M4A, 0).quality == 0
+
+
+def test_m4a_post_processing_is_converting() -> None:
+    task = DownloadTask("a", "u", Format.M4A, 0, "t")
+    task.start()
+    task.begin_post_processing()
+    assert task.status is S.CONVERTING
 
 
 def test_mp4_post_processing_is_merging() -> None:

@@ -44,6 +44,7 @@ LEGAL = [
     ("on_duplicate", "skip"),
     ("on_duplicate", "overwrite"),
     ("format", "mp4"),
+    ("format", "m4a"),
     ("mp3_bitrate", 128),
     ("mp3_bitrate", 192),
     ("mp4_height", 144),
@@ -151,6 +152,15 @@ def test_a_failing_listener_does_not_undo_the_change(tmp_path: Path) -> None:
 
     service = SettingsService(MemoryFile(), DEFAULT_DIR, listener)
     assert service.update({"max_concurrent": 1}).max_concurrent == 1
+
+
+def test_remember_format_of_an_m4a_leaves_both_qualities_alone() -> None:
+    box = Box()
+    box.service.update({"mp3_bitrate": 192, "mp4_height": 720})
+    box.service.remember_format(Format.M4A, 0)
+    assert box.service.get() == Settings(
+        DEFAULT_DIR, format=Format.M4A, mp3_bitrate=192, mp4_height=720
+    )
 
 
 def test_remember_format_keeps_the_other_formats_quality() -> None:

@@ -52,7 +52,8 @@ class DownloadTask:
         title: str | None = None,
         thumb: str | None = None,
     ) -> None:
-        if quality not in QUALITIES[format]:
+        # type(): False is equal to 0, the M4A quality.
+        if type(quality) is not int or quality not in QUALITIES[format]:
             raise ValueError(f"{quality} is not a {format} quality")
         self.id = id
         self.url = url
@@ -116,7 +117,7 @@ class DownloadTask:
             self.progress = replace(self.progress, speed_bps=None, eta_sec=None)
 
     def begin_post_processing(self) -> None:
-        to = _S.CONVERTING if self.format is Format.MP3 else _S.MERGING
+        to = _S.MERGING if self.format is Format.MP4 else _S.CONVERTING
         self._move(to)
 
     def complete(self, size_bytes: int) -> None:

@@ -115,5 +115,14 @@ def test_quality_choices_match() -> None:
         assert sorted(int(n) for n in found.group(1).split(",")) == sorted(QUALITIES[fmt])
 
 
+def test_formats_match() -> None:
+    from app.domain.media import QUALITIES, Format
+
+    found = re.search(r"^export type Format = (.+)$", TYPES, re.M)
+    assert found
+    assert set(re.findall(r"'(\w+)'", found.group(1))) == {f.value for f in Format}
+    assert f"export const M4A_QUALITY = {QUALITIES[Format.M4A][0]}\n" in TYPES
+
+
 def test_the_check_itself_reads_the_files() -> None:
     assert len(ts_fields("QueueItem")) == 16  # or every comparison above proves nothing
