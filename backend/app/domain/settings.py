@@ -12,6 +12,12 @@ class Language(StrEnum):
     EN = "en"
 
 
+class Theme(StrEnum):
+    SYSTEM = "system"
+    LIGHT = "light"
+    DARK = "dark"
+
+
 # Mirrored in frontend/src/types.ts and docs/介面與後端的約定.md section 5.3; change all three.
 # 4 and 5 were measured on 2026-11-15 (docs/技術驗證.md item 12).
 MAX_CONCURRENT = range(1, 6)
@@ -29,6 +35,7 @@ class Settings:
     mp3_bitrate: int = 320
     mp4_height: int = 1080
     language: Language = Language.SYSTEM
+    theme: Theme = Theme.SYSTEM
 
 
 def _one_of(allowed: Container[int]) -> Callable[[object], object]:
@@ -58,6 +65,7 @@ EDITABLE: dict[str, Callable[[object], object]] = {
     "mp3_bitrate": _one_of(QUALITIES[Format.MP3]),
     "mp4_height": _one_of(QUALITIES[Format.MP4]),
     "language": _enum(Language),
+    "theme": _enum(Theme),
 }
 
 

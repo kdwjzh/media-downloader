@@ -14,6 +14,22 @@ export function setSettings(settings: Settings): void {
   if (i18n.language !== lng) void i18n.changeLanguage(lng)
 }
 
+/** Call once, outside React (main.tsx): <html data-theme> is the theme shown, light or dark.
+ *  It follows the setting and, on "match system", Windows' app mode as it changes. Until the
+ *  settings arrive it keeps what index.html set before the CSS (ADR 0028). */
+export function followTheme(): void {
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)')
+  const show = () => {
+    const theme = useSettings.getState().settings?.theme
+    if (!theme) return
+    const dark = theme === 'dark' || (theme === 'system' && systemDark.matches)
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  }
+  useSettings.subscribe(show)
+  systemDark.addEventListener('change', show)
+  show()
+}
+
 /** Shown at once; the reply (and settingsChanged) brings the backend's own copy. A failure
  *  puts the controls back to what the backend has (decisions/0016). */
 export async function changeSettings(changes: SettingsChanges): Promise<void> {

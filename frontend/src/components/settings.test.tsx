@@ -14,6 +14,20 @@ const COMMANDS = [
 const py: Record<string, ReturnType<typeof vi.fn>> = Object.fromEntries(COMMANDS.map((name) => [name, vi.fn()]))
 window.pywebview = { api: py as never }
 
+// jsdom has no matchMedia: Windows' app mode, which a test can flip.
+let systemDark = false
+const systemListeners: (() => void)[] = []
+window.matchMedia = (() => ({
+  get matches() {
+    return systemDark
+  },
+  addEventListener: (_: string, listener: () => void) => systemListeners.push(listener),
+})) as never
+const flipSystem = async (dark: boolean) => {
+  systemDark = dark
+  await act(async () => systemListeners.forEach((listener) => listener()))
+}
+
 beforeAll(() => {
   // jsdom has no showModal (CLAUDE.md: UI rules).
   HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
@@ -31,11 +45,12 @@ const { usePage } = await import('../stores/page')
 const { resetQueue, loadQueue } = await import('../stores/queue')
 const { resetPreview, usePreview } = await import('../stores/preview')
 const { useNotices } = await import('../stores/notices')
-const { setSettings, useSettings } = await import('../stores/settings')
+const { followTheme, setSettings, useSettings } = await import('../stores/settings')
 const { checkAppUpdate, loadEngineUpdate, resetUpdates, useUpdates } = await import('../stores/updates')
 const { handle } = await import('../stores/start')
 const { onEvent } = await import('../api')
 onEvent(handle)
+followTheme()
 
 const settle = () => act(() => new Promise<void>((r) => setTimeout(r, 0)))
 const send = async (event: BackendEvent) => {
@@ -51,6 +66,7 @@ const SETTINGS: Settings = {
   mp3Bitrate: 320,
   mp4Height: 1080,
   language: 'en',
+  theme: 'system',
 }
 const ABOUT: AboutInfo = {
   appVersion: '0.1.0',
@@ -106,6 +122,7 @@ beforeEach(async () => {
   resetUpdates()
   setSettings(SETTINGS)
   useSettings.setState({ folderFailed: false })
+  systemDark = false
   usePage.setState({ page: 'downloads', urlFocus: 0, engineFocus: 0 })
   useNotices.setState({ toast: undefined, spoken: [] })
 })
@@ -570,6 +587,57 @@ test('switching the language changes every screen, <html lang> and the dates', a
   expect(py.update_settings).toHaveBeenLastCalledWith({ language: 'system' })
 })
 
+// ---- theme
+
+const shown = () => document.documentElement.dataset.theme
+
+test('choosing a theme shows it at once and sends just that change', async () => {
+  await openSettings()
+  const theme = inPage().getByLabelText('Theme')
+  expect(valueOf(theme)).toBe('system')
+  expect([...theme.querySelectorAll('option')].map((o) => o.textContent)).toEqual(['Match system', 'Light', 'Dark'])
+  expect(shown()).toBe('light')
+  py.update_settings.mockReturnValueOnce(new Promise(() => {})) // shown before the reply
+  await change(theme, 'dark')
+  expect(py.update_settings).toHaveBeenLastCalledWith({ theme: 'dark' })
+  expect(shown()).toBe('dark')
+  expect(valueOf(theme)).toBe('dark')
+})
+
+test('a chosen theme stays put when Windows changes; match system follows it', async () => {
+  await openSettings()
+  await flipSystem(true)
+  expect(shown()).toBe('dark')
+  await change(inPage().getByLabelText('Theme'), 'light')
+  expect(shown()).toBe('light')
+  await flipSystem(true)
+  expect(shown()).toBe('light')
+  await send({ type: 'settingsChanged', settings: { ...SETTINGS, theme: 'system' } })
+  expect(shown()).toBe('dark')
+  await flipSystem(false)
+  expect(shown()).toBe('light')
+})
+
+test('index.html takes only light or dark from the URL, before the CSS', async () => {
+  const html = (await import('../../index.html?raw')).default
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)![1]
+  expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('main.tsx'))
+  const run = (search: string, dark: boolean) => {
+    systemDark = dark
+    history.replaceState(null, '', `/${search}`)
+    delete document.documentElement.dataset.theme
+    new Function(script)()
+    return shown()
+  }
+  expect(run('?theme=dark', false)).toBe('dark')
+  expect(run('?theme=light', true)).toBe('light')
+  expect(run('?theme=system', true)).toBe('dark')
+  expect(run('?theme=system', false)).toBe('light')
+  expect(run('?theme=%22%3E%3Cb%3E', true)).toBe('dark') // anything else follows the system
+  expect(run('', false)).toBe('light')
+  history.replaceState(null, '', '/')
+})
+
 // ---- keyboard
 
 test('Tab goes nav, then the screen in order; radios are one stop per group', async () => {
@@ -590,7 +658,8 @@ test('Tab goes nav, then the screen in order; radios are one stop per group', as
     '', // format
     expect.stringContaining('kbps'),
     expect.stringContaining('Up to'),
-    expect.stringContaining('Match system'),
+    expect.stringContaining('Match system'), // language
+    expect.stringContaining('Match system'), // theme
     'Update now',
     'Check for updates',
     'Source code',

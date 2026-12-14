@@ -15,7 +15,7 @@ from app.domain.errors import ErrorCode
 from app.domain.history import HistoryEntry
 from app.domain.media import Format, FormatOption, MediaInfo, PlaylistEntry, PlaylistInfo
 from app.domain.progress import Progress
-from app.domain.settings import Language, Settings
+from app.domain.settings import Language, Settings, Theme
 from app.domain.tags import Tags
 from app.domain.task import TaskStatus
 from app.services.external import Opened
@@ -59,6 +59,7 @@ SETTINGS_JSON = {
     "mp3Bitrate": 320,
     "mp4Height": 1080,
     "language": "system",
+    "theme": "system",
 }
 
 
@@ -422,17 +423,17 @@ def test_get_settings(stage: Stage) -> None:
 
 
 def test_update_settings_takes_the_contract_names(stage: Stage) -> None:
-    changed = Settings("D:\\", 5, OnDuplicate.SKIP, Format.MP4, 128, 2160, Language.EN)
+    changed = Settings("D:\\", 5, OnDuplicate.SKIP, Format.MP4, 128, 2160, Language.EN, Theme.DARK)
     stage.settings.update.return_value = changed
     changes = {"maxConcurrent": 5, "onDuplicate": "skip", "format": "mp4", "mp3Bitrate": 128,
-               "mp4Height": 2160, "language": "en"}  # fmt: skip
+               "mp4Height": 2160, "language": "en", "theme": "dark"}  # fmt: skip
     assert stage.api.update_settings(changes) == {
         "ok": True,
         "data": {"downloadDir": "D:\\", **changes},
     }
     stage.settings.update.assert_called_once_with(
         {"max_concurrent": 5, "on_duplicate": "skip", "format": "mp4", "mp3_bitrate": 128,
-         "mp4_height": 2160, "language": "en"}  # fmt: skip
+         "mp4_height": 2160, "language": "en", "theme": "dark"}  # fmt: skip
     )
 
 

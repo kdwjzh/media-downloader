@@ -69,6 +69,7 @@ const settings: Settings = {
   mp3Bitrate: 192,
   mp4Height: 720,
   language: 'zh-TW',
+  theme: 'system',
 }
 
 const flush = () => new Promise((r) => setTimeout(r, 0))

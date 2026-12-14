@@ -167,6 +167,7 @@ export interface HistoryEntry {
 
 export type OnDuplicate = 'skip' | 'overwrite' | 'rename'
 export type Language = 'system' | 'zh-TW' | 'en'
+export type Theme = 'system' | 'light' | 'dark'
 
 export interface Settings {
   /** Only changes through chooseDownloadFolder(). */
@@ -178,6 +179,7 @@ export interface Settings {
   mp3Bitrate: number
   mp4Height: number
   language: Language
+  theme: Theme
 }
 
 /** What updateSettings() may change. */

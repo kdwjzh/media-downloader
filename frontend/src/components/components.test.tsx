@@ -28,6 +28,7 @@ const i18n = (await import('../i18n')).default
 const { default: App } = await import('../App')
 const { QueueRow } = await import('./QueueRow')
 const { PreviewPanel } = await import('./PreviewPanel')
+const { FormatTag } = await import('./Thumb')
 const { ConfirmCloseDialog } = await import('./ConfirmCloseDialog')
 const { ErrorBoundary } = await import('./ErrorBoundary')
 const { usePreview, resetPreview } = await import('../stores/preview')
@@ -118,6 +119,15 @@ test.each<[string, QueueItem, string, number | null | undefined]>([
   // undefined: no bar; null: a sweeping bar with no number; a number: a filled bar.
   if (bar === undefined) expect(progress).toBeNull()
   else expect(progress?.getAttribute('aria-valuenow') ?? null).toBe(bar === null ? null : String(bar))
+})
+
+test('the MP3 tag keeps ink text in both themes; the others follow the theme (1.2f F3, F5)', () => {
+  render(<><FormatTag format="mp3" /><FormatTag format="m4a" /><FormatTag format="mp4" /></>)
+  const classes = (name: string) => screen.getByText(name).className.split(' ')
+  expect(classes('MP3')).toEqual(expect.arrayContaining(['bg-highlight', 'text-on-highlight']))
+  expect(classes('MP3')).not.toContain('text-text')
+  expect(classes('M4A')).toEqual(expect.arrayContaining(['bg-surface', 'text-text', 'inset-ring-border']))
+  expect(classes('MP4')).toEqual(expect.arrayContaining(['bg-text', 'text-on-accent']))
 })
 
 test('a fetching row shows the URL where the title will be', () => {

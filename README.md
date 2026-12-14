@@ -104,6 +104,7 @@ Changes apply at once; there is no Save button.
 - If the file already exists: skip, overwrite (the old file is replaced and can't be recovered) or rename automatically.
 - Default format: MP3, M4A or MP4, plus MP3 quality and MP4 quality, the same values the preview remembers.
 - Language: match system, Traditional Chinese, English.
+- Theme: match system (follows Windows' app mode as it changes), light, dark. The title bar changes with it.
 - Updates: see [Updating](#updating).
 - About: version, licenses, third-party components, "Source code" and "Open log folder".
 

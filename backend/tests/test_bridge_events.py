@@ -43,7 +43,8 @@ EVENTS: list[tuple[shapes.Event, dict[str, object]]] = [
     (SettingsChanged(Settings("D:\\dl")),
      {"type": "settingsChanged", "settings": {
          "downloadDir": "D:\\dl", "maxConcurrent": 3, "onDuplicate": "rename", "format": "mp3",
-         "mp3Bitrate": 320, "mp4Height": 1080, "language": "system"}}),
+         "mp3Bitrate": 320, "mp4Height": 1080, "language": "system",
+         "theme": "system"}}),
     (AppUpdateChanged(AppUpdateStatus(UpdateStage.DOWNLOADING, 100, 1000)),
      {"type": "appUpdateChanged",
       "status": {"stage": "downloading", "receivedBytes": 100, "totalBytes": 1000}}),

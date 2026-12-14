@@ -9,7 +9,7 @@ from fakes import InMemoryHistory, MemoryFile
 
 from app.domain.engine import OnDuplicate
 from app.domain.media import Format
-from app.domain.settings import Language, Settings
+from app.domain.settings import Language, Settings, Theme
 from app.infrastructure.storage.json_file import JsonFile
 from app.services.media_info import MediaInfoService
 from app.services.queue import QueueService
@@ -34,6 +34,7 @@ def test_defaults_are_those_of_the_contract() -> None:
         mp3_bitrate=320,
         mp4_height=1080,
         language=Language.SYSTEM,
+        theme=Theme.SYSTEM,
     )
 
 
@@ -51,6 +52,8 @@ LEGAL = [
     ("mp4_height", 2160),
     ("language", "zh-TW"),
     ("language", "en"),
+    ("theme", "light"),
+    ("theme", "dark"),
 ]
 
 
@@ -80,6 +83,9 @@ ILLEGAL = [
     ("mp4_height", "1080"),
     ("language", "fr"),
     ("language", ""),
+    ("theme", "auto"),
+    ("theme", "Dark"),
+    ("theme", None),
     ("download_dir", "C:\\elsewhere"),  # only the folder dialog changes it
     ("downloadDir", "C:\\elsewhere"),
     ("no_such_setting", 1),
@@ -99,7 +105,7 @@ def test_an_illegal_value_changes_nothing(name: str, value: object) -> None:
 def test_settings_are_still_there_after_a_restart(tmp_path: Path) -> None:
     # C5 of the old version: settings were never saved.
     changes = {"max_concurrent": 2, "on_duplicate": "skip", "format": "mp4", "mp4_height": 720,
-               "mp3_bitrate": 192, "language": "en"}  # fmt: skip
+               "mp3_bitrate": 192, "language": "en", "theme": "dark"}  # fmt: skip
     first = SettingsService(JsonFile(tmp_path / "settings.json"), DEFAULT_DIR, lambda _: None)
     first.update(changes)
     first.set_download_dir(str(tmp_path))
@@ -125,9 +131,15 @@ def test_a_broken_file_is_set_aside_and_the_defaults_are_used(
 
 def test_one_bad_value_in_the_file_only_loses_that_value(caplog: pytest.LogCaptureFixture) -> None:
     box = Box({"max_concurrent": 9, "format": "mp4", "language": "en", "download_dir": "music",
-               "from_a_newer_version": 1})  # fmt: skip
+               "theme": "sepia", "from_a_newer_version": 1})  # fmt: skip
     assert box.service.get() == Settings(DEFAULT_DIR, format=Format.MP4, language=Language.EN)
+    assert "theme" in caplog.text
     assert "max_concurrent" in caplog.text
+
+
+def test_a_file_from_before_the_theme_follows_the_system() -> None:
+    # 1.2f F2: a settings file written by 1.1 has no theme.
+    assert Box({"language": "en"}).service.get().theme is Theme.SYSTEM
 
 
 def test_a_save_that_fails_halfway_leaves_the_old_file(tmp_path: Path) -> None:

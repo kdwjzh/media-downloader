@@ -18,7 +18,7 @@ import {
   updateEngine,
   useUpdates,
 } from '../stores/updates'
-import { CONCURRENT_CHOICES, type Language, MP3_BITRATES, MP4_HEIGHTS, type OnDuplicate, type Settings } from '../types'
+import { CONCURRENT_CHOICES, type Language, MP3_BITRATES, MP4_HEIGHTS, type OnDuplicate, type Settings, type Theme } from '../types'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = useId()
@@ -234,6 +234,7 @@ function DefaultsSection({ settings }: { settings: Settings }) {
 function InterfaceSection({ settings }: { settings: Settings }) {
   const { t } = useTranslation()
   const id = useId()
+  const themeId = useId()
   return (
     <Section title={t('settings.interface')}>
       <Row label={t('settings.language')} htmlFor={id}>
@@ -251,6 +252,18 @@ function InterfaceSection({ settings }: { settings: Settings }) {
           <option value="en" lang="en">
             {t('settings.languageEn')}
           </option>
+        </select>
+      </Row>
+      <Row label={t('settings.theme')} htmlFor={themeId}>
+        <select
+          id={themeId}
+          className={selectCls}
+          value={settings.theme}
+          onChange={(e) => void changeSettings({ theme: e.target.value as Theme })}
+        >
+          <option value="system">{t('settings.themeSystem')}</option>
+          <option value="light">{t('settings.themeLight')}</option>
+          <option value="dark">{t('settings.themeDark')}</option>
         </select>
       </Row>
     </Section>

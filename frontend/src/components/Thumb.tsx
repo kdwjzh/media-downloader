@@ -38,7 +38,7 @@ export function Thumb({ format, src, size = 'row', loading = false }: Props) {
 export function FormatTag({ format }: { format: Format }) {
   const { t } = useTranslation()
   // Mustard is MP3's alone; M4A is outlined so it never reads as MP4's dark block (1.2e E1).
-  const colors = { mp3: 'bg-highlight text-text', m4a: 'bg-surface text-text inset-ring inset-ring-border', mp4: 'bg-text text-on-accent' }[format]
+  const colors = { mp3: 'bg-highlight text-on-highlight', m4a: 'bg-surface text-text inset-ring inset-ring-border', mp4: 'bg-text text-on-accent' }[format]
   return (
     <span className={`rounded px-2 py-0.5 font-display text-xs font-semibold ${colors}`}>
       {t(`format.${format}`)}

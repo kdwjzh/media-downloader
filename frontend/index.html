@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Media Downloader</title>
+    <script>
+      // Before the CSS: the first frame already has the theme main.py passed (ADR 0028).
+      // Only light and dark are taken; anything else follows the system.
+      const theme = new URLSearchParams(location.search).get('theme')
+      document.documentElement.dataset.theme =
+        theme === 'light' || theme === 'dark' ? theme
+        : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    </script>
   </head>
   <body>
     <div id="root"></div>

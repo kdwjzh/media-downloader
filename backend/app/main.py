@@ -14,9 +14,10 @@ import webview
 
 from app.bridge.api import BridgeApi
 from app.bridge.events import EventSender
-from app.composition import build
-from app.infrastructure import binaries, webview2
+from app.composition import Event, build
+from app.infrastructure import binaries, webview2, window_theme
 from app.infrastructure.shell import WindowsShell
+from app.services.settings import SettingsChanged
 
 DEV_URL = "http://localhost:5173"
 FROZEN = getattr(sys, "frozen", False)
@@ -29,6 +30,8 @@ APP_MUTEX = "MediaDownloaderAppMutex"
 WEBVIEW2_URL = "https://developer.microsoft.com/microsoft-edge/webview2/"
 _ARCH = "win-arm64" if platform.machine() == "ARM64" else "win-x64"
 _LOADER = Path(webview.__file__).parent / "lib/runtimes" / _ARCH / "native/WebView2Loader.dll"
+# --color-bg of each theme (MASTER section 2): what the window shows before the page draws.
+BACKGROUND = {False: "#F7F4F8", True: "#1A1419"}
 
 log = logging.getLogger(__name__)
 
@@ -108,9 +111,40 @@ def main() -> None:
         chosen = window.create_file_dialog(webview.FileDialog.FOLDER, directory=start)
         return chosen[0] if chosen else None
 
+    def paint_title_bar(*_: object) -> None:
+        """(UI thread) The title bar follows the app's theme, not the system's (ADR 0028)."""
+        try:
+            if window is not None and window.native is not None:
+                dark = window_theme.is_dark(backend.settings.get().theme)
+                window_theme.set_title_bar(window.native.Handle.ToInt32(), dark)
+        except Exception:
+            log.exception("could not paint the title bar")
+
+    def before_show() -> None:
+        """(UI thread, before the window shows) pywebview has already subscribed its own
+        handler, which sets the title bar to the system's; ours runs after it."""
+        paint_title_bar()
+        try:
+            from Microsoft.Win32 import SystemEvents  # type: ignore[import-not-found]
+
+            SystemEvents.UserPreferenceChanged += paint_title_bar
+        except Exception:
+            log.exception("the title bar will not follow Windows' app mode")
+
+    def emit(event: Event) -> None:
+        if isinstance(event, SettingsChanged) and window is not None:
+            # Called inside the settings write lock: only queue the work on the UI thread.
+            try:
+                from System import Action  # type: ignore[import-not-found]
+
+                window.native.BeginInvoke(Action(paint_title_bar))  # type: ignore[attr-defined]
+            except Exception:
+                log.exception("could not queue the title bar")
+        events.emit(event)
+
     events = EventSender(run_js, close_now)
     try:
-        backend = build(events.emit)
+        backend = build(emit)
     except Exception as error:
         log.exception("could not start")  # reaches the log file if logging got that far
         fatal(error)
@@ -131,10 +165,13 @@ def main() -> None:
         backend.updates.start_auto_update()
 
     api = BridgeApi(backend, events, choose_folder, destroy)
+    theme = backend.settings.get().theme
     created = webview.create_window(
         "Media Downloader",
-        DEV_URL if dev else str(DIST_INDEX),
+        # index.html reads the theme before the CSS, so the first frame has it (ADR 0028).
+        f"{DEV_URL if dev else DIST_INDEX}?theme={theme}",
         js_api=api,
+        background_color=BACKGROUND[window_theme.is_dark(theme)],
         # Sizes come from design-system/media-downloader/MASTER.md section 5.
         width=960,
         height=680,
@@ -143,6 +180,7 @@ def main() -> None:
     assert created is not None  # never None here; the annotation allows it
     window = created
     created.events.closing += api._on_closing
+    created.events.before_show += before_show
     try:
         webview.start(events.start, debug=dev)
     finally:

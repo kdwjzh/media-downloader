@@ -190,6 +190,13 @@ Internal names (classes, tables, setting keys) never use "youtube" as a general 
 - When the loader itself can't be loaded the app opens the window as before: never block a machine where WebView2 may work.
 - Only `main.py` knows pywebview, so it passes the loader's path in.
 
+### Theme and title bar (reasons in `docs/decisions/0028`)
+
+- The title bar is `main.py`'s: it sets DWM attribute 20 to the app's theme in pywebview's `before_show` (UI thread, after pywebview subscribed its own `UserPreferenceChanged` handler) and subscribes its handler there, so ours runs after pywebview's, which sets it back to the system's. Don't move that to `shown` or a later thread: the first frame would have the system's title bar, and a handler subscribed elsewhere may run first.
+- A settings change reaches the title bar through the `emit` that `main.py` wraps around `build()`: it only queues `BeginInvoke` (it runs inside the settings write lock). No bridge command or event for it.
+- The registry read and the DWM call live in `infrastructure/window_theme.py`; a failure is logged, never raised (Windows 10 may not have attribute 20: the title bar just stays light).
+- `index.html` sets `<html data-theme>` from the URL's `?theme=` before the CSS, taking only `light` or `dark` (anything else follows `prefers-color-scheme`); keep it ahead of the stylesheet. After that `followTheme()` (called in `main.tsx`, outside the stores, which stay DOM-free for the store tests) follows the setting and `matchMedia`'s `change`.
+
 ### Bridge (reasons in `docs/decisions/0012`)
 
 - pywebview exposes every attribute of `BridgeApi` that doesn't start with an underscore to the page (and their attributes too): every member that isn't a command starts with an underscore. `test_bridge_api.py` checks that the exposed names are exactly the contract's commands.
@@ -306,6 +313,7 @@ Implementation rules (reasons in `MASTER.md`, set when the stage 2 mock-ups were
 
 - Colors come only from the semantic variables in `frontend/src/index.css`; no color codes in components. Work out the contrast of any new text/background pair first and add it to MASTER's contrast table.
 - Mustard yellow is only the background of the MP3 tag; the divider color is never a control border. Neither has enough contrast.
+- Dark mode only swaps variable values (`:root[data-theme="dark"]` in `index.css`); components never get dark-only classes. The MP3 tag's text is `--color-on-highlight` (ink in both themes), never `--color-text`, which turns light in dark mode.
 - Queue rows have a fixed height (72) that no status may change; the preview block likewise (172).
 - Buttons repeated in a list carry the item's title in their `aria-label`.
 - UI state lives in `frontend/src/stores/` (Zustand); components act through stores, and stores call the backend through `api/`. `start()` is called outside React in `main.tsx`, so events still arrive when a screen breaks. Reasons in `docs/decisions/0013`.

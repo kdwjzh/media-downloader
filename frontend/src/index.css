@@ -3,7 +3,7 @@
 @import "tailwindcss";
 
 /* Design tokens. Source of truth: design-system/media-downloader/MASTER.md.
-   Components use these names only; dark mode later swaps the values here. */
+   Components use these names only; dark mode swaps the values (below the @theme). */
 @theme {
   --color-bg: #f7f4f8;
   --color-surface: #ffffff;
@@ -14,6 +14,8 @@
   --color-accent-soft: #efe6f0;
   --color-on-accent: #ffffff;
   --color-highlight: #f2c230;
+  /* Text on the MP3 tag: ink in both themes. */
+  --color-on-highlight: #231a24;
   --color-success: #1f6b45;
   --color-danger: #b3261e;
   --color-danger-soft: #fbeae8;
@@ -47,6 +49,25 @@
       opacity: 0.5;
     }
   }
+}
+
+/* <html data-theme> is the theme shown; index.html sets it before this file loads (ADR 0028). */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #1a1419;
+  --color-surface: #251d25;
+  --color-text: #f2ecf3;
+  --color-text-muted: #b6a9b9;
+  --color-accent: #dda4cf;
+  --color-accent-hover: #ebc4e1;
+  --color-accent-soft: #3d2939;
+  --color-on-accent: #231a24;
+  --color-success: #7fd1a5;
+  --color-danger: #f2928a;
+  --color-danger-soft: #3f2426;
+  --color-border: #8e8192;
+  --color-divider: #3b313c;
+  --color-scrim: rgb(0 0 0 / 0.6);
 }
 
 @layer base {
