@@ -167,7 +167,7 @@ The installer includes these components, each under its own license:
 
 | Component | License | Notes |
 | --- | --- | --- |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | GPL-3.0-or-later | Downloads from YouTube. yt-dlp's own code is Unlicense; the Windows executable shipped here includes GPLv3+ code, so it is GPLv3+ as a whole. Source: [the 2026.12.06 release](https://github.com/yt-dlp/yt-dlp/tree/8e2116f51251506f0f041f089695a375b528ed4b) |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | GPL-3.0-or-later | Downloads from YouTube. yt-dlp's own code is Unlicense; the Windows executable shipped here includes GPLv3+ code, so it is GPLv3+ as a whole. Source: [the 2026.12.12 release](https://github.com/yt-dlp/yt-dlp/tree/86991dfea6bcfd83eb25c29579026f60460aed13) |
 | [FFmpeg](https://ffmpeg.org/) | GPL-3.0-or-later | Converts and merges; shipped unchanged from [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-10-31-18-18). Source: [FFmpeg at this build's commit](https://github.com/FFmpeg/FFmpeg/tree/6d1bfd760916ab52814b950692d1c1635d29f3c7) and [the build scripts](https://github.com/yt-dlp/FFmpeg-Builds/tree/5ece62897c650b863c1ddda7b6964845344aef2d) |
 | [Deno](https://github.com/denoland/deno) | MIT | JavaScript runtime that yt-dlp needs |
 | [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) | OFL-1.1 | Font |

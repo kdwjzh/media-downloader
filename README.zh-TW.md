@@ -167,7 +167,7 @@ Media Downloader 以 [MIT 授權](LICENSE)發佈。
 
 | 元件 | 授權 | 說明 |
 | --- | --- | --- |
-| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | GPL-3.0-or-later | 從 YouTube 下載。yt-dlp 本身的程式碼是 Unlicense；這裡附的 Windows 執行檔含有 GPLv3+ 的程式碼，所以整體是 GPLv3+。原始碼：[2026.12.06 版](https://github.com/yt-dlp/yt-dlp/tree/8e2116f51251506f0f041f089695a375b528ed4b) |
+| [yt-dlp](https://github.com/yt-dlp/yt-dlp) | GPL-3.0-or-later | 從 YouTube 下載。yt-dlp 本身的程式碼是 Unlicense；這裡附的 Windows 執行檔含有 GPLv3+ 的程式碼，所以整體是 GPLv3+。原始碼：[2026.12.12 版](https://github.com/yt-dlp/yt-dlp/tree/86991dfea6bcfd83eb25c29579026f60460aed13) |
 | [FFmpeg](https://ffmpeg.org/) | GPL-3.0-or-later | 轉檔與合併；未經修改，取自 [yt-dlp/FFmpeg-Builds](https://github.com/yt-dlp/FFmpeg-Builds/releases/tag/autobuild-2026-10-31-18-18)。原始碼：[這個建置的 FFmpeg commit](https://github.com/FFmpeg/FFmpeg/tree/6d1bfd760916ab52814b950692d1c1635d29f3c7)與[建置腳本](https://github.com/yt-dlp/FFmpeg-Builds/tree/5ece62897c650b863c1ddda7b6964845344aef2d) |
 | [Deno](https://github.com/denoland/deno) | MIT | yt-dlp 需要的 JavaScript 執行環境 |
 | [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) | OFL-1.1 | 字體 |

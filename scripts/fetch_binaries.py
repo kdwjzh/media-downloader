@@ -30,7 +30,7 @@ ALLOWED_HOSTS = {
 }
 
 # Its source and third-party licenses are in packaging/licenses/yt-dlp-*.txt; change them together.
-YTDLP = "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.06"
+YTDLP = "https://github.com/yt-dlp/yt-dlp/releases/download/2026.12.12"
 DENO = "https://github.com/denoland/deno/releases/download/v2.9.8"
 # A month-end build: FFmpeg-Builds deletes its daily builds after about two weeks but has
 # kept every month-end one. Its source is listed in packaging/licenses/FFmpeg-SOURCE.txt;
