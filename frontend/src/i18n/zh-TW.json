@@ -16,14 +16,20 @@
   "format": {
     "label": "格式",
     "mp3": "MP3",
-    "mp4": "MP4"
+    "m4a": "M4A",
+    "mp4": "MP4",
+    "type": "類型",
+    "audio": "音訊",
+    "video": "影片",
+    "audioPick": "格式與音質",
+    "videoPick": "格式與畫質",
+    "option": "{{format}} · {{quality}}"
   },
   "quality": {
-    "audioLabel": "音質",
-    "videoLabel": "畫質",
     "kbps": "{{n}} kbps",
     "upTo": "最高 {{n}}p",
-    "exact": "{{n}}p"
+    "exact": "{{n}}p",
+    "original": "原始音質"
   },
   "size": {
     "approx": "約 {{size}}",
@@ -83,6 +89,7 @@
     "eta": "剩 {{time}}",
     "retrying": "連線中斷，重試中（第 {{n}} 次）",
     "converting": "轉檔中",
+    "processing": "處理中",
     "merging": "合併中",
     "done": "完成",
     "skipped": "檔案已存在，已略過",

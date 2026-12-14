@@ -192,6 +192,7 @@ function DefaultsSection({ settings }: { settings: Settings }) {
           labelledBy={formatId}
           options={[
             { value: 'mp3', label: t('format.mp3') },
+            { value: 'm4a', label: t('format.m4a') },
             { value: 'mp4', label: t('format.mp4') },
           ]}
           value={settings.format}

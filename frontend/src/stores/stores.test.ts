@@ -20,9 +20,10 @@ const api = vi.hoisted(() => ({
 vi.mock('../api', () => api)
 vi.mock('../i18n', () => ({ default: { language: 'zh-TW', changeLanguage: vi.fn() }, systemLanguage: () => 'zh-TW' }))
 
-const { usePreview, lookUp, closePreview, addPreview, choose, editTags, resetPreview, resolve, retryPreview } = await import(
-  './preview'
-)
+const {
+  usePreview, lookUp, closePreview, addPreview, addPlaylist, choose, chooseOption, chooseType, editTags, resetPreview, resolve,
+  retryPreview,
+} = await import('./preview')
 const { useQueue, resetQueue, openFolder, clearFinished } = await import('./queue')
 const { useNotices } = await import('./notices')
 const { useSettings } = await import('./settings')
@@ -44,6 +45,7 @@ const video = (url: string, heights = [360, 720, 1080]): MediaInfo => ({
   options: [
     { format: 'mp3', quality: 128 },
     { format: 'mp3', quality: 320 },
+    { format: 'm4a', quality: 0 },
     ...heights.map((quality) => ({ format: 'mp4' as const, quality })),
   ],
   tags: {},
@@ -184,7 +186,7 @@ test('settingsChanged updates the settings and an untouched preview, not a touch
   expect(usePreview.getState().choice.format).toBe('mp3')
   handle({ type: 'settingsChanged', settings })
   expect(useSettings.getState().settings).toEqual(settings)
-  expect(usePreview.getState().choice).toEqual({ format: 'mp4', mp3Bitrate: 192, mp4Height: 720 })
+  expect(usePreview.getState().choice).toEqual({ format: 'mp4', audio: 'mp3', mp3Bitrate: 192, mp4Height: 720 })
   choose({ format: 'mp3' })
   handle({ type: 'settingsChanged', settings: { ...settings, mp3Bitrate: 128 } })
   expect(usePreview.getState().choice.mp3Bitrate).toBe(192)
@@ -205,14 +207,78 @@ test('a preview starts from what was used last', async () => {
   api.lookup.mockResolvedValue(found(video('https://youtu.be/x')))
   await lookUp('  https://youtu.be/x  ')
   expect(api.lookup).toHaveBeenCalledWith('https://youtu.be/x')
-  expect(usePreview.getState().choice).toEqual({ format: 'mp4', mp3Bitrate: 192, mp4Height: 720 })
+  expect(usePreview.getState().choice).toEqual({ format: 'mp4', audio: 'mp3', mp3Bitrate: 192, mp4Height: 720 })
 })
 
 test('the remembered height is a ceiling; a video without picture is MP3 only', () => {
-  const choice = { format: 'mp4' as const, mp3Bitrate: 320, mp4Height: 1080 }
+  const choice = { format: 'mp4' as const, audio: 'mp3' as const, mp3Bitrate: 320, mp4Height: 1080 }
   expect(resolve(video('u', [240, 480]), choice)).toEqual({ format: 'mp4', quality: 480 })
   expect(resolve(video('u', [1440, 2160]), choice)).toEqual({ format: 'mp4', quality: 1440 })
   expect(resolve(video('u', []), choice)).toEqual({ format: 'mp3', quality: 320 })
+})
+
+// M4A's only quality is 0: nothing may read it as "no quality" (CLAUDE.md, 0027).
+test('M4A resolves to quality 0, also for a video without picture chosen as video', () => {
+  const m4a = { format: 'm4a' as const, audio: 'm4a' as const, mp3Bitrate: 320, mp4Height: 1080 }
+  expect(resolve(video('u'), m4a)).toEqual({ format: 'm4a', quality: 0 })
+  expect(resolve(video('u', []), m4a)).toEqual({ format: 'm4a', quality: 0 })
+  expect(resolve(video('u', []), { ...m4a, format: 'mp4' })).toEqual({ format: 'm4a', quality: 0 })
+})
+
+test('switching to video and back keeps the audio format chosen on this preview', async () => {
+  api.lookup.mockResolvedValue(found(video('u')))
+  await lookUp('u')
+  chooseOption('m4a', 0)
+  chooseType('video')
+  expect(usePreview.getState().choice.format).toBe('mp4')
+  chooseType('audio')
+  expect(usePreview.getState().choice.format).toBe('m4a')
+  chooseOption('mp3', 192)
+  chooseType('video')
+  chooseType('audio')
+  expect(usePreview.getState().choice).toMatchObject({ format: 'mp3', mp3Bitrate: 192 })
+})
+
+test('an M4A default starts the preview as M4A, and video then audio comes back to it', async () => {
+  useSettings.setState({ settings: { ...settings, format: 'm4a' } })
+  api.lookup.mockResolvedValue(found(video('u')))
+  await lookUp('u')
+  expect(usePreview.getState().choice).toMatchObject({ format: 'm4a', audio: 'm4a' })
+  chooseType('video')
+  chooseType('audio')
+  expect(usePreview.getState().choice.format).toBe('m4a')
+})
+
+test.each([
+  ['the add button', async () => void (await addPreview())],
+  ['pasting over it', async () => {
+    void lookUp('https://youtu.be/next')
+    await flush()
+  }],
+])('M4A goes out with quality 0 and edited tags through %s', async (_, go) => {
+  api.lookup.mockResolvedValueOnce(found(video('https://youtu.be/x'))).mockReturnValue(new Promise(() => {}))
+  await lookUp('https://youtu.be/x')
+  chooseOption('m4a', 0)
+  editTags({ title: 'Mine' })
+  await go()
+  expect(api.addToQueue).toHaveBeenCalledWith(['https://youtu.be/x'], 'm4a', 0, { title: 'Mine' })
+})
+
+test('pasting over a preview still looking with M4A chosen sends quality 0', async () => {
+  useSettings.setState({ settings: { ...settings, format: 'm4a' } })
+  api.lookup.mockReturnValue(new Promise(() => {}))
+  void lookUp('https://youtu.be/one')
+  void lookUp('https://youtu.be/two')
+  await flush()
+  expect(api.addToQueue).toHaveBeenCalledWith(['https://youtu.be/one'], 'm4a', 0)
+})
+
+test('a playlist with M4A chosen sends quality 0', async () => {
+  api.lookup.mockResolvedValue(ok({ kind: 'playlist', playlist: { url: 'p', title: 'p', platform: 'youtube', entries: [] } }))
+  await lookUp('p')
+  chooseOption('m4a', 0)
+  expect(await addPlaylist(['https://youtu.be/a'])).toBe(true)
+  expect(api.addToQueue).toHaveBeenCalledWith(['https://youtu.be/a'], 'm4a', 0)
 })
 
 test('a lookup that answers after the preview was closed is thrown away', async () => {

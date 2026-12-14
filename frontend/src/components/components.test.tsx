@@ -61,6 +61,7 @@ const info: MediaInfo = {
     { format: 'mp3', quality: 128, sizeBytes: 3 * MB },
     { format: 'mp3', quality: 192, sizeBytes: 5 * MB },
     { format: 'mp3', quality: 320, sizeBytes: 9 * MB },
+    { format: 'm4a', quality: 0, sizeBytes: 7 * MB },
     { format: 'mp4', quality: 720 },
   ],
   tags: { title: 'A video', artist: 'A channel' },
@@ -104,6 +105,7 @@ test.each<[string, QueueItem, string, number | null | undefined]>([
   ['without percent', item('downloading', { doneBytes: 118 * MB, speedBps: 2.1 * MB }), 'Downloading118 MB2.1 MB/s', null],
   ['retrying', item('retrying', { attempt: 2, percent: 40, doneBytes: 4 * MB }), 'Connection lost, retrying (attempt 2)', 40],
   ['converting', item('converting'), 'Converting', null],
+  ['processing (M4A)', item('converting', { format: 'm4a', quality: 0 }), 'Processing', null],
   ['merging', item('merging', { format: 'mp4' }), 'Merging', null],
   ['done', item('done', { sizeBytes: 9 * MB }), 'Done9.0 MB', undefined],
   ['skipped', item('done', { skipped: true }), 'File already exists, skipped', undefined],
@@ -155,8 +157,39 @@ test('a preview found, with the choice remembered and the real thumbnail', () =>
   expect(text()).toContain('A video')
   expect(text()).toContain('~9.0 MB')
   expect(document.querySelector('img')?.getAttribute('src')).toBe(info.thumb)
-  fireEvent.click(screen.getByLabelText('MP4'))
+  fireEvent.click(screen.getByRole('radio', { name: 'Video' }))
   expect(text()).toContain('Size unknown')
+})
+
+test('the type picks the list: audio is MP3 bitrates then M4A, video the heights this video has', () => {
+  preview({ kind: 'ready', info })
+  const select = () => screen.getByLabelText('Format and quality') as HTMLSelectElement
+  const texts = () => [...select().options].map((o) => o.text)
+  expect(texts()).toEqual(['MP3 · 320 kbps', 'MP3 · 192 kbps', 'MP3 · 128 kbps', 'M4A · Original quality'])
+  fireEvent.change(select(), { target: { value: 'm4a:0' } })
+  expect(text()).toContain('~7.0 MB')
+  expect(screen.getByRole('button', { name: 'Edit tags' })).toBeTruthy()
+  // Square for both audio formats.
+  expect(document.querySelector('.size-24')).not.toBeNull()
+  fireEvent.click(screen.getByRole('radio', { name: 'Video' }))
+  expect(texts()).toEqual(['MP4 · 720p'])
+  expect(screen.queryByRole('button', { name: 'Edit tags' })).toBeNull()
+  fireEvent.click(screen.getByRole('radio', { name: 'Audio' }))
+  expect(select().value).toBe('m4a:0')
+})
+
+test('a video without picture cannot switch to video', () => {
+  preview({ kind: 'ready', info: { ...info, options: info.options.filter((o) => o.format !== 'mp4') } })
+  expect((screen.getByRole('radio', { name: 'Video' }) as HTMLInputElement).disabled).toBe(true)
+})
+
+test.each([
+  ['mp3', 'MP3'],
+  ['m4a', 'M4A'],
+  ['mp4', 'MP4'],
+] as const)('a %s row carries its format tag', (format, tag) => {
+  row(item('queued', { format }))
+  expect(screen.getByText(tag)).toBeTruthy()
 })
 
 test('a preview that failed', async () => {

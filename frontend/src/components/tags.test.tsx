@@ -31,6 +31,7 @@ const video = (id: string, tags: Tags): MediaInfo => ({
   platform: 'youtube',
   options: [
     { format: 'mp3', quality: 320 },
+    { format: 'm4a', quality: 0 },
     { format: 'mp4', quality: 720 },
   ],
   tags,
@@ -106,14 +107,27 @@ test('MP4 has no tag line and sends no tags; back on MP3 the edited ones are sti
   fireEvent.click(editButton())
   type('Title', 'My title')
   await press('Apply tags')
-  fireEvent.click(screen.getByLabelText('MP4'))
+  fireEvent.click(screen.getByLabelText('Video'))
   expect(line()).toBeUndefined()
   expect(screen.queryByRole('button', { name: 'Edit tags' })).toBeNull()
-  fireEvent.click(screen.getByLabelText('MP3'))
+  fireEvent.click(screen.getByLabelText('Audio'))
   expect(line()).toBe('My title — Jay Chou')
-  fireEvent.click(screen.getByLabelText('MP4'))
+  fireEvent.click(screen.getByLabelText('Video'))
   await add()
   expect(py.add_to_queue).toHaveBeenCalledWith([song.url], 'mp4', 720)
+})
+
+test('M4A has the tag line too and sends the edited tags with quality 0', async () => {
+  await show(song)
+  fireEvent.change(screen.getByLabelText('Format and quality'), { target: { value: 'm4a:0' } })
+  fireEvent.click(editButton())
+  type('Title', 'My title')
+  await press('Apply tags')
+  expect(line()).toBe('My title — Jay Chou')
+  await add()
+  expect(py.add_to_queue).toHaveBeenCalledWith([song.url], 'm4a', 0, {
+    title: 'My title', artist: 'Jay Chou', album: 'Yeh Hui-Mei', year: 2003,
+  })
 })
 
 // ---- the dialog

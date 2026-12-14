@@ -2,8 +2,8 @@ import { Check, X } from '@phosphor-icons/react'
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDuration } from '../format'
-import { addPlaylist, choose, closePreview, usePreview } from '../stores/preview'
-import { MP3_BITRATES, MP4_HEIGHTS, type PlaylistInfo } from '../types'
+import { addPlaylist, closePreview, qualityOf, usePreview } from '../stores/preview'
+import { MP4_HEIGHTS, type PlaylistInfo } from '../types'
 import { scrollToRow, useRows } from '../virtual'
 import { Button } from './Button'
 import { FormatSwitch } from './FormatSwitch'
@@ -37,8 +37,6 @@ export function PlaylistPanel({ playlist, onDone }: Props) {
   useEffect(() => {
     if (all.current) all.current.indeterminate = some // only settable from script
   }, [some])
-
-  const isAudio = choice.format === 'mp3'
 
   function toggle(i: number) {
     if (!entries[i]?.available) return
@@ -124,25 +122,8 @@ export function PlaylistPanel({ playlist, onDone }: Props) {
           {t('playlist.selected', { selected: count, total: usable.length })}
         </span>
         <div className="ml-auto flex flex-wrap items-center gap-x-4 gap-y-2">
-          <FormatSwitch inline value={choice.format} onChange={(f) => choose({ format: f })} />
-          <div className="flex items-center gap-2">
-            <label htmlFor={`${id}-quality`} className="text-xs whitespace-nowrap text-text-muted">
-              {t(isAudio ? 'quality.audioLabel' : 'quality.videoLabel')}
-            </label>
-            <select
-              id={`${id}-quality`}
-              className="h-9 cursor-pointer rounded-lg border border-border bg-surface px-2"
-              value={isAudio ? choice.mp3Bitrate : choice.mp4Height}
-              onChange={(e) => choose(isAudio ? { mp3Bitrate: Number(e.target.value) } : { mp4Height: Number(e.target.value) })}
-            >
-              {/* Every height: what each video has is not known without looking each one up. */}
-              {(isAudio ? MP3_BITRATES : MP4_HEIGHTS).map((n) => (
-                <option key={n} value={n}>
-                  {t(isAudio ? 'quality.kbps' : 'quality.upTo', { n })}
-                </option>
-              ))}
-            </select>
-          </div>
+          {/* Every height: what each video has is not known without looking each one up. */}
+          <FormatSwitch inline ceiling format={choice.format} quality={qualityOf(choice.format, choice)} heights={MP4_HEIGHTS} />
         </div>
       </div>
 

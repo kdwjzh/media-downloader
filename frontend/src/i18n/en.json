@@ -16,14 +16,20 @@
   "format": {
     "label": "Format",
     "mp3": "MP3",
-    "mp4": "MP4"
+    "m4a": "M4A",
+    "mp4": "MP4",
+    "type": "Type",
+    "audio": "Audio",
+    "video": "Video",
+    "audioPick": "Format and quality",
+    "videoPick": "Format and quality",
+    "option": "{{format}} · {{quality}}"
   },
   "quality": {
-    "audioLabel": "Audio quality",
-    "videoLabel": "Video quality",
     "kbps": "{{n}} kbps",
     "upTo": "Up to {{n}}p",
-    "exact": "{{n}}p"
+    "exact": "{{n}}p",
+    "original": "Original quality"
   },
   "size": {
     "approx": "~{{size}}",
@@ -83,6 +89,7 @@
     "eta": "{{time}} left",
     "retrying": "Connection lost, retrying (attempt {{n}})",
     "converting": "Converting",
+    "processing": "Processing",
     "merging": "Merging",
     "done": "Done",
     "skipped": "File already exists, skipped",

@@ -48,22 +48,23 @@ The navigation on the left has three screens: Downloads, History and Settings. S
 ### Pasting a URL and the preview
 
 1. Copy the URL of a YouTube video and press Ctrl+V anywhere in the window. You can also paste it into "Video or playlist URL" and choose "Look up" or press Enter.
-2. The preview shows the thumbnail, title, channel and length. Choose the format (MP3 or MP4) and the audio or video quality:
+2. The preview shows the thumbnail, title, channel and length. Choose the type (Audio or Video), then the format and quality from one list:
    - MP3: 128, 192 or 320 kbps. The thumbnail is square, and the file gets the cover embedded.
+   - M4A: the video's own audio, kept as it is instead of being converted, so it has one quality only ("Original quality"). It is usually smaller than a 320 kbps MP3. Like an MP3, it gets the cover embedded and the song tags. If a video has no audio in that format, it is converted to M4A and the size shows "Size unknown".
    - MP4: only the qualities this video actually has. Above 1080p, and for some ultra-wide videos at 1080p, the video is VP9, which some players can't play.
    - The estimated size is shown below; "Size unknown" when there is no estimate.
 3. Choose "Add to queue".
 
-Format and quality remember what you used last. If you paste another URL while a preview hasn't been added yet: one already looked up is added with the format chosen at that moment, one still being looked up is added too and starts when found, and one that failed is simply replaced.
+Format and quality remember what you used last. Switching to Video and back to Audio keeps the audio format you chose for that video. If you paste another URL while a preview hasn't been added yet: one already looked up is added with the format chosen at that moment, one still being looked up is added too and starts when found, and one that failed is simply replaced.
 
-### MP3 tags
+### Song tags (MP3 and M4A)
 
-An MP3 gets the song's title and artist as tags, plus album and year when they are known. Music players show these instead of the file name.
+An MP3 or M4A gets the song's title and artist as tags, plus album and year when they are known. Music players show these instead of the file name.
 
 - When YouTube provides the song's data (mostly official audio), the app uses it, including album and year. Otherwise it works out the title and artist from the video title, and uses the channel name when no artist can be found.
 - The preview shows the title and artist the file will get. To change them, choose "Edit tags", make your changes and choose "Apply tags", then add it to the queue. "Use suggested tags" fills in the values the app worked out.
 - To write no tags, choose "Clear fields", then "Apply tags". The cover stays.
-- Only MP3 files get tags; MP4 files don't. Playlist items are tagged automatically and can't be edited one by one.
+- Only MP3 and M4A files get tags; MP4 files don't. Playlist items are tagged automatically and can't be edited one by one.
 - File names are still the video title.
 
 ### Playlists
@@ -71,14 +72,14 @@ An MP3 gets the song's title and artist as tags, plus album and year when they a
 Paste the URL of a playlist or of a channel's videos page to get a list to tick:
 
 - Everything is ticked at first; use "Select all" or tick rows one by one. Private or deleted videos show "Unavailable" and can't be ticked.
-- The whole selection uses one format and quality. For MP4 the quality is an upper limit (e.g. "Up to 1080p"): each video gets the highest quality it has, up to that limit.
+- The whole selection uses one type, format and quality. For MP4 the quality is an upper limit (e.g. "MP4 · Up to 1080p"): each video gets the highest quality it has, up to that limit.
 - Choose "Add N to queue". "Cancel" or ✕ goes back to the main screen without touching the queue.
 - Keyboard only: Tab into the list, arrow keys to move, Space to tick.
 - Long lists take a while to look up (over ten seconds for thousands of videos); the wait shows how many seconds have passed.
 
 ### Queue
 
-- Each item has its own progress and current stage (waiting, downloading, converting, merging). Change the number of simultaneous downloads in Settings.
+- Each item has its own progress and current stage (waiting, downloading, converting for MP3, processing for M4A, merging for MP4). Change the number of simultaneous downloads in Settings.
 - Items in progress or waiting can be cancelled; cancelled ones can be added again; ones that failed because of the network or an unknown error can be retried.
 - "Cancel all" asks first. Cancelled items have to be added again one by one.
 - A finished item can "Open folder", which selects the file in File Explorer.
@@ -90,7 +91,7 @@ Paste the URL of a playlist or of a channel's videos page to get a list to tick:
 
 Every finished download is listed here, newest first:
 
-- "Download again" adds it to the queue with the same format, quality and MP3 tags.
+- "Download again" adds it to the queue with the same format, quality and song tags.
 - "Open folder" selects the file in File Explorer; if the file is gone, its original folder opens instead.
 - The trash icon deletes that entry; "Clear history" asks first. Both delete only entries, never files.
 
@@ -101,7 +102,7 @@ Changes apply at once; there is no Save button.
 - Download folder: choose "Change…". Unfinished items already in the queue still go to the old folder.
 - Simultaneous downloads: 1 to 5, 3 by default.
 - If the file already exists: skip, overwrite (the old file is replaced and can't be recovered) or rename automatically.
-- Default format: MP3 quality and MP4 quality, the same values the preview remembers.
+- Default format: MP3, M4A or MP4, plus MP3 quality and MP4 quality, the same values the preview remembers.
 - Language: match system, Traditional Chinese, English.
 - Updates: see [Updating](#updating).
 - About: version, licenses, third-party components, "Source code" and "Open log folder".

@@ -24,7 +24,7 @@ export function Segmented<T extends string | number>({ labelledBy, options, valu
             disabled={o.disabled}
             onChange={() => onChange(o.value)}
           />
-          <span className="flex h-7.5 min-w-12 items-center justify-center rounded-md px-3 tabular-nums transition-colors duration-150 peer-checked:bg-accent peer-checked:text-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-not-checked:peer-enabled:hover:bg-accent-soft">
+          <span className="flex h-7.5 min-w-12 items-center justify-center rounded-md px-2 tabular-nums transition-colors duration-150 peer-checked:bg-accent peer-checked:text-on-accent peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-not-checked:peer-enabled:hover:bg-accent-soft">
             {o.label}
           </span>
         </label>

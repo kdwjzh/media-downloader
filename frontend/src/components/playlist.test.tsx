@@ -192,15 +192,24 @@ test('adding sends the ticked URLs in the list order with the MP3 choice', async
 
 test('MP4 lists every height as a ceiling and sends the ceiling', async () => {
   show()
-  fireEvent.click(screen.getByRole('radio', { name: 'MP4' }))
-  const select = screen.getByLabelText('Video quality') as HTMLSelectElement
+  fireEvent.click(screen.getByRole('radio', { name: 'Video' }))
+  const select = screen.getByLabelText('Format and quality') as HTMLSelectElement
   expect([...select.options].map((o) => o.text)).toEqual([
-    'Up to 2160p', 'Up to 1440p', 'Up to 1080p', 'Up to 720p', 'Up to 480p', 'Up to 360p', 'Up to 240p', 'Up to 144p',
+    'MP4 · Up to 2160p', 'MP4 · Up to 1440p', 'MP4 · Up to 1080p', 'MP4 · Up to 720p', 'MP4 · Up to 480p',
+    'MP4 · Up to 360p', 'MP4 · Up to 240p', 'MP4 · Up to 144p',
   ])
-  fireEvent.change(select, { target: { value: '720' } })
+  fireEvent.change(select, { target: { value: 'mp4:720' } })
   await act(async () => fireEvent.click(addButton()))
   await settle()
   expect(py.add_to_queue).toHaveBeenCalledWith(expect.any(Array), 'mp4', 720)
+})
+
+test('M4A sends quality 0', async () => {
+  show()
+  fireEvent.change(screen.getByLabelText('Format and quality'), { target: { value: 'm4a:0' } })
+  await act(async () => fireEvent.click(addButton()))
+  await settle()
+  expect(py.add_to_queue).toHaveBeenCalledWith(expect.any(Array), 'm4a', 0)
 })
 
 test('a second click while adding sends nothing more', async () => {

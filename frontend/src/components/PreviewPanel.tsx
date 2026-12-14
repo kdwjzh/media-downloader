@@ -3,8 +3,8 @@ import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatBytes, formatDuration } from '../format'
 import { openLog } from '../stores/queue'
-import { addPreview, choose, closePreview, editTags, heightsOf, resolve, retryPreview, usePreview } from '../stores/preview'
-import { MP3_BITRATES, type MediaInfo, RETRYABLE, type Tags } from '../types'
+import { addPreview, closePreview, editTags, heightsOf, resolve, retryPreview, usePreview } from '../stores/preview'
+import { type MediaInfo, RETRYABLE, type Tags } from '../types'
 import { Button } from './Button'
 import { FormatSwitch } from './FormatSwitch'
 import { useRowTitle } from './rowTitle'
@@ -38,7 +38,7 @@ interface Props {
   onDone: () => void
 }
 
-/** "Title — artist" as the MP3 will get them, and the way to change them. */
+/** "Title — artist" as the MP3 or M4A will get them, and the way to change them. */
 function TagLine({ info, tags, onEdit }: { info: MediaInfo; tags?: Tags; onEdit: () => void }) {
   const { t } = useTranslation()
   const id = useId()
@@ -71,12 +71,11 @@ function TagLine({ info, tags, onEdit }: { info: MediaInfo; tags?: Tags; onEdit:
 
 function Ready({ info, tags, onDone }: Props & { info: MediaInfo; tags?: Tags }) {
   const { t } = useTranslation()
-  const id = useId()
   const [editing, setEditing] = useState(false)
   const choice = usePreview((s) => s.choice)
   const heights = heightsOf(info)
   const { format, quality } = resolve(info, choice)
-  const isAudio = format === 'mp3'
+  const isAudio = format !== 'mp4'
   const size = info.options.find((o) => o.format === format && o.quality === quality)?.sizeBytes
 
   return (
@@ -90,30 +89,14 @@ function Ready({ info, tags, onDone }: Props & { info: MediaInfo; tags?: Tags })
           {info.channel && <span className="truncate">{info.channel}</span>}
           <span>{formatDuration(info.durationSec)}</span>
         </p>
-        <div className="mt-auto flex items-end gap-3">
-          <FormatSwitch value={format} onChange={(f) => choose({ format: f })} noVideo={heights.length === 0} />
-          <div className="flex flex-col gap-1">
-            <label htmlFor={`${id}-quality`} className="text-xs text-text-muted">
-              {t(isAudio ? 'quality.audioLabel' : 'quality.videoLabel')}
-            </label>
-            <select
-              id={`${id}-quality`}
-              className="h-9 cursor-pointer rounded-lg border border-border bg-surface px-2"
-              value={quality}
-              onChange={(e) => choose(isAudio ? { mp3Bitrate: Number(e.target.value) } : { mp4Height: Number(e.target.value) })}
-            >
-              {(isAudio ? MP3_BITRATES : heights).map((n) => (
-                <option key={n} value={n}>
-                  {t(isAudio ? 'quality.kbps' : 'quality.exact', { n })}
-                </option>
-              ))}
-            </select>
-          </div>
-          <Button variant="primary" className="ml-auto" autoFocus onClick={() => void addPreview().then((added) => added && onDone())}>
+        {/* Gaps of 8 and the button's 16 padding: the English video row fits 707 wide (1.2e E6). */}
+        <div className="mt-auto flex items-end gap-2">
+          <FormatSwitch format={format} quality={quality} heights={heights} noVideo={heights.length === 0} />
+          <Button variant="primary" className="ml-auto px-4!" autoFocus onClick={() => void addPreview().then((added) => added && onDone())}>
             {t('action.addToQueue')}
           </Button>
         </div>
-        {/* Fixed-height line: the tags (MP3) or the 4K note (MP4) appear here without resizing the panel. */}
+        {/* Fixed-height line: the tags (MP3, M4A) or the 4K note (MP4) appear here without resizing the panel. */}
         <div className="mt-1 flex h-4 gap-3 text-xs text-text-muted tabular-nums">
           <span className="shrink-0 whitespace-nowrap">{size === undefined ? t('size.unknown') : t('size.approx', { size: formatBytes(size) })}</span>
           {isAudio && <TagLine info={info} tags={tags} onEdit={() => setEditing(true)} />}
@@ -144,7 +127,7 @@ export function PreviewPanel({ onDone }: Props) {
     <section
       aria-label={t('preview.title')}
       aria-busy={preview.kind === 'loading'}
-      className={`relative flex h-43 shrink-0 gap-4 rounded-[10px] p-4 ${isError ? 'bg-danger-soft' : 'bg-surface'}`}
+      className={`relative flex h-43 shrink-0 gap-3 rounded-[10px] p-4 ${isError ? 'bg-danger-soft' : 'bg-surface'}`}
     >
       {preview.kind === 'loading' && (
         <>

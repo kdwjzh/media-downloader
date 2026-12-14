@@ -43,6 +43,8 @@ function barPercent(item: QueueItem): number | undefined {
 function statusLabel(item: QueueItem, t: TFunction): string {
   if (isStarting(item)) return t('status.starting')
   if (item.status === 'downloading' && item.percent === undefined) return t('status.downloadingNoPercent')
+  // M4A is not converted, only tagged and given its cover (1.2c A7).
+  if (item.status === 'converting' && item.format === 'm4a') return t('status.processing')
   return t(`status.${item.status}`, { percent: item.percent, n: item.attempt })
 }
 

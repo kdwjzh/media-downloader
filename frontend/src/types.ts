@@ -62,7 +62,17 @@ export interface MediaInfo {
   tags: Tags
 }
 
-/** A video found: `tags` are the person's own for the MP3, `{}` for none. Left out: the
+/** What the preview and the playlist have chosen. `audio` is the audio format to go back
+ *  to after switching to video and back (1.2e E8). */
+export interface Choice {
+  format: Format
+  audio: 'mp3' | 'm4a'
+  mp3Bitrate: number
+  /** A ceiling: the video gets its best height at or under it. */
+  mp4Height: number
+}
+
+/** A video found: `tags` are the person's own for the MP3 or M4A, `{}` for none. Left out: the
  *  suggested ones. Kept in here so they go away with the video they belong to. */
 export interface ReadyPreview {
   kind: 'ready'
@@ -79,7 +89,7 @@ export type Preview =
       kind: 'error'
       url: string
       code: ErrorCode
-      back?: { preview: ReadyPreview; choice: { format: Format; mp3Bitrate: number; mp4Height: number }; touched: boolean }
+      back?: { preview: ReadyPreview; choice: Choice; touched: boolean }
     }
   // Shown as the tick list in place of the preview and the queue (pages/playlist.md).
   | { kind: 'playlist'; playlist: PlaylistInfo }

@@ -4,16 +4,9 @@
 
 import { create } from 'zustand'
 import * as api from '../api'
-import type { Format, MediaInfo, Preview, ReadyPreview, Settings, Tags } from '../types'
+import { type Choice, type Format, M4A_QUALITY, type MediaInfo, type Preview, type ReadyPreview, type Settings, type Tags } from '../types'
 import { announce } from './notices'
 import { useSettings } from './settings'
-
-export interface Choice {
-  format: Format
-  mp3Bitrate: number
-  /** A ceiling: the video gets its best height at or under it. */
-  mp4Height: number
-}
 
 interface PreviewState {
   preview: Preview | null
@@ -23,12 +16,14 @@ interface PreviewState {
 }
 
 // Contract Q7, until getSettings() answers.
-const DEFAULT_CHOICE: Choice = { format: 'mp3', mp3Bitrate: 320, mp4Height: 1080 }
+const DEFAULT_CHOICE: Choice = { format: 'mp3', audio: 'mp3', mp3Bitrate: 320, mp4Height: 1080 }
 
 export const usePreview = create<PreviewState>(() => ({ preview: null, choice: DEFAULT_CHOICE, touched: false }))
 
 function remembered(settings = useSettings.getState().settings): Choice {
-  return settings ? { format: settings.format, mp3Bitrate: settings.mp3Bitrate, mp4Height: settings.mp4Height } : DEFAULT_CHOICE
+  if (!settings) return DEFAULT_CHOICE
+  const { format, mp3Bitrate, mp4Height } = settings
+  return { format, audio: format === 'm4a' ? 'm4a' : 'mp3', mp3Bitrate, mp4Height }
 }
 
 // Every lookup gets a number; a reply whose number is no longer current is thrown away.
@@ -39,7 +34,7 @@ export function resetPreview(): void {
   usePreview.setState({ preview: null, choice: DEFAULT_CHOICE, touched: false })
 }
 
-/** Heights this video has, best first. Empty: no picture at all, MP3 only. */
+/** Heights this video has, best first. Empty: no picture at all, audio only. */
 export function heightsOf(info: MediaInfo): number[] {
   return info.options.filter((o) => o.format === 'mp4').map((o) => o.quality).sort((a, b) => b - a)
 }
@@ -47,17 +42,24 @@ export function heightsOf(info: MediaInfo): number[] {
 /** What "Add to queue" would send for this video with this choice. */
 export function resolve(info: MediaInfo, choice: Choice): { format: Format; quality: number } {
   const heights = heightsOf(info)
-  if (choice.format === 'mp3' || heights.length === 0) return { format: 'mp3', quality: choice.mp3Bitrate }
-  return { format: 'mp4', quality: heights.find((h) => h <= choice.mp4Height) ?? heights.at(-1)! }
+  if (choice.format === 'mp4' && heights.length > 0)
+    return { format: 'mp4', quality: heights.find((h) => h <= choice.mp4Height) ?? heights.at(-1)! }
+  const format = choice.format === 'mp4' ? choice.audio : choice.format
+  return { format, quality: qualityOf(format, choice) }
+}
+
+/** The quality the choice holds for a format; for MP4 the ceiling. M4A's is 0, never "none". */
+export function qualityOf(format: Format, choice: Choice): number {
+  return format === 'mp3' ? choice.mp3Bitrate : format === 'm4a' ? M4A_QUALITY : choice.mp4Height
 }
 
 type AddArgs = Parameters<typeof api.addToQueue>
 
-/** The whole add for a found video. Only an MP3 gets tags, and only edited ones are sent:
+/** The whole add for a found video. Only MP3 and M4A get tags, and only edited ones are sent:
  *  without them the backend works out the same ones it suggested. */
 function addArgs({ info, tags }: ReadyPreview, choice: Choice): AddArgs {
   const { format, quality } = resolve(info, choice)
-  return format === 'mp3' && tags ? [[info.url], format, quality, tags] : [[info.url], format, quality]
+  return format !== 'mp4' && tags ? [[info.url], format, quality, tags] : [[info.url], format, quality]
 }
 
 /** Looks a URL up. Whatever the old preview was, it is dealt with first (decisions/0006). */
@@ -68,8 +70,7 @@ export async function lookUp(text: string): Promise<void> {
   if (preview?.kind === 'ready') void addAuto(...addArgs(preview, choice))
   if (preview?.kind === 'loading') {
     // Its options are unknown yet: the remembered height is a valid ceiling for any video.
-    const format = choice.format
-    void addAuto([preview.url], format, format === 'mp3' ? choice.mp3Bitrate : choice.mp4Height)
+    void addAuto([preview.url], choice.format, qualityOf(choice.format, choice))
   }
   const mine = ++current
   usePreview.setState({ preview: { kind: 'loading', url, started: Date.now() }, choice: remembered(), touched: false })
@@ -113,7 +114,7 @@ export async function addPreview(): Promise<boolean> {
 export async function addPlaylist(urls: string[]): Promise<boolean> {
   const { preview, choice } = usePreview.getState()
   if (preview?.kind !== 'playlist' || urls.length === 0) return false
-  const quality = choice.format === 'mp3' ? choice.mp3Bitrate : choice.mp4Height
+  const quality = qualityOf(choice.format, choice)
   const mine = ++current
   const reply = await api.addToQueue(urls, choice.format, quality)
   if (mine !== current) return false
@@ -145,6 +146,18 @@ export function closePreview(): void {
 
 export function choose(change: Partial<Choice>): void {
   usePreview.setState((s) => ({ choice: { ...s.choice, ...change }, touched: true }))
+}
+
+/** The type switch: video is MP4; audio goes back to the audio format last chosen here. */
+export function chooseType(type: 'audio' | 'video'): void {
+  choose({ format: type === 'video' ? 'mp4' : usePreview.getState().choice.audio })
+}
+
+/** One entry of the format-and-quality list. */
+export function chooseOption(format: Format, quality: number): void {
+  if (format === 'mp4') choose({ format, mp4Height: quality })
+  else if (format === 'mp3') choose({ format, audio: format, mp3Bitrate: quality })
+  else choose({ format, audio: format })
 }
 
 /** What the tags dialog applied. The same as suggested counts as not edited. */

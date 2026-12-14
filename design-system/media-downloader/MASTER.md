@@ -17,7 +17,7 @@
 |---|---|---|---|
 | `--color-bg` | 淡紫白 | `#F7F4F8` | 視窗背景、導覽列 |
 | `--color-surface` | 白 | `#FFFFFF` | 佇列項目、預覽、輸入框、設定區塊 |
-| `--color-text` | 墨紫 | `#231A24` | 主要文字；MP4 標籤底色 |
+| `--color-text` | 墨紫 | `#231A24` | 主要文字；MP4 標籤底色；M4A 標籤的字 |
 | `--color-text-muted` | 灰紫 | `#655A68` | 次要文字、提示文字、圖示 |
 | `--color-accent` | 梅紫 | `#6B2D5C` | 主按鈕、進度條、連結、焦點框、勾選框 |
 | `--color-accent-hover` | 深梅紫 | `#57234B` | 主按鈕滑過 |
@@ -27,7 +27,7 @@
 | `--color-success` | 松綠 | `#1F6B45` | 「完成」的圖示與文字 |
 | `--color-danger` | 磚紅 | `#B3261E` | 失敗、錯誤訊息、破壞性按鈕 |
 | `--color-danger-soft` | 淡磚紅 | `#FBEAE8` | 錯誤訊息區塊的底色 |
-| `--color-border` | 邊框紫灰 | `#877A8A` | 輸入框、下拉選單、勾選框、次要按鈕的邊框 |
+| `--color-border` | 邊框紫灰 | `#877A8A` | 輸入框、下拉選單、勾選框、次要按鈕的邊框；M4A 標籤的框 |
 | `--color-divider` | 分隔線 | `#E5DEE7` | 列與列之間的線、進度條的軌道、骨架佔位 |
 
 ### 對比（WCAG 公式計算）
@@ -57,6 +57,7 @@
 | 磚紅／淡磚紅 | 5.61 | 4.5 |
 | 邊框紫灰／白 | 4.05 | 3 |
 | 邊框紫灰／淡紫白 | 3.72 | 3 |
+| 邊框紫灰／淡梅紫（M4A 標籤的框，列滑過時） | 3.33 | 3 |
 | 墨紫／淡磚紅（預覽失敗的下一步） | 14.49 | 4.5 |
 | 灰紫／淡磚紅（預覽失敗的網址） | 5.61 | 4.5 |
 | 磚紅／淡梅紫（久未使用提醒的失敗那句） | 5.37 | 4.5 |
@@ -71,7 +72,7 @@
 
 | 角色 | 字體 | 用在哪裡 |
 |---|---|---|
-| 標題字 | Bricolage Grotesque（可變字體），中文退到 Noto Sans TC | 頁面標題、格式標籤（MP3／MP4）、主按鈕 |
+| 標題字 | Bricolage Grotesque（可變字體），中文退到 Noto Sans TC | 頁面標題、格式標籤（MP3／M4A／MP4）、主按鈕 |
 | 內文字 | Noto Sans TC（可變字體） | 其他所有文字 |
 
 - 兩個字體都**隨 App 附帶**（npm 套件 `@fontsource-variable/bricolage-grotesque`、`@fontsource-variable/noto-sans-tc`，授權皆為 OFL 1.1），不從網路載入。關於頁與 README 要列出。
@@ -109,14 +110,15 @@
 
 ### 縮圖（這個設計的特色）
 
-- **MP3 的縮圖裁成正方形**（52 x 52，取中央），**MP4 維持 16:9**（92 x 52）。形狀就代表格式。
+- **MP3 與 M4A（音訊）的縮圖裁成正方形**（52 x 52，取中央），**MP4 維持 16:9**（92 x 52）。形狀就代表音訊或影片。
 - 縮圖欄固定寬 92，正方形靠左，所以標題的左緣永遠對齊。
 - 一律設定寬高，載入前顯示分隔線色的佔位。`alt` 留空（旁邊有標題），載入失敗時維持佔位。
 - 預覽區塊的縮圖放大一級：正方形 96 x 96，16:9 為 160 x 90。切換格式時形狀跟著變。
 
 ### 格式標籤
 
-- MP3：芥末黃底、墨紫字。MP4：墨紫底、白字。12px、字重 600、內距 2 x 8、圓角 4。
+- MP3：芥末黃底、墨紫字。M4A：白底、墨紫字、1px 邊框紫灰的內框（畫在裡面，不改變大小）。MP4：墨紫底、白字。12px、字重 600、內距 2 x 8、圓角 4。
+- M4A 不用梅紫底：梅紫跟 MP4 的墨紫只差 1.73，兩個深色塊分不開；也不用淡梅紫底：跟列滑過的底色一樣（1.2e E1）。
 - 標籤一定有文字，不靠顏色分辨。
 
 ### 按鈕
@@ -137,14 +139,14 @@
 ### 焦點
 
 - 所有可操作元件在鍵盤操作時顯示 2px 梅紫外框，外推 2px（`focus-visible`）。不移除外框。
-- Tab 順序等於視覺順序：導覽列 → 網址輸入框 → 預覽 → 佇列。例外：預覽右上角的 ✕ 排在最後，在「加入佇列」和「編輯標籤」（只有 MP3 有）後面。查到後焦點本來就在「加入佇列」，往後按就到 ✕，不用先倒回去（2026-11-18，4f 決定；2026-12-08，1.1d 加上「編輯標籤」）。
+- Tab 順序等於視覺順序：導覽列 → 網址輸入框 → 預覽 → 佇列。例外：預覽右上角的 ✕ 排在最後，在「加入佇列」和「編輯標籤」（MP3 與 M4A 有）後面。查到後焦點本來就在「加入佇列」，往後按就到 ✕，不用先倒回去（2026-11-18，4f 決定；2026-12-08，1.1d 加上「編輯標籤」）。
 - 固定的按鈕列不可遮住有焦點的列（清單加 `scroll-padding-bottom`）。
 
 ### 輸入框與選單
 
 - 高 36、白底、邊框紫灰、圓角 8。每個欄位都有看得見的 `<label>`。
 - 提示文字用灰紫色，只放範例，不取代標籤。
-- 格式切換（MP3｜MP4）與同時下載數是並排的單選按鈕（`role="radiogroup"`），選中的用梅紫底白字。
+- 類型（音訊｜影片）、設定頁的格式（MP3｜M4A｜MP4）與同時下載數是並排的單選按鈕（`role="radiogroup"`），選中的用梅紫底白字。每個選項左右內距 8、最小寬 48（1.2e E6：英文最小視窗的預覽要放得下）。
 
 ### 進度條
 
@@ -239,7 +241,7 @@
 | 刪掉全部歷史紀錄 | 清空紀錄 | Clear history | 全部刪除 |
 | 在檔案總管顯示成品 | 開啟資料夾 | Open folder | 顯示、瀏覽 |
 | 查網址的資訊 | 查詢 | Look up | 搜尋、解析 |
-| 改 MP3 的標籤 | 編輯標籤 | Edit tags | 修改、變更 |
+| 改 MP3 或 M4A 的標籤 | 編輯標籤 | Edit tags | 修改、變更 |
 | 用對話框裡的標籤 | 套用標籤 | Apply tags | 儲存、確定 |
 
 「取消」在確認視窗和播放列表勾選畫面也代表「放棄這個動作」，這是一般慣例，不算衝突。
@@ -254,13 +256,19 @@
 | `nav.updateAvailable` | 有新版 | Update available |
 | `nav.unfinished` | ，{{count, number}} 個還沒完成 | , {{count, number}} not finished |
 | `format.mp3` | MP3 | MP3 |
+| `format.m4a` | M4A | M4A |
 | `format.mp4` | MP4 | MP4 |
 | `format.label` | 格式 | Format |
-| `quality.audioLabel` | 音質 | Audio quality |
-| `quality.videoLabel` | 畫質 | Video quality |
+| `format.type` | 類型 | Type |
+| `format.audio` | 音訊 | Audio |
+| `format.video` | 影片 | Video |
+| `format.audioPick` | 格式與音質 | Format and quality |
+| `format.videoPick` | 格式與畫質 | Format and quality |
+| `format.option` | {{format}} · {{quality}} | {{format}} · {{quality}} |
 | `quality.kbps` | {{n}} kbps | {{n}} kbps |
 | `quality.upTo` | 最高 {{n}}p | Up to {{n}}p |
 | `quality.exact` | {{n}}p | {{n}}p |
+| `quality.original` | 原始音質 | Original quality |
 | `size.approx` | 約 {{size}} | ~{{size}} |
 | `size.unknown` | 大小未知 | Size unknown |
 | `action.addToQueue` | 加入佇列 | Add to queue |

@@ -14,6 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
+- M4A, the video's own audio without converting it: choose Audio, then "M4A · Original quality" in the preview, for a playlist or as the default format in Settings. It gets the cover and the song tags like an MP3, and the tags can be changed with Edit tags. The preview now picks the type (Audio or Video) first, then format and quality from one list.
 - When the automatic yt-dlp update at start fails, Settings now says so under yt-dlp, with the time and what to do, and a dot appears on Settings in the navigation. It goes away once yt-dlp updates, automatically or with Retry.
 - After a week or more without using the app, a strip at the top of the Downloads screen shows the yt-dlp update running at start and how it ended, so you know when it's safe to start downloading. Once yt-dlp is up to date, the strip goes away by itself.
 
