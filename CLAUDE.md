@@ -27,7 +27,7 @@ When `docs/` disagrees with this file, this file wins; bring `docs/` in line. As
 - A format converter.
 - A help window with picture tutorials, or a menu bar (docs / about / check for updates live on the settings screen).
 - Testing or supporting platforms other than YouTube in the first version.
-- Not in the first version: original audio formats (m4a / opus), dark mode, searching the history, Windows notifications, subtitles, trimming to a time range, signing in with browser cookies.
+- Not in the first version: original audio formats (m4a / opus), dark mode, searching the history, Windows notifications, subtitles, trimming to a time range, signing in with browser cookies. (1.2 added M4A and dark mode; Opus is not planned, see `0027`.)
 - No silent background updates of the app; a new version is only announced inside the app.
 - No "download a zip and run a .bat" release.
 
@@ -69,7 +69,7 @@ The full spec and the table of the old version's bugs are in `docs/功能規格.
 - Video preview (thumbnail, title, length, channel); music files can embed the cover.
 - Remember the last format, quality and folder.
 - History: download again, open the containing folder, delete one entry, clear.
-- Settings: download folder, default format and quality, simultaneous downloads, what to do with duplicate files, UI language, check for updates, about.
+- Settings: download folder, default format and quality, simultaneous downloads, what to do with duplicate files, UI language, check for updates, about (1.2 adds the theme).
 - Duplicate files: skip / overwrite / rename automatically.
 - Error messages are grouped by cause and say what to do next (private video, age restriction, members only, region restriction, network lost).
 - yt-dlp can be updated on its own; a new app version is announced inside the UI, not in a pop-up.
@@ -81,6 +81,13 @@ Screens: main (paste a URL + queue), empty state, playlist selection, history, s
 Added in 1.1 (plan and decisions in `docs/1.1-計畫.md`):
 
 - MP3 tags: title and artist are written automatically, plus album and year when YouTube has the song's data; the preview shows them and they can be edited, or left out, before adding to the queue. MP3 only; playlist items get them automatically; download again from the history uses the same tags.
+
+Added in 1.2 (plan and decisions in `docs/1.2-計畫.md`):
+
+- M4A: the video's own AAC audio, not re-encoded, with one quality (original); it gets tags and a cover like an MP3 (`0027`).
+- Dark mode: Settings → Interface → Theme, follow the system (default) / light / dark; the title bar follows the app's theme (`0028`).
+- A failed automatic yt-dlp update is shown on the settings screen with its time and what to do, plus a dot on the navigation and a Retry button (`0026`).
+- After a week or more without opening the app, a reminder at the top of the Downloads screen; when the automatic update failed it leads to Retry in Settings (`0026`).
 
 Done means: every old-version problem in section 2 of `docs/功能規格.md` (U1–U4, C1–C11) checked one by one.
 
@@ -107,6 +114,7 @@ backend/app/
     thumbnails.py releases.py shell.py   history thumbnails, latest release, opening things with Windows
     app_installer.py   download, check and start the installer of a new app version
     webview2.py        ask WebView2's loader whether it can start, before the window opens
+    window_theme.py    read the system theme and set the title bar's colors (DWM)
   composition.py     wires all the services together (real engine, files, Windows)
 backend/tests/
 frontend/src/
