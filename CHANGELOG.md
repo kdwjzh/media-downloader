@@ -12,12 +12,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-15
+
 ### Added
 
 - Dark mode: Settings > Interface > Theme has Match system (the default), Light and Dark. The window title bar changes with it, and with Match system the app follows Windows' app mode as soon as it changes.
 - M4A, the video's own audio without converting it: choose Audio, then "M4A · Original quality" in the preview, for a playlist or as the default format in Settings. It gets the cover and the song tags like an MP3, and the tags can be changed with Edit tags. The preview now picks the type (Audio or Video) first, then format and quality from one list.
 - When the automatic yt-dlp update at start fails, Settings now says so under yt-dlp, with the time and what to do, and a dot appears on Settings in the navigation. It goes away once yt-dlp updates, automatically or with Retry.
 - After a week or more without using the app, a strip at the top of the Downloads screen shows the yt-dlp update running at start and how it ended, so you know when it's safe to start downloading. Once yt-dlp is up to date, the strip goes away by itself.
+
+### Changed
+
+- The installer now includes yt-dlp 2026.12.12. An installed app already updates yt-dlp by itself.
 
 ### Fixed
 
@@ -99,7 +105,8 @@ The first public version of Media Downloader, a Windows app that downloads music
 - The app's own network requests verify certificates with Windows, like a browser.
 - The log masks your user folder in paths.
 
-[Unreleased]: https://github.com/kdwjzh/media-downloader/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/kdwjzh/media-downloader/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/kdwjzh/media-downloader/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/kdwjzh/media-downloader/compare/v1.0.2...v1.1.0
 [1.0.2]: https://github.com/kdwjzh/media-downloader/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/kdwjzh/media-downloader/compare/v1.0.0...v1.0.1

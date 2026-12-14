@@ -8,13 +8,13 @@ Published on GitHub: yes.
 
 # Media Downloader
 
-A Windows desktop app for downloading music (MP3) and video (MP4) from YouTube. Paste many URLs or a whole playlist, and the download queue handles them one after another.
+A Windows desktop app for downloading music (MP3 or M4A) and video (MP4) from YouTube. Paste many URLs or a whole playlist, and the download queue handles them one after another.
 
 - Queue: many downloads at once, each with its own progress; cancel, retry, add again.
 - Playlists and channels: list every video and tick the ones you want.
-- MP3 at 128 / 192 / 320 kbps with the cover embedded; MP4 in the qualities the video actually has.
-- MP3 files get title and artist tags automatically, plus album and year when available; you can edit them before downloading.
-- History of finished downloads; interface in English and Traditional Chinese.
+- MP3 at 128 / 192 / 320 kbps or M4A (the video's own audio, not converted), both with the cover embedded; MP4 in the qualities the video actually has.
+- MP3 and M4A files get title and artist tags automatically, plus album and year when available; you can edit them before downloading.
+- History of finished downloads; interface in English and Traditional Chinese, light or dark.
 
 ## Requirements
 
@@ -112,6 +112,8 @@ Changes apply at once; there is no Save button.
 
 - **Media Downloader**: when a new version is out, a dot appears next to "Settings" in the navigation. In Settings choose "Update now": the app downloads the new installer, checks its SHA-256, closes, installs it and opens again. Your settings and history are kept. If downloads are still running, it asks first. Nothing is downloaded until you choose it.
 - **yt-dlp** (what actually downloads from YouTube) updates itself in the background when the app starts, at most once a day. You can also choose "Check for updates" next to yt-dlp in Settings (it can take about 20 seconds). When downloads start failing after YouTube changes something, this is usually the fix.
+  - If the automatic update fails, Settings says so under yt-dlp, with the time and what to do, and a dot appears next to "Settings" in the navigation. Choose "Retry"; the notice goes away once yt-dlp updates.
+  - After a week or more without using the app, a strip at the top of the Downloads screen shows this update and how it ended, so you know when it's safe to start downloading. When it fails, "Go to Settings" takes you to "Retry".
 
 ## Uninstalling
 
@@ -151,7 +153,7 @@ The log files don't record video titles, and your user folder is masked in paths
 
 **A 4K video won't play.** Above 1080p, and for some ultra-wide videos at 1080p, YouTube's video is VP9, which some players can't play. Try a player such as VLC, or choose a lower quality.
 
-**The tags of an MP3 are wrong.** Video titles have no fixed format, so the title and artist the app works out are sometimes wrong (for example, reversed when the title puts the song before the singer). Move or delete the old file, paste the URL again, and correct the tags with "Edit tags" before adding it. "Download again" in the history repeats the same tags.
+**The tags of an MP3 or M4A are wrong.** Video titles have no fixed format, so the title and artist the app works out are sometimes wrong (for example, reversed when a lyrics, label or cover channel puts the song before the singer). Move or delete the old file, paste the URL again, and correct the tags with "Edit tags" before adding it. "Download again" in the history repeats the same tags.
 
 **Why do some songs have no album or year?** Those are filled in only when YouTube provides the song's data, which is mostly the case for official audio. Music videos usually don't have it. You can enter them yourself with "Edit tags".
 
