@@ -20,6 +20,7 @@
 │                                                              │
 │ 介面                                                         │
 │   語言           [ 跟隨系統 ▾ ]                              │
+│   配色           [ 跟隨系統 ▾ ]                              │
 │                                                              │
 │ 更新                                                         │
 │   Media Downloader   0.1.0   有新版 0.2.0        [立即更新]  │
@@ -42,6 +43,7 @@
 - 檔名重複時：三個單選項。選「覆蓋」時下方顯示一行磚紅色的說明。
 - 預設格式：跟預覽區塊「記住上次用的」是同一組值，兩邊改任何一邊都會同步。格式是 MP3｜M4A｜MP4 三選一；M4A 只有原始音質，沒有自己的一列，所以下面仍只有 MP3 音質與 MP4 畫質（1.2e）。
 - 語言：跟隨系統／繁體中文／English。語言名稱用該語言本身寫，不翻譯。
+- 配色（1.2f 定案、1.2g 實作，`decisions/0028`）：下拉選單「跟隨系統／淺色／深色」，預設跟隨系統，放在語言下面。改了立刻換配色，不用重開；標題列一起換。跟隨系統時，Windows 的「應用程式模式」一換，App 跟著換。
 - 更新：
   - App 那一列只顯示目前版本。有新版時加上「有新版 x.y.z」與次要按鈕「立即更新」。按下才下載，不彈窗。導覽列的圓點一直顯示到沒有新版為止，看過設定頁也不消失（`decisions/0019`）。
     - 下載中：同一顆按鈕變「取消」；下方是確定進度條、「下載更新中 45%（50 MB / 110 MB）」與一行灰字說明下載完會關閉並安裝。
@@ -75,6 +77,10 @@
 | `settings.interface` | 介面 | Interface |
 | `settings.language` | 語言 | Language |
 | `settings.languageSystem` | 跟隨系統 | Match system |
+| `settings.theme`（1.2g） | 配色 | Theme |
+| `settings.themeSystem`（1.2g） | 跟隨系統 | Match system |
+| `settings.themeLight`（1.2g） | 淺色 | Light |
+| `settings.themeDark`（1.2g） | 深色 | Dark |
 | `settings.updates` | 更新 | Updates |
 | `settings.newVersion` | 有新版 {{version}} | Version {{version}} is available |
 | `settings.getUpdate` | 前往下載 | Get the update |
